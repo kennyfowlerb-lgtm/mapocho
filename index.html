@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Los Bronces y el Mapocho</title>
+<meta name="description" content="Herramienta en español sobre la controversia por los vertimientos de la mina Los Bronces en el río Mapocho. Reúne, con una portada y un menú, una línea de tiempo, los argumentos en discusión con sus citas, un mapa de relaciones entre actores y un tablero con las mediciones de agua.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap">
+<style>
+/* común y portada */
+:root{color-scheme:light dark;--mh:50px;--pbg:light-dark(#fff,#07191e);--pink:light-dark(#10262c,#e6f0f0);--pmut:light-dark(#53686e,#9db3b6);--pline:light-dark(#d5dfe0,#21414a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{scroll-padding-top:var(--mh)}
+html[data-v=linea-de-tiempo]{scroll-padding-top:calc(84px + var(--mh))}html[data-v=argumentos]{scroll-padding-top:calc(16px + var(--mh))}html[data-v=datos]{scroll-padding-top:calc(150px + var(--mh))}
+@media(max-width:760px){html[data-v=linea-de-tiempo]{scroll-padding-top:calc(12px + var(--mh))}}@media(max-width:700px){html[data-v=datos]{scroll-padding-top:calc(120px + var(--mh))}}
+body{margin:0;background:var(--pbg);color:var(--pink);font:16px/1.5 Barlow,"Segoe UI",sans-serif}
+#menu{position:sticky;top:0;z-index:20;height:var(--mh);background:#062a32;border-bottom:1px solid #2a5560;box-sizing:border-box}
+#menu div{max-width:1240px;margin:auto;padding-inline:max(16px,3vw);display:flex;gap:30px;height:100%;overflow-x:auto;scrollbar-width:none;box-sizing:border-box}
+#menu a{flex:none;display:flex;align-items:center;color:#cfe3e3;text-decoration:none;white-space:nowrap;font-weight:500;border-block:3px solid transparent}#menu a:hover{color:#fff}#menu a[aria-current]{color:#fff;font-weight:600;border-bottom-color:#e76624}#menu a:focus-visible{outline:3px solid #e76624;outline-offset:-3px}
+@media(max-width:620px){#menu div{padding-inline:12px;gap:14px;justify-content:space-between}#menu a{font-size:15px}#menu i{display:none}}@media(max-width:390px){#menu div{padding-inline:10px;gap:9px}#menu a{font-size:14px}}
+[hidden]{display:none!important}
+.v-inicio{& *{box-sizing:border-box;min-width:0}
+& h1,& h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}& p{margin:0}
+& .in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+& header{background:#0a343d;color:#fff;overflow:hidden}
+& header .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px;align-items:center;padding-block:28px}
+& h1{font-size:clamp(38px,5vw,60px)}& header p{color:#cfe3e3;font-size:18px;margin-top:16px;max-width:46ch}& #ult{font-size:16px;color:#9fc0c2}
+& header #osm{grid-column:1/-1;justify-self:end;font-size:14px;margin:-14px 0 0;color:#9fc0c2}& #osm a{color:inherit}
+& #rio{position:relative;aspect-ratio:1.12}& #rio svg{position:absolute;inset:0;width:100%;height:100%}
+& #rio path{fill:none;stroke:#3f7d89;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}& #rio .p{stroke:#8fd3e0;stroke-width:5}
+& #rio span{position:absolute;font-size:15px;line-height:1.2;color:#e6f0f0;white-space:nowrap}& #rio span::before{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#0a343d;border:3px solid #fff}
+& #rio .d{transform:translate(16px,-50%)}& #rio .d::before{left:-22.5px;top:calc(50% - 6.5px)}& #rio .z{transform:translate(calc(-100% - 16px),-50%);text-align:right}& #rio .z::before{right:-22.5px;top:calc(50% - 6.5px)}
+& #rio .b{transform:translate(-50%,16px)}& #rio .b::before{left:calc(50% - 9.5px);top:-25.5px}
+& #rio .m{font-weight:600;font-size:17px}& #rio .m::before{background:#e76624}
+& nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-block:14px 44px;gap:0 56px}
+& nav a{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:4px 26px;align-content:start;padding:28px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--pline)}
+& nav a:focus-visible{outline:3px solid #e76624;outline-offset:2px}& nav h2{font-size:32px;color:light-dark(#0b7f74,#4bc9b8)}& nav a:hover h2{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+& nav p{margin-top:6px;line-height:1.42}& nav small{display:block;font-size:14px;color:var(--pmut);margin-top:8px}& nav svg{width:100%;height:120px;display:block;align-self:center}
+@media(max-width:1000px){& nav{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){& header .in{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:24px 20px}& header p{font-size:17px;margin-top:12px}& #rio span{font-size:14px}& #rio .m{font-size:15px}}
+@media(max-width:560px){& nav a{grid-template-columns:minmax(0,1fr) 104px;gap:4px 16px;padding:22px 0}& nav svg{height:96px}& nav h2{font-size:28px}}
+}
+/* linea-de-tiempo */
+.v-linea-de-tiempo{
+
+&{--bg:light-dark(#fff,#07191e);--ink:light-dark(#10262c,#e6f0f0);--mut:light-dark(#53686e,#9db3b6);--line:light-dark(#d5dfe0,#21414a);--soft:light-dark(#eef5f4,#0d2930);--teal:light-dark(#0b7f74,#4bc9b8);--rio:light-dark(#8fc4cf,#2f6f7b);--agua:light-dark(#d4501c,#f0743a);--deep:#0a343d}
+*{box-sizing:border-box;min-width:0}
+&{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,.yr{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px);max-width:30ch}h2{font-size:clamp(27px,3vw,36px)}h3,h4{margin:0;font-weight:600;line-height:1.3}
+p{margin:0;max-width:70ch}a{color:var(--teal);text-underline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--deep);color:#fff;padding-block:30px 26px}header p{color:#cfe3e3;margin-top:10px}header h2{font-size:22px;margin-top:26px}
+header .sub{font-size:15px;margin-top:4px}
+#g{display:block;width:100%;margin-top:12px;cursor:pointer;touch-action:manipulation}
+#g text{font:14px Barlow,"Segoe UI",sans-serif;fill:#cfe3e3}#g .ln{fill:#fff;font-weight:600}
+#ctl{position:sticky;top:var(--mh);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#ctl .in{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:10px;padding-block:12px}
+select,button,input{font:16px Barlow,"Segoe UI",sans-serif;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+button{cursor:pointer;width:auto}:focus-visible{outline:3px solid #e76624;outline-offset:2px}
+.seg{display:flex}.seg button{flex:1 0 auto;white-space:nowrap}.seg button:first-child{border-radius:4px 0 0 4px}.seg button+button{border-left:0;border-radius:0 4px 4px 0}.seg [aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal);font-weight:600}
+main{padding-block:28px 50px}
+#n{color:var(--mut);font-size:15px}
+section{padding-top:34px}section>p{color:var(--mut);margin-top:6px}
+.d{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 30px;scroll-margin-top:90px}
+.d>div:first-child{text-align:right;padding-top:20px}
+.yr{font-size:28px;display:block}.d small{font-size:14px;color:var(--mut);display:block}
+.ev{border-left:3px solid var(--rio);padding:0 0 4px 26px}
+.e{position:relative;padding:20px 0 10px}.e::before{content:"";position:absolute;left:-35.5px;top:25px;width:14px;height:14px;border-radius:50%;background:var(--teal);border:2px solid var(--bg)}
+.e.F::before{background:var(--agua)}.e.m::before{width:10px;height:10px;left:-33.5px;top:27px}
+.e h4{font-size:19px}.e.m h4{font-size:17px;font-weight:500}.e p{margin-top:4px}.e .t{font-size:14px;color:var(--mut);margin:0 0 2px}.e.F .t b{color:var(--agua)}.t b{font-weight:600;color:var(--ink)}
+details{margin-top:6px;font-size:15px}summary{cursor:pointer;color:var(--teal);min-height:32px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;list-style:none}summary::-webkit-details-marker{display:none}
+details ul{margin:4px 0 8px;padding-left:18px}details li{margin-bottom:6px;line-height:1.35}
+#px{background:var(--soft);padding-block:34px 40px}#px ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 34px}#px b{font:600 28px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;display:block}#px button{border:0;background:none;padding:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#fff;color:#10262c;border-radius:4px;box-shadow:0 4px 18px #0005;padding:10px 12px;font-size:14px;max-width:290px;line-height:1.35}
+footer{background:var(--deep);color:#cfe3e3;padding-block:26px;font-size:15px}footer a{color:#7fdccf}footer p+p{margin-top:8px}footer p{max-width:100ch}
+[hidden]{display:none!important}
+@media(max-width:760px){#ctl .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-block:8px}.seg{grid-column:1/-1}#q{grid-column:1/-1}#ctl{position:static}.d{grid-template-columns:minmax(0,1fr);scroll-margin-top:10px}.d>div:first-child{text-align:left;padding-top:24px;display:flex;align-items:baseline;gap:10px}.ev{padding-left:20px;margin-left:6px}.e{padding:14px 0 8px}.e::before{left:-29.5px;top:19px}.e.m::before{left:-27.5px;top:21px}}
+}
+/* argumentos */
+.v-argumentos{
+
+&{--bg:light-dark(#fff,#07191e);--ink:light-dark(#10262c,#e6f0f0);--mut:light-dark(#53686e,#9db3b6);--line:light-dark(#d5dfe0,#21414a);--soft:light-dark(#eef5f4,#0d2930);--teal:light-dark(#0b7f74,#4bc9b8);--rio:light-dark(#8fc4cf,#2f6f7b);--agua:light-dark(#d4501c,#f0743a);--deep:#0a343d}
+*{box-sizing:border-box;min-width:0}
+&{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px);max-width:30ch}h2{font-size:clamp(28px,3.2vw,38px)}h3{font-size:clamp(23px,2.4vw,28px)}h4{margin:0;font-weight:600;line-height:1.3;font-size:18px}
+p{margin:0;max-width:70ch}a{color:var(--teal);text-underline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--deep);color:#fff;padding-block:30px 30px}header p{color:#cfe3e3;margin-top:10px}header h2{font-size:22px;margin-top:26px}header .sub{font-size:15px;margin-top:4px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:18px}th,td{padding:0;font-weight:400;font-size:15px;line-height:1.2}
+header a{color:#fff;text-decoration-color:#4f8791}
+#pq{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 40px}#pq>li>a{font-weight:600;font-size:18px;text-decoration:none}#pq ul{list-style:none;margin:4px 0 0;padding:0}#pq ul a{display:grid;grid-template-columns:12px 1fr;gap:10px;align-items:start;padding:6px 0;font-size:16px;line-height:1.3;text-decoration:none;color:#dcebea}#pq ul a::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c);margin-top:4px}#pq a:hover{text-decoration:underline}
+.c0{--c:light-dark(#1f6fb5,#6db3ee)}.c1{--c:light-dark(#c9541a,#f2894f)}.c2{--c:light-dark(#7a4bb0,#b998e6)}.c3{--c:light-dark(#2f7d46,#6cc28a)}header .c0{--c:#6db3ee}header .c1{--c:#f2894f}header .c2{--c:#c3a5ec}header .c3{--c:#6cc28a}
+main{padding-block:34px 50px}.lead{color:var(--mut);margin-top:8px}
+.fil{position:sticky;top:var(--mh);z-index:2;background:var(--bg);padding-block:10px;margin-top:14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+select{font:inherit;font-weight:600;color:var(--ink);background:var(--soft);border:1px solid var(--mut);border-radius:6px;height:44px;padding:0 10px;max-width:100%}
+.q{padding-top:36px;scroll-margin-top:64px}.q+.q{border-top:1px solid var(--line);margin-top:44px}.q>p{color:var(--mut);margin-top:6px}
+.ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 28px;margin-top:22px;align-items:start}
+.ps:has(>:nth-child(4)){grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.a{border-top:6px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--bg));padding:14px 16px 10px;border-radius:0 0 8px 8px;scroll-margin-top:76px}.a h4{font-size:20px;text-wrap:balance}.jt{font-size:15px;color:var(--mut);margin-top:6px;line-height:1.4}
+blockquote{margin:14px 0 0;padding:0 0 0 14px;border-left:3px solid var(--c)}
+small{font-size:14px;color:var(--mut)}blockquote small{display:block;margin-top:3px}small b{font-weight:600;color:var(--ink)}
+summary{cursor:pointer;color:var(--teal);min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;list-style:none}summary::-webkit-details-marker{display:none}:focus-visible{outline:3px solid #e76624;outline-offset:2px}
+[hidden]{display:none!important}
+#ac{background:var(--soft);padding-block:44px 54px}#gr{margin-top:22px;border-bottom:1px solid var(--line)}.gr{border-top:1px solid var(--line)}.gr summary{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:14px;align-items:center;min-height:58px;padding:8px 4px;color:var(--ink);text-decoration:none}.gr summary::after{content:"";width:9px;height:9px;border:solid var(--teal);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-5px}.gr[open] summary::after{transform:rotate(225deg);margin-top:5px}.gr summary:hover h3{color:var(--teal)}.gr .fs{padding-bottom:26px}
+.fs{columns:2 420px;column-gap:44px}.f{break-inside:avoid;padding-top:20px}.f h4{font-size:18px}.f p{margin-top:2px}.f ul{margin:6px 0 0;padding-left:18px}.f li{margin-bottom:4px;line-height:1.38}.f h5{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--mut)}
+footer{background:var(--deep);color:#cfe3e3;padding-block:26px;font-size:15px}footer p{max-width:100ch}footer p+p{margin-top:8px}
+.f .k{list-style:none;padding:0}.f .k a{display:grid;grid-template-columns:10px 1fr;gap:8px;align-items:start}.f .k a::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c);margin-top:6px}
+}
+/* actores */
+.v-actores{
+
+&{--bg:light-dark(#fff,#07191e);--ink:light-dark(#10262c,#e6f0f0);--mut:light-dark(#53686e,#9db3b6);--line:light-dark(#d5dfe0,#21414a);--soft:light-dark(#eef5f4,#0d2930);--teal:light-dark(#0b7f74,#4bc9b8);--deep:#0a343d;--r:light-dark(#c22f3d,#ff7f86);--o:light-dark(#c07a00,#f3b13f);--v:light-dark(#1b8a5a,#57cf98)}
+*{box-sizing:border-box;min-width:0}&{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,54px);max-width:26ch}h2{font-size:28px}
+p{margin:0;max-width:70ch}a{color:var(--teal);text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #e76624;outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--deep);color:#fff;padding-block:30px}header p{color:#cfe3e3;margin-top:10px}
+main{padding-block:20px 48px}
+#ley{display:flex;flex-wrap:wrap;gap:0 22px}#ley button,#ley span{display:flex;gap:10px;align-items:center;min-height:44px;padding:0;border:0;background:none;font-weight:500}#ley svg{width:38px;height:8px;overflow:visible}#ley button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}#ley span{font-weight:400;color:var(--mut)}
+#bar{position:sticky;top:var(--mh);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0 10px;margin-top:6px}
+.f1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#fe{font:600 28px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;flex:1 1 170px}
+.f1 button{border:1px solid var(--mut);background:var(--bg);border-radius:8px;min-height:44px;min-width:44px;padding:0 12px;font-weight:600}.f1 button:hover{border-color:var(--teal)}.f1 button:disabled{opacity:.35;cursor:default}#pl{background:var(--deep);color:#fff;border-color:var(--deep);min-width:138px;display:flex;align-items:center;justify-content:center;gap:8px}#pl path{fill:currentColor;stroke:none}
+#fr{height:4.2em;line-height:1.4;margin-top:6px;overflow:hidden;max-width:110ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}#fr b{font-weight:600}
+#ti{width:100%;height:32px;margin:2px 0 0;accent-color:var(--teal);display:block;cursor:pointer}.ej{position:relative;height:18px;font-size:14px;line-height:18px;color:var(--mut)}.ej span{position:absolute;white-space:nowrap}
+#vi{display:flex;flex-wrap:wrap;gap:0 20px}#vi label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#vi input{width:20px;height:20px;margin:0;accent-color:var(--teal)}
+#ma{position:relative;height:820px;margin-top:14px}#ma>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+line,path{vector-effect:non-scaling-stroke;stroke-linecap:round;fill:none;stroke-width:3.5}.r{stroke:var(--r)}.o{stroke:var(--o);stroke-dasharray:9 7}.v{stroke:var(--v);stroke-dasharray:.1 7}.x{stroke:var(--mut);stroke-dasharray:3 12}
+#ma path{transition:opacity .45s;opacity:0}#ma path.on{opacity:1}#ma path.nu{stroke-width:6}#ma path.vi{opacity:.3}#ma path.ap{opacity:.1}
+.n{position:absolute;transform:translate(-50%,-50%);width:min(23.4%,190px);min-height:52px;padding:6px 7px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);line-height:1.15;font-size:15px;font-weight:600;text-align:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}.n.on{opacity:1;visibility:visible}.n small{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:2px}.n:hover{border-color:var(--teal)}
+.n.ap,.n.vi{color:color-mix(in srgb,var(--ink) 62%,var(--bg));border-color:var(--line)}.n.ap small,.n.vi small{color:inherit}.n.nu{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 35%,transparent)}.n.sa{border-style:dashed;color:var(--mut)}.n[aria-pressed=true]{border:2px solid var(--teal);background:var(--soft);color:var(--ink)}
+#n-anglo{background:var(--deep);color:#fff;border-color:var(--deep);padding-block:14px;font-size:17px;box-shadow:none}#n-anglo small{color:#cfe3e3}#n-anglo[aria-pressed=true]{border-color:var(--teal)}#n-anglo.ap{background:color-mix(in srgb,var(--deep) 25%,var(--bg))}
+.co{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 22px/28px Barlow,sans-serif;text-align:center;opacity:0;transition:opacity .45s;pointer-events:none}.co.on{opacity:1}
+#pa{background:var(--soft);border-radius:8px;padding:18px 18px 22px;margin-top:22px;scroll-margin-top:200px}#pa .top{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px}#pa .top button{border:0;background:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px;min-height:44px;white-space:nowrap}
+.ls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 36px;margin-top:10px}.l{border-left:4px solid var(--c);padding-left:14px}.l h3{margin:0;font-size:17px;line-height:1.3;font-weight:600}.l .t{font-size:15px;color:var(--mut)}.l p+p{margin-top:10px}.l p{margin-top:4px;line-height:1.42}.l small{font-size:14px;color:var(--mut);display:block}
+footer{background:var(--deep);color:#cfe3e3;padding-block:26px;font-size:15px}footer p{max-width:90ch}footer p+p{margin-top:8px}footer a{color:#fff}
+@media(max-width:620px){#ma{height:900px;margin-inline:-8px}.n{font-size:13px;padding:5px 4px}.n small{font-size:12px}#n-anglo{font-size:15px}#fe{flex:1 1 0;font-size:23px}.f1{flex-wrap:nowrap}#pl{min-width:56px}#pl span{display:none}#fr{height:5.6em;-webkit-line-clamp:4}}
+@media(max-width:380px){#fr{height:7em;-webkit-line-clamp:5}}
+@media(max-width:430px){.n{font-size:12.5px;padding:5px 3px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+}
+/* datos */
+.v-datos{
+
+&{--bg:light-dark(#fff,#07191e);--ink:light-dark(#10262c,#e6f0f0);--mut:light-dark(#53686e,#9db3b6);--line:light-dark(#d5dfe0,#21414a);--soft:light-dark(#eef5f4,#0d2930);--teal:light-dark(#0b7f74,#4bc9b8);--rio:light-dark(#8fc4cf,#2f6f7b);--deep:#0a343d;
+--s0:light-dark(#d4501c,#e8692f);--s1:light-dark(#2a78d6,#4b9bf0);--s2:light-dark(#a3247a,#d05aa8);--s3:light-dark(#37474c,#e6f0f0)}
+*{box-sizing:border-box;min-width:0}
+&{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(27px,3vw,36px)}h3{font-size:17px;font-weight:600;margin:0;line-height:1.3}
+p{margin:0;max-width:70ch}a{color:var(--teal);text-underline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--deep);color:#fff;padding-block:30px 28px}header p{color:#cfe3e3;margin-top:12px}
+select,button{font:16px Barlow,"Segoe UI",sans-serif;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 12px;max-width:100%}
+button{cursor:pointer}:focus-visible{outline:3px solid #e76624;outline-offset:2px}
+.src{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.src button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 10px;text-align:left;padding:12px 14px;background:#0f434e;color:#fff;border:1px solid #3b6b75;align-content:start}
+.src button svg{width:20px;height:20px;margin-top:2px}.src b{font-weight:600;font-size:18px}.src span{grid-column:2;font-size:15px;color:#cfe3e3;line-height:1.35}
+.src button[aria-pressed=false]{background:none}.src button[aria-pressed=false] svg{opacity:.35}.src button[aria-pressed=false] b::after{content:" (oculta)";font-weight:400}
+header{--s3:#fff;--s0:#f0743a;--s1:#62a8f5;--s2:#e27bbd}
+#ctl{position:sticky;top:var(--mh);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#ctl .in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;padding-block:10px}
+label{font-size:14px;display:grid;gap:2px}
+.day{display:grid;grid-template-columns:auto auto minmax(120px,1fr) auto;gap:8px;align-items:center;flex:1 1 420px}
+.day output{grid-column:1/-1;font-weight:600;line-height:1.25}.day button{padding:0 14px}.day input{width:100%;height:44px;accent-color:#e76624;margin:0}
+section{padding-block:clamp(30px,4vw,52px)}section+section{border-top:1px solid var(--line)}section>p{color:var(--mut);margin-top:8px}
+[hidden]{display:none!important}
+.dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 36px;margin-top:18px}
+.seg{display:inline-flex;margin-top:14px}.seg button{border-radius:0}.seg button:first-child{border-radius:4px 0 0 4px}.seg button+button{border-left:0;border-radius:0 4px 4px 0}.seg button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal);font-weight:600}
+#mapa{display:block;width:100%;height:600px;background:var(--soft);border-radius:4px}
+svg text{font:13px Barlow,"Segoe UI",sans-serif;fill:var(--mut)}
+#mapa text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}#mapa .v{fill:var(--ink);font-weight:600;font-size:14px}#mapa .rn{font-style:italic}
+#mapa .rv{fill:none;stroke:var(--rio);stroke-linecap:round;stroke-linejoin:round}
+#perfil{display:block;width:100%;height:270px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:10px;color:var(--mut)}.key svg,.sy{width:15px;height:15px;margin-right:6px;vertical-align:-2px;flex:none}
+.rep{border-top:1px solid var(--line);padding:10px 0;font-size:15px;line-height:1.4}.rep q{display:block}#rl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:16px}#rd h3{margin-top:18px}
+.nota{font-size:14px;color:var(--mut);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-weight:600;color:var(--mut);border-bottom:2px solid var(--line);padding:6px 10px 6px 0;font-size:14px}td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}.r{text-align:right;font-variant-numeric:tabular-nums}
+#lista{max-height:400px;overflow:auto;margin-top:12px}#lista thead th{position:sticky;top:0;background:var(--bg)}#lista td:nth-child(2){min-width:92px}#lista td{padding-block:6px;line-height:1.35}
+small{font-size:14px;color:var(--mut);display:block}
+#ser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px;margin-top:22px}#ser svg{display:block;width:100%;height:230px;margin-top:4px;cursor:crosshair}#ser p{font-size:14px;color:var(--mut);line-height:1.35}
+.scroll{overflow-x:auto;margin-top:16px}
+#cal{border-collapse:separate;border-spacing:2px;width:auto;font-size:14px}#cal th{border:0;padding:0 10px 0 0;font-weight:400;color:var(--ink);line-height:1.2;min-width:210px;max-width:290px;position:sticky;left:0;background:var(--bg);z-index:1}
+#cal thead th{color:var(--mut);min-width:0;padding:0;text-align:center;font-size:13px;position:static;vertical-align:bottom}#cal thead th:first-child{min-width:210px}#cal .g th{font-weight:600;padding-top:14px;font-size:16px;white-space:nowrap}
+#cal td{width:20px;min-width:20px;height:22px;padding:0;border:0;border-radius:3px;cursor:pointer;background:var(--soft)}
+#cal.mes td{width:44px;min-width:44px;text-align:center;font-size:13px;vertical-align:middle;cursor:default}
+#cal .m{background:var(--c)}#cal .p{background:linear-gradient(to top,var(--c) 38%,var(--soft) 38%)}#cal .u{background:repeating-linear-gradient(45deg,var(--c) 0 2px,var(--soft) 2px 6px)}
+#cal .c,.key .c{background:radial-gradient(circle,var(--c,var(--mut)) 0 5px,var(--soft) 5.5px)}#cal .hoy{box-shadow:0 0 0 2px var(--ink)}#cal thead .hoy{box-shadow:none;color:var(--ink);font-weight:600}
+.key i{display:inline-block;width:18px;height:16px;border-radius:3px;margin-right:6px;vertical-align:-3px;background:var(--soft)}.key .m{background:var(--mut)}.key .p{background:linear-gradient(to top,var(--mut) 38%,var(--soft) 38%)}.key .u{background:repeating-linear-gradient(45deg,var(--mut) 0 2px,var(--soft) 2px 6px)}
+.fu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 30px;margin-top:22px}.fu h3{font-size:20px;display:flex;align-items:center}.fu p,.fu li{font-size:15px}.fu p{margin-top:8px}.fu ul{padding-left:18px;margin:8px 0 0}.fu li{margin-bottom:6px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#fff;color:#10262c;border-radius:4px;box-shadow:0 4px 18px #0005;padding:10px 12px;font-size:14px;max-width:290px;line-height:1.35}#tip b{font-size:16px}
+footer{background:var(--deep);color:#cfe3e3;padding-block:26px;font-size:15px}footer a{color:#7fdccf}footer p{max-width:100ch}
+@media(max-width:1000px){.src,.fu{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.dos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.fu{grid-template-columns:minmax(0,1fr)}.src,#ser,#rl{grid-template-columns:minmax(0,1fr)}#mapa{height:520px}#ctl{top:calc(var(--mh) - 76px)}#ctl label{flex:1 1 40%}#ctl select{width:100%}.day{flex-basis:100%}#cal th,#cal thead th:first-child{min-width:140px;max-width:140px;font-size:13px}#cal .g th{white-space:normal}
+.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:empty{display:none}}
+}
+#menu .co{display:none}@media(max-width:620px){#menu .co{display:inline}}
+
+</style></head><body>
+<nav id="menu" aria-label="Secciones"><div><a href="#inicio">Inicio</a><a href="#linea-de-tiempo">Línea de tiempo</a><a href="#argumentos">Argumentos</a><a href="#actores"><span><i style="font-style:normal">Mapa de actores</i><b class="co" style="font-weight:inherit">Actores</b></span></a><a href="#datos">Datos</a></div></nav>
+<div class="v-inicio" id="v-inicio">
+<header><div class="in"><div><h1>La controversia por Los Bronces y el río Mapocho</h1><p>Desde el 25 de noviembre de 2026, aguas de la mina Los Bronces, de Anglo American, se han vertido al río San Francisco, que desemboca en el Mapocho. Aquí se reúne lo que ha ocurrido, lo que se discute, quiénes intervienen y lo que se ha medido.</p><p id="ult"></p></div>
+<div id="rio" role="img" aria-label="Recorrido del agua desde la mina Los Bronces por el río San Francisco y el Mapocho hasta El Monte"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M78.91 1.67L78.28 1.37L78.09 1.44L77.99 1.53L77.88 1.80L77.78 2.17L77.69 2.36L77.67 2.60L77.61 2.74L77.15 3.77L76.99 3.91L76.81 4.16L76.74 4.33L76.44 4.61L76.34 4.81L76.13 5.00L75.99 5.20L75.88 5.65L75.62 6.02L75.61 6.29L75.47 6.64L75.49 6.99L75.57 7.08L75.53 7.15L75.75 7.33L75.86 7.59L75.77 7.71L75.81 7.98L75.79 8.11L75.81 8.33L75.63 8.50L75.56 8.69L75.46 8.85L75.50 8.98L75.49 9.08L75.67 9.52L75.68 9.74L75.62 9.84L75.66 9.98L75.59 10.11L75.62 10.40L75.70 10.49L75.71 10.59L75.69 10.77L75.62 10.91L75.63 11.01L75.60 11.10L75.62 11.24L75.54 11.30L75.53 11.36L75.46 11.44L75.49 11.69L75.45 11.80L75.44 11.96L75.48 12.15L75.44 12.20L75.46 12.39L75.41 12.44L75.39 12.61L75.43 12.69L75.73 12.79L75.81 12.95L75.83 13.18L75.92 13.45L75.91 13.54L75.86 13.57L75.85 13.64L75.89 13.86L75.94 13.94L75.96 14.20L76.02 14.32L75.94 14.54L75.85 14.60L75.79 14.72L75.79 14.76L75.84 14.80L75.83 14.93L75.97 15.00L75.94 15.10L75.97 15.18L75.87 15.27L75.92 15.49L75.88 15.74L75.95 15.88L75.99 16.03L76.07 16.12L76.08 16.19L76.34 16.38L76.26 16.49L76.27 16.66L76.21 16.81L76.35 16.89L76.33 17.25L76.39 17.33L76.42 17.44L76.37 17.68L76.51 18.28L76.46 18.38L76.54 18.40L76.51 18.49L76.29 18.68L76.38 18.86L76.36 19.02L76.42 19.08L76.37 19.13L76.42 19.21L76.36 19.32L76.38 19.43L76.35 19.60L76.43 19.75L76.52 19.80L76.51 19.88L76.63 19.97L76.59 20.11L76.68 20.16L76.62 20.22L76.56 20.18L76.34 20.24L76.35 20.30L76.44 20.43L76.44 20.54L76.37 20.60L76.38 20.72L76.28 20.80L76.25 20.89L76.35 21.00L76.32 21.08L76.39 21.30L76.50 21.37"/><path d="M94.51 16.74L94.52 16.84L94.58 16.92L94.58 17.03L94.52 17.18L94.51 17.41L94.37 17.76L94.26 17.93L94.23 18.17L93.94 18.39L93.79 18.89L93.68 19.02L93.61 19.22L93.63 19.34L93.52 19.55L93.47 19.75L93.30 20.10L93.20 20.19L93.14 20.42L93.02 20.56L93.01 20.66L92.83 20.92L92.76 21.16L92.76 21.38L92.68 21.54L92.59 21.61L92.58 21.76L92.51 21.98L92.37 22.10L92.27 22.31L92.13 22.52L92.06 22.77L91.90 22.84L91.82 22.97L91.71 23.04L91.64 23.27L91.51 23.49L91.49 23.59L91.42 23.67L91.33 24.04L91.26 24.19L91.15 24.29L91.11 24.54L90.99 24.73L90.94 24.94L90.96 25.06L90.88 25.15L90.89 25.29L90.82 25.40L90.81 25.65L90.76 25.82L90.67 25.96L90.67 26.08L90.31 26.43L90.25 26.60L90.17 26.67L90.09 26.81L90.09 26.92L90.03 27.05L89.88 27.21L89.80 27.40L89.67 27.48L89.60 27.58L89.45 28.02L89.23 28.24L89.21 28.31L89.09 28.52L89.07 28.67L89.00 28.75L88.97 28.85L88.91 28.90L88.84 29.10L88.84 29.57L88.78 29.76L88.54 29.99L88.49 30.09L88.41 30.11L88.30 30.25L88.26 30.38L88.25 30.59L88.17 30.69L88.14 30.83L88.08 30.95L88.06 31.16L87.86 31.66L87.84 31.87L87.78 32.04L87.79 32.14L87.74 32.31L87.74 32.46L87.63 32.85L87.65 32.91L87.62 32.96L87.62 33.17L87.64 33.39L87.68 33.42L87.67 33.51L87.60 33.58L87.46 34.04L87.34 34.21L87.26 34.23L87.12 34.38L87.01 34.42L86.94 34.56L86.65 34.65L86.44 34.91L86.36 34.94L86.25 35.05L85.91 35.09L85.83 35.16L85.81 35.24L85.71 35.31L85.52 35.33L85.46 35.29L85.41 35.30L85.11 35.55L84.97 35.71L84.85 35.68L84.73 35.75L84.57 35.76L84.33 35.68L84.24 35.57L84.07 35.54L83.82 35.68L83.75 35.64L83.64 35.75L83.65 35.85"/><path d="M85.56 -2.44L85.47 -2.34L85.38 -2.06L85.37 -1.80L85.43 -1.66L85.46 -1.52L85.42 -1.46L85.33 -1.49L85.28 -1.45L85.31 -1.08L85.46 -0.91L85.52 -0.70L85.60 -0.62L85.71 -0.60L85.82 -0.64L85.91 -0.59L86.05 -0.63L86.24 -0.60L86.30 -0.56L86.37 -0.34L86.51 -0.09L86.48 0.06L86.51 0.40L86.58 0.55L86.60 0.74L86.76 1.02L86.81 1.18L87.00 1.47L87.04 1.79L87.01 1.94L87.06 2.10L87.08 2.38L87.22 2.71L87.16 2.92L87.20 3.08L87.16 3.18L87.15 3.51L87.10 3.64L87.14 3.79L87.13 4.03L87.07 4.23L87.10 4.44L87.09 4.62L87.13 4.68L87.14 5.14L87.07 5.51L87.07 5.74L87.14 6.05L87.10 6.35"/><path d="M95.85 41.98L95.76 41.97L95.52 41.72L95.29 41.65L95.20 41.68L95.09 41.60L94.99 41.62L94.92 41.50L94.83 41.43L94.69 41.46L94.62 41.42L94.39 41.47L94.29 41.45L94.08 41.55L93.94 41.46L93.89 41.37L93.81 41.41L93.64 41.41L93.57 41.50L93.32 41.54L93.27 41.57L93.23 41.65L93.12 41.63L93.09 41.67L92.96 41.69L92.93 41.74L92.86 41.72L92.79 41.79L92.78 41.86L92.66 41.89L92.35 41.85L92.25 41.93L92.18 41.91L92.09 41.81L91.93 41.78L91.75 41.82L91.63 41.76L91.44 41.80L91.32 41.72L91.17 41.71L91.02 41.77L91.01 41.84L90.86 41.89L90.82 41.86L90.80 41.75L90.77 41.72L90.57 41.72L90.43 41.80L90.35 41.76L90.20 41.77L90.11 41.68L89.91 41.69L89.87 41.65L89.86 41.59L89.81 41.56L89.70 41.59L89.61 41.56L89.54 41.62L89.37 41.56L89.14 41.58L88.92 41.63L88.84 41.76L88.74 41.76L88.66 41.84L88.51 41.80L88.42 41.83L88.32 41.79L88.24 41.93L88.17 41.90L88.12 41.95L88.04 41.93L87.88 42.02L87.72 41.97L87.63 41.99L87.53 42.08L87.38 42.11L87.34 42.21L87.29 42.25L87.08 42.24L86.96 42.29L86.74 42.27L86.67 42.41L86.44 42.62L86.32 42.61L86.22 42.65L86.05 42.66L85.94 42.74L85.84 42.75L85.79 42.81L85.67 42.83L85.54 42.92L85.35 42.96L85.22 43.04L85.04 43.01L84.85 43.12L84.78 43.24L84.66 43.33L84.35 43.27L84.27 43.34L84.17 43.50L83.96 43.49L83.87 43.60L83.76 43.61L83.64 43.55L83.47 43.57L83.42 43.53L83.33 43.56L83.11 43.52L82.77 43.17L82.65 42.89L82.46 42.57L82.36 42.54L82.27 42.42L82.10 42.39L81.96 42.32L81.86 42.13L81.76 41.83L81.49 41.75L81.43 41.63L81.29 41.57L81.09 41.09L80.96 41.01L80.82 41.03L80.66 40.89L80.60 40.77L80.33 40.70L80.23 40.63L80.13 40.63L79.90 40.56L79.83 40.48L79.64 40.57"/><path d="M72.68 31.56L72.49 31.57L72.43 31.64L72.42 31.80L72.46 31.86L72.55 31.87L72.61 31.95L72.66 32.10L72.66 32.22L72.61 32.26L72.54 32.40L72.27 32.55L72.27 32.62L72.32 32.67L72.33 32.73L72.21 32.83L72.12 33.06L72.13 33.16L71.92 33.41L71.90 33.55L71.81 33.62L71.86 33.73L71.85 33.80L71.77 33.85L71.66 33.87L71.65 33.96L71.56 34.01L71.46 34.16L71.40 34.44L71.36 34.48L71.26 34.49L71.19 34.55L71.17 34.71L71.06 34.86L70.98 34.90L70.84 34.90L70.80 34.95L70.82 35.06L70.78 35.15L70.60 35.22L70.50 35.31L70.45 35.43L70.46 35.62L70.50 35.69L70.48 35.80L70.45 35.85L70.30 35.91L70.26 35.99L70.33 36.19L69.92 36.46L69.85 36.55L69.74 36.59L69.73 36.67L69.82 36.81L69.89 37.09L69.77 37.28L69.77 37.47L69.72 37.55L69.64 37.55L69.59 37.61L69.60 37.78L69.51 37.82L69.37 38.02L69.17 38.09L69.14 38.15L69.18 38.28L69.07 38.43L68.87 38.48L68.88 38.54L68.84 38.71L68.62 38.75L68.40 38.94"/><path d="M76.50 21.37L76.53 21.45L76.51 21.58L76.53 21.66L76.48 21.73L76.52 21.86L76.48 22.02L76.31 22.24L76.24 22.28L76.26 22.56L76.11 22.68L76.09 22.77L75.99 22.88L76.05 22.96L75.99 23.08L75.79 23.24L75.81 23.32L75.87 23.39L75.87 23.46L75.75 23.64L75.66 23.68L75.53 23.83L75.49 23.94L75.51 24.20L75.62 24.27L75.58 24.39L75.48 24.44L75.54 24.53L75.49 24.63L75.50 24.66L75.57 24.67L75.59 24.77L75.39 25.10L75.41 25.24L75.30 25.34L75.27 25.44L75.30 25.59L75.37 25.64L75.38 25.69L75.35 25.75L75.10 25.72L75.01 26.14L74.87 26.18L74.90 26.24L74.88 26.37L74.79 26.40L74.79 26.46L74.73 26.50L74.76 26.65L74.56 26.89L74.57 27.01L74.50 27.20L74.42 27.25L74.38 27.37L74.40 27.45L74.47 27.51L74.44 27.66L74.39 27.69L74.38 27.84L74.24 27.84L74.15 27.90L74.07 27.90L73.94 28.01L73.97 28.06L74.06 28.11L74.09 28.18L74.10 28.26L74.04 28.41L73.90 28.40L73.47 28.45L73.54 28.84L73.60 28.93L73.65 29.13L73.54 29.21L73.55 29.43L73.45 29.48L73.48 29.55L73.47 29.64L73.56 29.79L73.51 29.79L73.51 29.83L73.42 29.89L73.30 29.91L73.25 30.11L73.29 30.19L73.38 30.22L73.38 30.52L73.46 30.59L73.46 30.62L73.36 30.66L73.37 30.69L73.43 30.77L73.56 30.80L73.59 30.93L73.51 31.03L73.47 30.98L73.40 30.97L73.21 31.07L73.18 31.14L73.20 31.38L73.13 31.47L72.99 31.47L72.91 31.55L72.78 31.57L72.71 31.63L72.68 31.56"/><path class="p" d="M87.25 6.39L87.10 6.35L87.03 6.38L86.90 6.56L86.78 6.64L86.38 7.36L86.38 7.74L86.64 8.30L86.67 8.78L86.72 8.90L86.72 9.25L86.66 9.42L86.64 9.68L86.41 10.13L86.23 10.66L86.06 10.98L86.06 11.27L86.07 11.35L86.15 11.48L86.19 11.82L86.28 11.99L86.35 12.00L86.35 12.08L86.39 12.14L86.37 12.28L86.33 12.36L86.35 12.54L86.26 12.59L86.15 12.92L86.16 13.00L86.29 13.09L86.24 13.14L86.19 13.31L86.25 13.48L86.15 13.74L86.16 13.85L85.99 14.15L85.85 14.52L85.82 14.86L85.92 15.44L85.90 15.60L85.72 15.61L85.66 15.68L85.58 15.79L85.58 15.96L85.51 16.08L85.53 16.43L85.74 16.68L85.65 17.04L85.75 17.40L85.81 17.94L85.90 18.18L85.99 18.29L86.03 18.45L86.03 18.64L85.95 18.85L85.72 19.16L85.65 19.35L85.64 19.49L85.70 19.62L85.73 19.86L85.70 19.91L85.87 20.30L85.86 20.50L85.81 20.59L85.79 20.72L85.87 20.92L85.87 21.03L85.81 21.14L85.82 21.28L85.73 21.54L85.72 21.68L85.66 21.71L85.66 21.76L85.46 21.88L85.40 21.98L85.27 22.34L85.20 22.67L85.23 22.84L85.13 22.95L85.10 23.05L85.13 23.36L85.09 23.44L85.09 23.57L85.06 23.69L85.16 23.89L85.09 24.02L85.05 24.29L84.95 24.33L84.92 24.41L84.94 24.51L85.00 24.57L85.12 24.61L85.16 24.66L85.09 25.06L85.12 25.52L85.02 25.85L84.86 26.08L84.78 26.39L84.78 26.54L84.73 26.74L84.78 27.05L84.74 27.25L84.75 27.39L84.68 27.51L84.68 27.58L84.55 27.76L84.62 28.11L84.51 28.33L84.33 28.49L84.25 28.84L84.25 28.98L84.20 29.06L84.22 29.20L84.19 29.27L84.35 29.66L84.44 29.79L84.34 30.10L84.36 30.32L84.40 30.43L84.33 30.53L84.24 30.79L84.16 30.89L84.13 31.09L84.04 31.24L83.97 31.49L83.98 31.67L83.92 31.84L83.96 32.00L83.99 32.03L83.99 32.31L83.94 32.68L83.88 32.72L83.84 32.84L83.85 32.89L83.90 32.92L83.96 33.08L83.84 33.27L83.92 33.32L83.91 33.63L83.73 33.84L83.62 33.87L83.54 33.95L83.60 34.01L83.63 34.14L83.57 34.24L83.55 34.41L83.59 34.65L83.53 34.85L83.62 34.96L83.61 35.02L83.65 35.36L83.63 35.59L83.58 35.68L83.58 35.80L83.65 35.87L83.62 35.98L83.65 36.09L83.58 36.25L83.58 36.51L83.39 36.76L83.37 36.89L83.24 37.18L82.96 37.42L82.95 37.63L82.91 37.72L82.83 37.73L82.71 37.69L82.43 37.93L82.33 37.94L82.06 38.20L81.95 38.40L81.82 38.49L81.63 38.55L81.50 38.69L81.41 38.74L81.34 38.93L81.22 38.92L81.08 38.98L80.81 39.25L80.77 39.27L80.63 39.26L80.32 39.48L80.17 39.44L80.16 39.51L80.02 39.58L79.79 39.84L79.69 40.09L79.58 40.19L79.56 40.30L79.64 40.57L79.54 40.61L79.42 40.62L79.16 40.55L79.03 40.57L78.92 40.53L78.66 40.63L78.60 40.52L78.32 40.44L78.19 40.45L78.12 40.30L78.02 40.24L77.62 40.21L77.32 40.02L77.20 40.02L77.07 39.94L77.01 39.94L76.93 40.02L76.86 40.02L76.63 39.96L76.51 39.87L76.41 39.87L76.16 39.99L75.92 39.99L75.73 40.18L75.54 40.26L75.52 40.31L75.35 40.42L75.25 40.39L75.26 40.29L75.17 40.19L74.94 40.27L74.74 40.16L74.52 40.37L74.25 40.37L74.14 40.45L74.07 40.45L73.78 40.26L73.42 40.30L73.27 40.26L73.12 40.18L72.81 40.11L72.60 40.16L72.54 40.10L72.53 39.99L72.43 39.91L72.37 39.91L72.23 40.07L72.16 40.11L72.09 40.09L72.00 39.96L71.90 39.92L71.59 40.03L71.31 39.96L71.23 39.68L71.13 39.62L71.13 39.17L71.09 39.07L71.04 39.06L70.84 39.16L70.72 39.17L70.69 39.15L70.62 38.96L70.50 38.86L70.17 38.91L69.94 39.06L69.76 39.00L69.50 38.82L69.29 39.02L69.10 39.08L68.52 39.01L68.41 38.94L68.18 38.98L67.73 38.91L67.36 39.04L67.26 39.01L66.65 39.17L66.29 39.10L65.72 39.34L65.39 39.62L65.20 39.68L65.01 39.87L64.90 39.92L64.80 40.05L64.71 40.25L64.57 40.38L64.36 40.47L64.07 40.51L63.64 40.86L63.52 41.02L63.42 41.10L62.77 41.41L62.48 41.46L62.09 41.45L61.52 41.10L61.17 41.01L60.91 41.12L60.80 41.12L60.70 41.20L60.50 41.27L58.51 41.61L57.51 42.10L56.33 42.37L55.97 42.57L55.79 42.86L55.57 43.01L55.43 43.17L55.40 43.28L55.29 43.40L55.17 43.44L55.02 43.64L54.85 43.77L54.75 43.93L54.62 44.06L54.56 44.32L54.46 44.46L54.41 44.61L54.40 45.10L54.46 45.96L54.34 46.32L54.33 46.51L54.10 47.26L54.01 47.76L53.88 48.06L53.64 48.38L53.30 48.70L52.57 49.02L52.37 49.16L52.24 49.33L51.98 50.04L51.71 50.51L51.46 50.81L50.94 51.15L50.78 51.22L50.59 51.20L47.40 50.26L45.93 49.62L45.30 49.24L44.92 49.10L44.53 48.84L44.15 48.70L43.83 48.47L43.53 47.98L43.28 47.69L42.94 47.45L42.70 47.19L42.43 46.96L42.08 46.78L41.36 46.78L41.02 46.84L40.81 47.03L40.57 47.14L40.16 47.23L39.96 47.41L39.37 47.73L39.12 47.70L38.92 47.61L38.32 47.54L37.81 47.58L37.33 47.58L37.03 47.65L36.67 47.59L36.29 47.61L35.84 47.68L35.34 47.65L34.30 47.96L33.92 48.02L33.79 48.00L33.60 47.90L33.36 47.86L32.98 47.93L32.47 47.92L32.17 47.75L31.75 47.69L31.61 47.71L31.39 47.84L31.15 47.90L30.96 47.91L30.76 48.14L30.80 48.21L30.90 48.19L30.91 48.26L30.83 48.30L30.63 48.27L30.56 48.31L30.57 48.47L30.68 48.73L30.60 48.88L30.48 49.37L30.33 49.59L30.29 49.74L30.22 49.75L30.10 49.67L29.80 49.62L29.74 49.70L29.73 49.82L29.69 49.88L29.62 49.90L29.36 49.88L29.30 49.92L29.31 50.09L29.28 50.15L29.08 50.09L29.02 50.14L29.03 50.23L29.01 50.26L28.83 50.28L28.62 50.47L28.41 50.40L28.37 50.53L28.24 50.59L28.20 50.71L28.31 50.95L28.28 51.01L28.19 51.11L28.14 51.13L28.07 51.34L27.74 51.60L27.77 51.74L27.96 52.08L27.96 52.29L27.93 52.44L27.89 52.54L27.81 52.60L27.77 52.69L27.59 52.84L27.50 53.15L27.57 53.39L27.70 53.64L27.90 53.84L27.97 54.06L27.94 54.28L28.12 54.52L28.34 54.70L28.48 54.77L28.62 54.93L28.77 54.96L29.11 55.21L29.26 55.26L29.35 55.35L29.41 55.52L29.50 55.60L29.68 55.58L29.79 55.60L29.96 55.86L30.06 56.16L30.00 56.37L29.78 56.56L29.71 56.68L29.63 56.95L29.66 57.01L29.68 57.26L29.58 57.41L29.55 57.53L29.36 57.73L29.29 57.88L29.20 58.39L29.19 58.52L29.25 58.74L29.16 58.91L29.28 59.19L29.39 59.32L29.46 59.34L29.63 59.27L29.75 59.36L29.72 59.51L29.86 59.82L29.87 60.02L30.02 60.28L30.21 60.42L30.25 60.51L30.21 60.61L30.29 60.90L30.26 61.08L30.20 61.21L29.84 61.37L29.75 61.38L29.44 61.26L29.30 61.08L29.16 60.97L29.01 60.92L28.90 60.95L28.76 61.12L28.70 61.38L28.63 61.52L28.33 61.69L28.20 61.91L27.87 62.29L27.79 62.52L27.86 62.91L27.93 63.06L28.22 63.67L28.46 63.85L28.57 64.03L28.72 64.68L28.90 64.98L28.89 65.20L28.74 65.64L28.89 66.33L28.97 66.41L29.13 66.50L29.74 66.58L29.81 66.56L29.86 66.82L30.09 66.87L30.19 66.95L30.17 67.05L30.09 67.17L30.17 67.34L30.12 67.54L29.96 67.63L29.93 67.75L29.83 67.93L29.57 68.01L29.37 68.15L29.24 68.42L29.23 68.54L29.26 68.56L29.22 68.65L29.13 68.67L28.80 69.21L28.70 69.29L28.60 69.31L28.29 69.87L27.92 70.23L27.56 70.33L27.30 70.16L27.18 69.94L27.09 69.86L27.00 69.88L26.90 69.97L26.59 69.91L26.27 69.94L26.09 69.71L25.85 69.75L25.72 69.91L25.63 69.96L25.47 70.01L24.99 70.03L24.83 70.08L24.61 70.27L24.41 70.37L23.84 70.85L23.52 71.42L23.24 71.72L22.97 71.92L22.88 72.20L22.82 72.28L22.76 72.31L22.59 72.22L22.50 72.24L22.18 72.54L21.98 72.88L21.82 72.96L21.76 73.04L21.59 73.69L21.54 73.80L21.23 74.11L21.24 74.22L21.37 74.34L21.39 74.41L21.36 74.57L21.27 74.66L20.89 74.85L20.78 74.82L20.66 74.74L20.54 74.79L20.41 75.06L20.29 75.18L20.19 75.23L20.07 75.56L19.92 75.68L19.88 75.81L19.88 76.00L19.84 76.09L19.58 76.21L19.57 76.36L19.39 76.63L19.36 76.76L19.36 76.90L19.27 76.99L19.18 77.28L18.92 77.48L18.85 77.66L18.63 77.90L18.61 78.03L18.56 78.10L18.38 78.16L18.28 78.24L18.23 78.34L18.20 78.50L18.03 78.69L17.99 78.80L17.69 79.12L17.57 79.43L17.34 79.64L17.21 79.95L16.97 80.29L16.95 80.41L16.98 80.67L16.91 80.80L16.76 80.88L16.65 80.80L16.49 80.81L16.36 81.05L16.24 81.11L16.02 81.16L15.96 81.24L15.91 81.37L15.90 81.55L15.98 81.95L15.76 82.57L15.76 82.86L15.52 83.21L15.53 83.31L15.64 83.53L15.64 83.58L15.52 83.74L15.32 83.79L15.22 83.90L15.20 84.18L15.08 84.31L14.91 84.70L14.91 84.80L14.97 84.90L14.96 85.00L14.92 85.07L14.72 85.20L14.69 85.30L14.72 85.49L14.69 85.59L14.51 85.79L14.49 85.92L14.52 86.09L14.44 86.33L14.47 86.83L14.45 86.97L14.34 87.13L14.37 87.44L14.30 87.60L14.39 87.82L14.46 87.93L14.46 88.06L14.56 88.24L14.57 88.34L14.53 88.42L14.39 88.51L14.34 88.66L14.07 89.06L13.78 89.27L13.60 89.30L13.23 89.50L13.16 89.61L13.08 89.63L13.08 89.72L13.01 89.79L12.82 89.82L12.49 90.06L12.38 90.06L12.31 90.00L12.22 90.01L12.11 90.14L12.00 90.15L11.50 90.46L11.37 90.68L10.46 91.26L10.38 91.42L10.25 91.44L9.98 91.65L9.61 91.96L9.43 92.17L8.76 92.58L8.56 92.97L8.49 93.03L8.17 93.15L8.04 93.27L7.71 93.47L7.57 93.50L7.48 93.43L7.35 93.47L7.27 93.55L7.20 93.70L7.12 93.77L6.97 93.75L6.86 93.77L6.75 93.93L6.73 94.09L6.58 94.24L6.48 94.29L6.32 94.47L6.17 94.52L6.09 94.65L6.01 94.65L5.97 94.73L5.79 94.80L5.76 94.93L5.61 95.00L5.54 95.08L5.52 95.28L5.45 95.47L5.21 95.77L5.16 95.89L5.12 95.93L5.02 95.95L4.96 96.02L4.96 96.13L5.03 96.26L5.01 96.32L4.76 96.48L4.57 96.73L4.51 96.85L4.32 97.06L4.26 97.25L4.04 97.47"/></svg><span class="z m" style="left:86.6%;top:8.1%">Mina Los Bronces</span><span class="b" style="left:68.8%;top:39.1%">Lo Barnechea</span><span class="b" style="left:44.9%;top:49.1%">Santiago</span><span class="d" style="left:14.6%;top:88.3%">Talagante</span></div><p id="osm">Ríos: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p></div></header>
+<nav class="in" aria-label="Las cuatro secciones">
+<a href="#linea-de-tiempo"><div><h2>Línea de tiempo</h2><p>Qué pasó y cuándo, desde los antecedentes hasta hoy.</p><small id="c0"></small></div><svg id="d0" aria-hidden="true"></svg></a>
+<a href="#argumentos"><div><h2>Argumentos</h2><p>Qué se discute, qué posiciones hay en cada tema y quién las sostiene, con citas.</p><small id="c1"></small></div><svg id="d1" aria-hidden="true"></svg></a>
+<a href="#actores"><div><h2>Mapa de actores</h2><p>Cómo aparecen, cambian y se cortan las relaciones entre los principales actores.</p><small id="c2"></small></div><svg id="d2" aria-hidden="true"></svg></a>
+<a href="#datos"><div><h2>Datos</h2><p>Quién midió el agua, dónde y qué días, y lo que reportan las personas.</p><small id="c3"></small></div><svg id="d3" aria-hidden="true"></svg></a>
+</nav></div>
+<div class="v-linea-de-tiempo" id="v-linea-de-tiempo" hidden><header><div class="in"><h1>Los Bronces y el Mapocho: la controversia, paso a paso</h1><p id="baj">Cargando los acontecimientos…</p>
+<h2>La emergencia, día por día</h2><p class="sub">Cada cuadro es un acontecimiento registrado; los más claros son los principales. Toca un día para leerlo.</p><svg id="g" role="img" aria-label="Acontecimientos por día y por tipo durante la emergencia; la lista completa está más abajo"></svg></div></header>
+<div id="ctl"><div class="in"><div class="seg" role="group" aria-label="Cuánto mostrar"><button id="b1" aria-pressed="true">Lo principal</button><button id="b0" aria-pressed="false">Todo</button></div>
+<select id="tipo" aria-label="Tipo de acontecimiento"></select><select id="ir" aria-label="Ir a un período"></select><input type="search" id="q" placeholder="Buscar" aria-label="Buscar en los acontecimientos"></div></div>
+<main class="in"><p id="n" role="status"></p><div id="lin"></div></main>
+<div id="px"><div class="in"><h2>Fechas que vienen</h2><ol></ol></div></div>
+<footer><div class="in"><p>«Lo principal» es una selección hecha para esta investigación. Que un acontecimiento siga a otro no significa que sea su consecuencia.</p><p id="act"></p></div></footer>
+<div id="tip" hidden></div></div>
+<div class="v-argumentos" id="v-argumentos" hidden><header><div class="in"><h1>Qué se discute sobre Los Bronces y el Mapocho, y con qué argumentos</h1><p id="baj">Cargando…</p>
+<ol id="pq"></ol></div></header>
+<main><div class="in"><h2>Tema por tema</h2><p class="lead">Cada color marca una posición distinta dentro de un tema. El color se repite de un tema a otro, pero no indica un mismo bando.</p><div class="fil"><label for="g">Mostrar a</label><select id="g"></select></div><div id="dis"></div></div></main>
+<div id="ac"><div class="in"><h2>Quiénes hablan</h2><p class="lead">Toca un grupo para ver sus voces. Cada posición lleva a sus citas.</p><div id="gr"></div></div></div>
+<footer><div class="in"><p>Las citas son textuales y cada una enlaza a su fuente. Los temas y posiciones son una interpretación preliminar. Las citas, fuentes y actores son una selección primaria y no representan el universo de lo publicado, ni de la participación general en la controversia.</p><p id="act"></p></div></footer></div>
+<div class="v-actores" id="v-actores" hidden><header><div class="in"><h1>Cómo cambian las relaciones entre los actores del Mapocho</h1><p id="baj">Cargando…</p></div></header>
+<main><div class="in"><div id="vi" role="radiogroup" aria-label="Período"><label><input type="radio" name="p" value="0" checked>Desde 2011</label><label><input type="radio" name="p" value="1">Solo desde el derrame</label></div>
+<div id="bar"><div class="f1"><div id="fe"></div><button id="an" aria-label="Momento anterior">‹</button><button id="pl"></button><button id="sg" aria-label="Momento siguiente">›</button></div><p id="fr" aria-live="polite"></p><input type="range" id="ti" min="0" step="1" aria-label="Momento"><div class="ej" id="ej" aria-hidden="true"></div></div>
+<div id="ley" role="group" aria-label="Tipos de relación"></div><div id="ma"></div><section id="pa"></section></div></main>
+<footer><div class="in"><p>Cada cambio se apoya en un documento. Una línea se corta solo cuando un documento muestra que la relación terminó o se suspendió. Se atenúa cuando pasan más de tres años sin noticias de ella, lo que no significa que haya terminado. Que falte una línea tampoco significa que no haya relación: es una selección de los actores principales y de lo que se ha encontrado publicado.</p><p id="act"></p></div></footer></div>
+<div class="v-datos" id="v-datos" hidden><header><div class="in"><h1>Quién midió el agua del Mapocho, dónde y qué días</h1><p id="baj">Cargando los datos…</p>
+<div class="src" id="src" role="group" aria-label="Mostrar u ocultar fuentes"></div></div></header>
+<div id="ctl"><div class="in"><label>Qué se midió<select id="par"></select></label><label>Período<select id="per"><option value="2026-11-18">Emergencia (desde el 18 de noviembre)</option><option value="2026-01-01">Todo 2026</option></select></label>
+<div class="day"><output id="fd"></output><button id="ply">Recorrer</button><button id="men" aria-label="Día anterior">‹</button><input type="range" id="dia" min="0" aria-label="Día"><button id="mas" aria-label="Día siguiente">›</button></div></div></div>
+<main class="in">
+<section id="s-mapa"><h2>El río ese día</h2><p id="ms"></p><div class="seg" role="group" aria-label="Zona"><button data-z="0" aria-pressed="true">De la mina a Lo Barnechea</button><button data-z="1" aria-pressed="false">Hasta El Monte</button></div>
+<div class="dos"><div><svg id="mapa" role="group" aria-label="Mapa de las mediciones del día"></svg><div class="key" id="mk"></div><p class="nota">Ríos: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Los puntos marcados como aproximados se ubicaron sobre el río a partir de la descripción del lugar.</p></div>
+<div><h3 id="pt"></h3><svg id="perfil" role="img" aria-label="Valor de cada medición del día según su distancia a la mina"></svg><div id="lista" tabindex="0" aria-label="Mediciones del día"></div><div id="rd"></div></div></div></section>
+<section><h2>Las series, tramo por tramo</h2><p id="ss"></p><div class="key" id="sk"></div><p class="nota" id="hi" style="max-width:none"></p><div id="ser"></div></section>
+<section><h2>Qué días hay datos</h2><p id="cs"></p><div class="key" id="ck"><span><i class="m"></i>Metales</span><span><i class="p"></i>Solo pH, conductividad u otros datos de terreno</span><span><i class="u"></i>Rango de varios días</span><span><i class="c"></i>Reporte ciudadano</span><span><i></i>Sin datos reunidos</span></div><div class="scroll"><table id="cal"></table></div></section>
+<section><h2>Mediciones aisladas de otros actores</h2><p>Muestras sueltas, algunas de un solo punto. También aparecen en el mapa y en los gráficos cuando se conoce su lugar y su fecha. No siempre se publicó el laboratorio, la hora o si el metal es total o disuelto.</p><label style="margin-top:14px;max-width:340px">Quién midió<select id="qui"></select></label><div class="scroll"><table class="stack" id="ot"></table></div><button id="todas" style="margin-top:14px"></button></section>
+<section><h2>Lo que reportan las personas</h2><p id="rs"></p><div id="rl"></div></section>
+<section id="fuentes"><h2>De dónde salen los datos</h2><div class="fu" id="fu"></div></section>
+</main>
+<footer><div class="in"><p id="act"></p></div></footer>
+<div id="tip" hidden></div></div>
+
+<script>
+// Archivo armado por armar.py a partir de plantilla.html y de las cuatro páginas. Cada página corre dentro de su propia vista.
+const HERR={copia:{},vistas:{},ini:{},alto:50,
+  bajar(u){return this.copia[u]??=fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()})},
+  entorno(id,dir){const R=document.getElementById('v-'+id),W=window,H=this;return{
+    document:{getElementById:i=>R.querySelector('#'+CSS.escape(i)),querySelector:s=>R.querySelector(s),querySelectorAll:s=>R.querySelectorAll(s),addEventListener:(...a)=>R.addEventListener(...a),fonts:document.fonts},
+    fetch:u=>H.bajar(dir+'/'+u).then(d=>({ok:true,json:()=>d})),
+    location:{search:'',get hash(){const h=W.location.hash.slice(1);return h.startsWith(id+'-')?'#'+h.slice(id.length+1):''}},
+    history:{replaceState:(a,b,h)=>W.history.replaceState(null,'','#'+id+'-'+h.slice(1))},
+    scrollTo:o=>W.scrollTo({...o,top:o.top-H.alto}),
+    ResizeObserver:class{constructor(f){this.o=new W.ResizeObserver(()=>{if(!R.hidden)f()})}observe(e){this.o.observe(e)}},
+    addEventListener:(t,f)=>{W.addEventListener(t,()=>{if(!R.hidden)f()});R.addEventListener('vuelve',()=>f())}}}};
+</script>
+<script>
+HERR.ini['linea-de-tiempo']=()=>{const{document,fetch,location,history,scrollTo,ResizeObserver,addEventListener}=HERR.entorno('linea-de-tiempo','tiempo');
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const TI={F:'En la mina, el río y el agua potable',G:'Gobierno y organismos públicos',J:'Tribunales y Fiscalía',P:'Congreso, municipios y Gobierno Regional',E:'La empresa',O:'Organizaciones, vecinos y trabajadores'};
+const CE={D:'',C:'Confirmado por varias fuentes',A:'Según lo informado por un actor o un medio',P:'Comprobado solo en parte'};
+const M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),MC=M.map(m=>m.slice(0,3)),DS='domingo lunes martes miércoles jueves viernes sábado'.split(' ');
+const T0='2026-11-25',G0='2026-11-23';
+const ut=s=>Date.UTC(+s.slice(0,4),(+s.slice(5,7)||1)-1,+s.slice(8,10)||1)/864e5,iso=n=>new Date(n*864e5).toISOString().slice(0,10);
+const dm=s=>(+s.slice(8))+' de '+M[+s.slice(5,7)-1];
+let D,prin=true;
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const per=e=>e.i>=T0||e.i==='2026-12'?'em':e.i>='2026'?'p26':'an';
+const PE={an:['Antecedentes','De los primeros registros reunidos hasta 2025.'],p26:['2026, antes del primer derrame',''],em:['La emergencia','Desde el rebalse del 25 de noviembre de 2026.']};
+function fecha(e){const y=e.i.slice(0,4),m=+e.i.slice(5,7),d=+e.i.slice(8);
+  if(per(e)==='em')return d?[`${d} ${MC[m-1]}`,DS[new Date(ut(e.i)*864e5).getUTCDay()]]:['Diciembre','sin día preciso'];
+  return[y,!m?'':d?`${d} de ${M[m-1]}`:M[m-1]]}
+function ev(e){
+  const ex=[];if(e.f&&e.f!==e.i)ex.push('hasta el '+(e.f.length>7?dm(e.f):M[+e.f.slice(5,7)-1]));if(e.a==='Ap')ex.push('fecha aproximada');
+  const li=e.d.map(k=>{const[t,f,p,u,n]=D.docs[k],a=esc(t)||'Documento';return`<li>${u&&/^https?:/.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${a}</a>`:a}${n?` (${esc(n)})`:''}<br><small>${esc([f,p.length>9?dm(p)+' de '+p.slice(0,4):p].filter(Boolean).join(', '))}</small></li>`}).join('');
+  return`<article class="e ${e.k}${e.h?'':' m'}" id="${e.id}"><p class="t"><b>${TI[e.k]}</b>${ex.length?' · '+ex.join(' · '):''}</p><h4>${esc(e.n)}</h4>${e.t?`<p>${esc(e.t)}</p>`:''}${e.p?`<p><b style="font-weight:600">${/^(Falta|Pendiente|No se (sabe|conoce)|Sin (sentencia|resolución))/.test(e.p)?'Por saber':'Después'}:</b> ${esc(e.p)}</p>`:''}<details><summary>${e.d.length===1?'Ver la fuente':`Ver las ${e.d.length} fuentes`}</summary><ul>${li}</ul><small>${[esc(e.l),CE[e.c]].filter(Boolean).join('. ')}</small></details></article>`}
+const orden=e=>e.i==='2026-12'?'2026-12-00':e.i;
+function lista(){
+  const t=$('tipo').value,q=fold($('q').value.trim());
+  const L=D.eventos.filter(e=>(!t||e.k===t)&&(q?e._.includes(q):(!prin||e.h)));
+  $('n').textContent=q?`${L.length} de ${D.eventos.length} acontecimientos contienen «${$('q').value.trim()}».`:`Se muestran ${L.length} de ${D.eventos.length} acontecimientos.`;
+  $('lin').innerHTML=Object.keys(PE).map(p=>{const X=L.filter(e=>per(e)===p);if(!X.length)return'';
+    const g=new Map();for(const e of X){const f=fecha(e).join('|');g.has(f)?g.get(f).push(e):g.set(f,[e])}
+    return`<section id="${p}"><h2>${PE[p][0]}</h2>${PE[p][1]?`<p>${PE[p][1]}</p>`:''}${[...g].map(([f,x])=>{const[a,b]=f.split('|');return`<div class="d" id="d${x[0].i}"><div><span class="yr">${a}</span><small>${b}</small></div><div class="ev">${x.map(ev).join('')}</div></div>`}).join('')}</section>`}).join('')||'<p style="margin-top:20px">Nada coincide. Prueba con otra palabra o con otro tipo.</p>'}
+function modo(p){prin=p;$('b1').setAttribute('aria-pressed',p);$('b0').setAttribute('aria-pressed',!p)}
+function ve(id){let n=$(id);if(!n){modo(false);$('tipo').value='';$('q').value='';lista();n=$(id)}n?.scrollIntoView({block:'start'})}
+let geo;
+function graf(){
+  const s=$('g'),W=s.clientWidth;if(!W||!D)return;
+  const E=D.eventos.filter(e=>e.i>=G0&&e.i.length>7),a=ut(G0),z=ut(E.at(-1).i),n=z-a+1,w=W/n,c=Math.min(w-1.5,11),pt=c+2;
+  let y=4,h="";
+  for(const k of Object.keys(TI)){const X=E.filter(e=>e.k===k),by={};for(const e of X)(by[e.i]??=[]).push(e);
+    const mx=Math.max(1,...Object.values(by).map(v=>v.length));y+=16;h+=`<text class="ln" x="0" y="${y}">${TI[k]}</text>`;
+    y+=Math.max(0,mx*pt+2);
+    h+=`<line x1="0" x2="${W}" y1="${y+1}" y2="${y+1}" stroke="#2c5a65"/>`;
+    for(const[d,v]of Object.entries(by))v.sort((p,q)=>q.h-p.h).forEach((e,i)=>{h+=`<rect x="${(ut(d)-a)*w+(w-c)/2}" y="${y-1-(i+1)*pt+1}" width="${c}" height="${c}" rx="1.5" fill="${k==='F'?'#f0743a':'#8fd6cc'}" opacity="${e.h?1:.5}"/>`});
+    y+=8}
+  const paso=Math.ceil(62/w);
+  for(let i=n-1;i>=0;i-=paso){const x=i*w+w/2,d=iso(a+i),anc=x>W-30?'end':x<30?'start':'middle';h+=`<text x="${anc==='end'?W:anc==='start'?0:x}" y="${y+14}" text-anchor="${anc}">${+d.slice(8)} ${MC[+d.slice(5,7)-1]}</text>`}
+  h+=`<rect id="cur" y="0" width="${w}" height="${y}" fill="#fff" opacity="0"/>`;
+  s.setAttribute('height',y+20);s.setAttribute('viewBox',`0 0 ${W} ${y+20}`);s.innerHTML=h;geo={a,n,w,E}}
+const dia=ev=>{const r=$('g').getBoundingClientRect(),i=Math.max(0,Math.min(geo.n-1,Math.floor((ev.clientX-r.left)/geo.w)));return[i,iso(geo.a+i)]};
+$('g').addEventListener('pointermove',v=>{if(!geo||v.pointerType==='touch')return;const[i,d]=dia(v),X=geo.E.filter(e=>e.i===d),c=$('cur');c.setAttribute('x',i*geo.w);c.setAttribute('opacity',.14);
+  const t=$('tip');t.hidden=false;t.innerHTML=`<b>${dm(d)}</b><br>`+(X.length?X.slice(0,7).map(e=>esc(e.n)).join('<br>')+(X.length>7?`<br>y ${X.length-7} más`:''):'Sin acontecimientos registrados');
+  t.style.left=Math.min(v.clientX+14,innerWidth-t.offsetWidth-8)+'px';t.style.top=Math.min(v.clientY+14,innerHeight-t.offsetHeight-8)+'px'});
+$('g').addEventListener('pointerleave',()=>{$('tip').hidden=true;$('cur')?.setAttribute('opacity',0)});
+$('g').addEventListener('click',v=>{if(!geo)return;const[,d]=dia(v),X=geo.E.filter(e=>e.i===d);if(!X.length)return;$('tip').hidden=true;modo(false);$('tipo').value='';$('q').value='';lista();ve('d'+d)});
+$('b1').onclick=()=>{modo(true);lista()};$('b0').onclick=()=>{modo(false);lista()};$('tipo').onchange=lista;$('q').oninput=lista;
+$('ir').onchange=e=>{const v=e.target.value;if(v)ve(v);e.target.value=''};
+$('px').onclick=e=>{const v=e.target.dataset?.e;if(v)ve(v)};
+const obs=new ResizeObserver(graf);
+fetch('datos.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;
+  for(const e of d.eventos)e._=fold([e.n,e.t,e.p,e.l,...e.d.map(k=>d.docs[k][1])].join(' '));
+  d.eventos.sort((a,b)=>orden(a)<orden(b)?-1:orden(a)>orden(b)?1:0);
+  const u=d.eventos.at(-1).i,nd=Object.keys(d.docs).length;
+  $('baj').textContent=`${d.eventos.length} acontecimientos desde ${d.eventos[0].i.slice(0,4)} hasta el ${dm(u)} de ${u.slice(0,4)}, con las fuentes de cada uno: ${nd} documentos entre expedientes, comunicados, declaraciones y prensa.`;
+  $('tipo').innerHTML='<option value="">Todos los tipos</option>'+Object.entries(TI).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('ir').innerHTML=`<option value="">Ir a…</option><option value="an">Antecedentes</option><option value="p26">2026, antes del derrame</option><option value="em">La emergencia</option><option value="d${u}">Último día registrado</option>`;
+  const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date()),P=d.proximas.filter(p=>p.i>=hoy);
+  $('px').hidden=!P.length;$('px').querySelector('ol').innerHTML=P.map(p=>`<li><b>${p.a?'Hacia el ':''}${dm(p.i)}</b>${esc(p.t)}.<br><button data-e="${p.e}">Ver el acontecimiento</button></li>`).join('');
+  $('act').textContent=`Actualizada el ${dm(d.corte.slice(0,10))} de ${d.corte.slice(0,4)} a las ${d.corte.slice(11)} (hora de Chile).`;
+  lista();obs.observe($('g'));graf();document.fonts?.ready.then(graf)
+}).catch(e=>{console.error(e);$('baj').textContent='No se pudieron cargar los acontecimientos. Vuelve a abrir la página.'})
+}
+};
+</script>
+<script>
+HERR.ini['argumentos']=()=>{const{document,fetch,location,history,scrollTo,ResizeObserver,addEventListener}=HERR.entorno('argumentos','argumentos');
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+const dm=s=>s.length<7?s:(s.length<10?'':+s.slice(8)+' de ')+M[+s.slice(5,7)-1]+(s<'2026-11'?' de '+s.slice(0,4):'');
+let D;
+const fu=d=>{const[t,f,,u,n]=D.docs[d];return`<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(t)}">${esc(f)}</a>${n?` (${esc(n)})`:''}`};
+const cit=c=>`<blockquote>«${esc(c.c)}»<small><b>${esc(c.w)}</b>${c.x?`. ${esc(c.x)}`:''}. ${[c.x?'':dm(D.docs[c.d][2]),fu(c.d),c.tr?'traducido del inglés':''].filter(Boolean).join(', ')}</small></blockquote>`;
+const id=(i,j)=>`p${i+1}-${j+1}`,uno=a=>[...new Set(a)];
+function pos(r,i,j,g){const c=g?r.c.filter(x=>x.g===g):r.c;if(!c.length)return'';
+  const w=uno(c.map(x=>x.w.replace(/^Anglo American,.*/,'Anglo American'))),v=g?c.length:r.v,n=c.length-v;
+  return`<article class="a c${j}" id="${id(i,j)}"><h4>${esc(r.t)}</h4><p class="jt">${esc(w.slice(0,4).join(' · '))}${w.length>4?` y ${w.length-4} más`:''}</p>${c.slice(0,v).map(cit).join('')}${n>0?`<details><summary>${n>1?`Ver otras ${n} citas`:'Ver otra cita'}</summary>${c.slice(v).map(cit).join('')}</details>`:''}</article>`}
+function pinta(){const g=$('g').value;
+  $('dis').innerHTML=D.preg.map((p,i)=>{const h=p.r.map((r,j)=>pos(r,i,j,g)).join('');return h?`<section class="q" id="q${i+1}"><h3>${i+1}. ${esc(p.t)}</h3><p>${esc(p.n)}</p><div class="ps">${h}</div></section>`:''}).join('')}
+const ficha=a=>`<article class="f"><h4>${esc(a.n)}</h4>${a.d?`<p>${esc(a.d)}</p>`:''}${a.h.length?`<h5>Qué ha hecho</h5><ul>${a.h.map(([f,t,d])=>`<li>${esc(t)} <small>(${[dm(f),fu(d)].join(', ')})</small></li>`).join('')}</ul><h5>Qué sostiene</h5>`:''}<ul class="k">${a.r.map(([i,j])=>`<li><a class="c${j}" href="#${id(i,j)}">${esc(D.preg[i].r[j].t)}</a></li>`).join('')}</ul></article>`;
+const ir=h=>{const e=$(h);if(e){const d=e.closest('details');if(d)d.open=true;e.scrollIntoView()}};
+fetch('datos.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;
+  const G=Object.entries(d.grupos),nr=d.preg.reduce((s,p)=>s+p.r.length,0),nc=d.preg.reduce((s,p)=>s+p.r.reduce((t,r)=>t+r.c.length,0),0);
+  $('baj').textContent=`${d.preg.length} temas, ${nr} posiciones y ${nc} citas de comunidades, organizaciones, agricultores, trabajadores, especialistas, autoridades y empresas. Las citas anteriores al derrame del 25 de noviembre de 2026 llevan su año y su contexto.`;
+  $('pq').innerHTML=d.preg.map((x,i)=>`<li><a href="#q${i+1}">${i+1}. ${esc(x.t)}</a><ul>${x.r.map((r,j)=>`<li><a class="c${j}" href="#${id(i,j)}">${esc(r.t)}</a></li>`).join('')}</ul></li>`).join('');
+  $('g').innerHTML='<option value="">todas las voces</option>'+G.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+  $('gr').innerHTML=G.map(([k,n])=>{const a=d.act.filter(x=>x.g===k);return a.length?`<details class="gr"><summary><h3>${esc(n)}</h3><small>${a.length===1?'1 voz':a.length+' voces'}</small></summary><div class="fs">${a.map(ficha).join('')}</div></details>`:''}).join('');
+  $('act').textContent=`Esta página se actualiza cada semana. Última actualización: ${dm(d.corte.slice(0,10))} de ${d.corte.slice(0,4)} a las ${d.corte.slice(11)} (hora de Chile).`;
+  pinta();$('g').onchange=()=>{pinta();$('dis').parentNode.scrollIntoView()};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();if($('g').value){$('g').value='';pinta()}history.replaceState(null,'',a.hash);ir(a.hash.slice(1))}});
+  if(location.hash)ir(location.hash.slice(1))
+}).catch(e=>{console.error(e);$('baj').textContent='No se pudieron cargar los datos. Vuelve a abrir la página.'})
+}
+};
+</script>
+<script>
+HERR.ini['actores']=()=>{const{document,fetch,location,history,scrollTo,ResizeObserver,addEventListener}=HERR.entorno('actores','actores');
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),fl=s=>(s[8]?+s.slice(8,10)+' de ':'')+M[+s.slice(5,7)-1]+' de '+s.slice(0,4);
+const T={r:'Denuncia, demanda o sanciona',o:'Critica o discrepa',v:'Trabajan juntos o acuerdan',x:'Terminó o se suspendió'},DE='2026-11-25',quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let D,EV,PA,K,i=0,sel='',tip='',solo=false,rel=0;
+const nom=k=>D.actores[k][0].replace(/\u00ad/g,''),cl=e=>e[1]+'-'+e[2],vieja=(a,b)=>+b.slice(0,4)*12+ +b.slice(5,7)-(+a.slice(0,4)*12+ +a.slice(5,7))>36;
+const fu=d=>{const[t,f,u,n]=D.docs[d];return`<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(t)}">${esc(f)}</a>${n?` (${esc(n)})`:''}`};
+function estado(n){const m={};PA.slice(0,n+1).forEach((f,j)=>{for(const k in m)if(m[k].t==='x'&&m[k].j<j)m[k].fuera=true;
+  EV.filter(e=>e[0]===f).forEach(e=>{const k=cl(e),a=m[k];m[k]={t:e[3],f:e[0],j,antes:a&&!a.fuera?(a.j===j?a.antes:a.t):'',era:a&&a.j===j?a.era:!!a,e}})});return m}
+const hoy=()=>i===PA.length-1?D.corte:PA[i];
+function que(x){return x.t==='x'?'Se corta':!x.antes?(x.era?'Vuelve':'Aparece'):x.antes!==x.t?'Cambia':'Continúa'}
+function pinta(){
+  const m=estado(i),f=PA[i],viva={},nuevos=[];
+  for(const k in m){const x=m[k];if(x.fuera)continue;const[a,b]=k.split('-');x.vieja=x.t!=='x'&&!D.fijas.includes(k)&&vieja(x.f,hoy());
+    const v=(!sel||a===sel||b===sel)&&(!tip||x.t===tip);for(const q of[a,b]){const w=viva[q]??={};w.on=true;if(v)w.v=true;if(!x.vieja&&x.t!=='x')w.act=true;if(x.t!=='x')w.queda=true}
+    if(x.j===i)nuevos.push([k,x])}
+  const antes=i?new Set(Object.entries(estado(i-1)).filter(([,x])=>!x.fuera&&x.t!=='x').flatMap(([k])=>k.split('-'))):new Set;
+  viva.anglo={...viva.anglo,on:true,act:true,queda:true};
+  if(sel&&!viva[sel]?.on&&!EV.some(e=>e[0]<=f&&(e[1]===sel||e[2]===sel)))sel='';
+  for(const k of K){const p=$('l-'+k),c=$('c-'+k),x=m[k],on=x&&!x.fuera,[a,b]=k.split('-'),v=on&&(!sel||a===sel||b===sel)&&(!tip||x.t===tip);
+    if(on)p.setAttribute('class',`${x.t} on${x.j===i&&x.t!=='x'?' nu':''}${x.vieja?' vi':''}${v?'':' ap'}`);else p.setAttribute('class','');c.classList.toggle('on',!!(on&&x.t==='x'&&v))}
+  for(const k in D.actores){const e=$('n-'+k),w=viva[k]||{};e.className='n'+(w.on?' on':'')+(w.on&&!antes.has(k)&&k!=='anglo'&&w.queda?' nu':'')+(w.on&&!w.queda?' sa':'')+(w.on&&!w.act?' vi':'')+((sel||tip)&&!w.v&&k!==sel?' ap':'');e.setAttribute('aria-pressed',k===sel);e.tabIndex=w.on?0:-1}
+  $('fe').textContent=(i===PA.length-1?'Hoy: ':'')+fl(hoy());
+  const or={'Se corta':0,'Cambia':1,'Aparece':2,'Vuelve':3,'Continúa':4};nuevos.sort((a,b)=>or[que(a[1])]-or[que(b[1])]);
+  const hf=EV.filter(e=>e[0]===f);$('fr').innerHTML=`<b>${i===PA.length-1?'Último cambio, '+fl(f).replace(/ de \d+$/,'')+'. ':''}${que(nuevos[0][1])}.</b> ${esc(nuevos[0][1].e[4])}${hf.length>1?` <span style="color:var(--mut)">(y ${hf.length-1} más, abajo)</span>`:''}`;
+  $('ti').value=i;$('ti').setAttribute('aria-valuetext',fl(f));$('an').disabled=!i;$('sg').disabled=i===PA.length-1;
+  document.querySelectorAll('#ley button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.t===tip));
+  const p=e=>`<p>${esc(e[4])}<small>${fl(e[0])}, ${fu(e[5])}</small></p>`;
+  if(sel||tip){
+    const ks=K.filter(k=>m[k]&&(!sel||k.split('-').includes(sel))&&(!tip||(m[k].t===tip&&!m[k].fuera))).sort((a,b)=>!!m[a].fuera-!!m[b].fuera||(m[a].f<m[b].f?1:-1));
+    $('pa').innerHTML=`<div class="top"><h2>${esc(sel?nom(sel):T[tip])}</h2><button id="to">Ver todo el mapa</button></div><p class="t">${i===PA.length-1?'Hasta hoy':'Hasta el '+fl(f)}${sel&&tip?', solo «'+T[tip].toLowerCase()+'»':''}.</p><div class="ls">${ks.map(k=>{const[a,b]=k.split('-'),x=m[k];return`<article class="l" style="--c:var(--${x.t==='x'?'mut':x.t})"><h3>${esc(sel?nom(a===sel?b:a):nom(a)+' y '+nom(b))}</h3><div class="t">${T[x.t]}${x.vieja?', sin noticias hace más de tres años':''}</div>${EV.filter(e=>cl(e)===k&&e[0]<=f).reverse().map(p).join('')}</article>`}).join('')||'<p>No hay relaciones de este tipo en este momento.</p>'}</div>`}
+  else $('pa').innerHTML=`<h2>Qué cambió el ${fl(f)}</h2><p style="margin-top:6px">Toca un actor para ver la historia de sus relaciones.</p><div class="ls">${hf.map(e=>`<article class="l" style="--c:var(--${e[3]==='x'?'mut':e[3]})"><h3>${esc(nom(e[1])+' y '+nom(e[2]))}</h3><div class="t">${que(m[cl(e)])}: ${T[e[3]].toLowerCase()}</div>${p(e)}</article>`).join('')}</div>`.replace('el '+fl(f),(f[8]?'el ':'en ')+fl(f));
+}
+const boton=(t,p)=>{$('pl').innerHTML=`<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="${p}"/></svg><span>${t}</span>`;$('pl').setAttribute('aria-label',t)};
+const para=()=>{clearInterval(rel);rel=0;boton('Reproducir','M4 2l11 7-11 7z')};
+const va=n=>{i=Math.max(0,Math.min(PA.length-1,n));pinta()};
+function anda(){if(rel)return para();sel=tip='';if(i===PA.length-1)i=0;pinta();boton('Pausar','M4 2h4v14H4zM11 2h4v14h-4z');scrollTo({top:$('ma').getBoundingClientRect().top+scrollY-$('bar').offsetHeight,behavior:quieto?'auto':'smooth'});rel=setInterval(()=>{if(i>=PA.length-1)return para();va(i+1);if(i===PA.length-1)para()},3400)}
+function arma(){para();EV=D.eventos.filter(e=>!solo||e[0]>=DE);PA=[...new Set(EV.map(e=>e[0]))];$('ti').max=PA.length-1;i=PA.length-1;
+  const q=j=>`calc(8px + (100% - 16px)*${j/(PA.length-1)})`,d=PA.findIndex(f=>f>=DE),an=[2016,2020,2024].map(a=>[a,PA.findIndex(f=>f>=a+'')]);
+  $('ej').innerHTML=`<span style="left:0">${solo?fl(PA[0]).replace(/ de \d+$/,''):PA[0].slice(0,4)}</span>`+(solo?'':an.map(([a,j])=>`<span style="left:${q(j)};transform:translateX(-50%)">${a}</span>`).join('')+`<span style="left:${q(d)};transform:translateX(-50%)">Derrame</span>`)+'<span style="right:0">Hoy</span>';pinta()}
+const baja=()=>{const r=$('pa').getBoundingClientRect();if(r.top>innerHeight-160)$('pa').scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})};
+fetch('datos.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;K=[...new Set(d.eventos.map(cl))];
+  $('baj').textContent='Quién denuncia, quién critica y quiénes trabajan juntos en torno a la mina Los Bronces y el río Mapocho, desde 2011 hasta hoy. Las relaciones aparecen, cambian y a veces terminan.';
+  $('ley').innerHTML=['r','o','v'].map(k=>`<button data-t="${k}"><svg aria-hidden="true"><line class="${k}" x1="2" x2="36" y1="4" y2="4"/></svg>${T[k]}</button>`).join('')+'<span>× Se corta</span><span>Línea tenue: sin noticias hace más de tres años</span>';
+  const g=k=>{const[p,q]=k.split('-'),a=d.actores[p],b=d.actores[q],W=$('ma').clientWidth,h=$('n-anglo').offsetWidth/2/W*100,n=q==='anglo';
+    if(k==='gor-lob')return[`M${13+h} ${a[3]}C${23+h} ${a[3]} ${23+h} ${b[3]} ${13+h} ${b[3]}`,13+h,a[3]];
+    const o=n&&(a[2]===13||a[2]===87)?h*(a[3]<10||a[3]>90?.55:1):0,x=a[2]+(a[2]<50?o:-o);return[`M${x} ${a[3]}L${b[2]} ${b[3]}`,(x+b[2])/2,(a[3]+b[3])/2]};
+  const traza=()=>K.forEach(k=>{const[t,x,y]=g(k);$('l-'+k).setAttribute('d',t);$('c-'+k).style.cssText=`left:${x}%;top:${y}%`});
+  $('ma').innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${K.map(k=>`<path id="l-${k}"/>`).join('')}</svg>`+Object.entries(d.actores).map(([k,a])=>`<button class="n" id="n-${k}" style="left:${a[2]}%;top:${a[3]}%" lang="es">${esc(a[0])}<small>${esc(a[1])}</small></button>`).join('')+K.map(k=>`<span class="co" id="c-${k}" aria-hidden="true">×</span>`).join('');
+  traza();new ResizeObserver(traza).observe($('ma'));
+  $('act').textContent=`Última actualización: ${fl(d.corte)} a las ${d.corte.slice(11)} (hora de Chile).`;
+  $('ma').onclick=e=>{const b=e.target.closest('.n');para();const k=b?b.id.slice(2):'';sel=k===sel?'':k;pinta();if(sel)baja()};
+  $('ley').onclick=e=>{const b=e.target.closest('button');if(b){para();tip=tip===b.dataset.t?'':b.dataset.t;pinta()}};
+  $('pa').onclick=e=>{if(e.target.id==='to'){sel=tip='';pinta();$('ley').scrollIntoView({block:'center'})}};
+  $('ti').oninput=e=>{para();va(+e.target.value)};$('an').onclick=()=>{para();va(i-1)};$('sg').onclick=()=>{para();va(i+1)};$('pl').onclick=anda;
+  $('vi').onchange=e=>{solo=e.target.value==='1';sel=tip='';arma()};
+  arma()
+}).catch(e=>{console.error(e);$('baj').textContent='No se pudieron cargar los datos. Vuelve a abrir la página.'})
+}
+};
+</script>
+<script>
+HERR.ini['datos']=()=>{const{document,fetch,location,history,scrollTo,ResizeObserver,addEventListener}=HERR.entorno('datos','datos');
+{
+const $=i=>document.getElementById(i),X=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const N=(v,d=v<1?3:v<100?2:0)=>v.toLocaleString('es-CL',{maximumFractionDigits:d,useGrouping:true});
+const MS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const F=(s,y=0)=>{const[a,m,d]=s.split('-');return(d?+d+' de ':'')+MS[m-1]+(y?' de '+a:'')};
+const T0=Date.UTC(2026,0,1),iso=m=>new Date(T0+m*6e4).toISOString(),dI=f=>Math.round((Date.parse(f+'T00:00Z')-T0)/864e5),dF=i=>iso(i*1440).slice(0,10),hh=m=>iso(m).slice(11,16);
+const P={MnT:['Manganeso total','mg/L',.2],MnD:['Manganeso disuelto','mg/L',.2],CuT:['Cobre total','mg/L',.2],CuD:['Cobre disuelto','mg/L',.2],Fe:['Hierro total','mg/L',5],Al:['Aluminio total','mg/L',5],As:['Arsénico total','mg/L',.1],Cd:['Cadmio total','mg/L',.01],Mo:['Molibdeno total','mg/L',.01],pH:['pH (acidez)','',5.5],CE:['Conductividad eléctrica','µS/cm',750],Q:['Caudal del río','m³/s',null],Tu:['Turbiedad','',null]};
+const PN={...P,'Mn?':['Manganeso','mg/L',.2],'Cu?':['Cobre','mg/L',.2]};
+const TR=[['A','San Francisco, junto a la mina'],['B','San Francisco, tramo medio'],['C','San Francisco, antes de Yerba Loca'],['D','San Francisco, entre Yerba Loca y el Molina'],['E','Mapocho en Los Almendros'],['F','Mapocho en Lo Barnechea y San Enrique'],['G','Mapocho en la ciudad y aguas abajo'],['H','Esteros, quebradas y otros puntos'],['P','Planta de neutralización, dentro de la faena']];
+const FU=['Empresa','DGA','Otras fuentes'],RC='Reportes ciudadanos',TM={agua:'Agua',animales:'Animales domésticos y ganado',fauna:'Fauna silvestre',cultivos:'Cultivos y suelos',trabajo:'Trabajo y vida diaria',vegetacion:'Vegetación y riberas'},OC='https://ocdmapocho.cl/mapa.php';
+const cid=d=>on.has(3)?D.cid.r.filter(x=>dI(x.f)===d):[];
+const repo=(x,f)=>`<div class="rep">${ico(3)}<b>${X(TM[x.k]||x.k)}</b>, ${X(x.c)}${f?`<small>${F(x.f)}${x.a?' (fecha aproximada)':''}. ${x.r==='Con foto'?'Con foto':'Solo relato'}</small>`:''}<q>${X(x.t)}</q></div>`;
+let D,R=[],on=new Set([0,1,2,3]),par='MnT',ini,fin,dia,zona=0,timer=null,LG,allD,verT=false;
+const tip=(h,e)=>{const t=$('tip');if(!h){t.hidden=true;return}t.innerHTML=h;t.hidden=false;const r=t.getBoundingClientRect();t.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-r.width-8))+'px';t.style.top=Math.max(8,e.clientY+r.height+20>innerHeight?e.clientY-r.height-12:e.clientY+14)+'px'};
+// símbolos: círculo empresa, rombo DGA, cuadrado otras; hueco si el dato es aproximado o no indica la fracción
+const sim=(w,x,y,r,h,ex='')=>{const c=`fill="${h?'var(--hu,var(--bg))':`var(--s${w})`}" stroke="${h?`var(--s${w})`:'var(--hu,var(--bg))'}" stroke-width="${h?2:1.2}" ${ex}`,q=r*.9,z=r*1.2;x=+x.toFixed(1);y=+y.toFixed(1);return w===0?`<circle cx="${x}" cy="${y}" r="${r}" ${c}/>`:w===1?`<path d="M${x} ${y-z}L${x+z} ${y}L${x} ${y+z}L${x-z} ${y}Z" ${c}/>`:w===3?`<path d="M${x} ${y-z}L${x+z} ${y+q}L${x-z} ${y+q}Z" ${c}/>`:`<rect x="${x-q}" y="${y-q}" width="${2*q}" height="${2*q}" ${c}/>`};
+const ico=(w,h)=>`<svg class="sy" viewBox="0 0 20 20" aria-hidden="true">${sim(w,10,10,7,h)}</svg>`;
+const link=(u,s)=>/^https:\/\//.test(u||'')?`<a href="${X(u)}" target="_blank" rel="noopener">${X(s)}</a>`:X(s);
+const vt=(o,u=1,d)=>(o.c||'')+N(o.v,d)+(o.m!=null?' a '+N(o.m,d):'')+(u&&PN[o.p][1]?' '+PN[o.p][1]:'');
+const peor=o=>o.p==='pH'?o.v:(o.m??o.v),hueco=o=>!!(o.a||/\?/.test(o.p));
+const veces=o=>{const l=PN[o.p][2];return !l||o.p==='pH'?null:peor(o)/l};
+const flags=o=>[/\?/.test(o.p)?'no indica si es total o disuelto':'',o.a||'',o.cde?'enlace por agregar':''].filter(Boolean).join('; ');
+const casa=(p,q)=>p===q||p==='Mn?'&&(q==='MnT'||q==='MnD')||p==='Cu?'&&q==='CuT';
+function arma(){const id=D.ids;R=[];
+ D.emp.forEach(([l,t,p,v,c])=>R.push({l:id[l],t,p:D.par[p],v,c:c?'<':'',w:0,q:'Anglo American',e:1}));
+ D.notas.forEach(([l,t,p,n])=>R.forEach(x=>{if(x.l===id[l]&&x.t===t&&x.p===D.par[p])x.nl=n}));
+ D.otras.forEach(o=>{if(o.t!=null&&o.v!=null&&o.t>=0)R.push({...o,l:id[o.l],p:D.par[o.p]})});
+ LG=D.lugares;ini=dI($('per').value);fin=Math.max(dI(D.ult[0]),dI(D.ult[1].slice(0,10)),...R.map(r=>Math.floor(r.t/1440)),...D.cid.r.map(x=>dI(x.f)))}
+let S=[],G=[];
+function filtra(){S=R.filter(r=>on.has(r.w)&&casa(r.p,par)&&(r.t2??r.t)>=ini*1440);const i={pH:1,CE:2,Q:3,Tu:4}[par];G=i&&on.has(1)?D.dga.filter(d=>d[i]!=null&&d[0]>=ini*1440).map(d=>[d[0],d[i]]):[]}
+const enDia=(o,d)=>o.t2!=null?Math.floor(o.t/1440)<=d&&Math.floor(o.t2/1440)>=d:Math.floor(o.t/1440)===d;
+function delDia(d){const L=S.filter(o=>enDia(o,d)),g=G.filter(x=>Math.floor(x[0]/1440)===d);
+ if(g.length){const v=g.map(x=>x[1]),a=Math.min(...v),b=Math.max(...v);L.push({l:'DGA-LA',t:d*1440+720,p:par,v:a,m:b>a?b:null,w:1,q:'DGA',est:g.length})}return L}
+const hay=d=>S.some(o=>enDia(o,d))||G.some(x=>Math.floor(x[0]/1440)===d)||cid(d).length>0;
+const hora=o=>o.est?`${o.est} lecturas`:o.t2!=null?`${F(dF(Math.floor(o.t/1440)))} al ${F(dF(Math.floor(o.t2/1440)))}`:o.h||o.e&&o.t%1440!==720?hh(o.t):'';
+const ficha=(o,f)=>{const v=veces(o),g=flags(o);return`<b>${X(vt(o,1,4))}</b><br>${X(P[par][0]===PN[o.p][0]?'':PN[o.p][0]+'. ')}${X(LG[o.l].n)}<br>${o.w===0?'Empresa':X(o.q)}${f?', '+F(dF(Math.floor(o.t/1440))):''}${hora(o)?', '+X(hora(o)):''}${v>1?`<br>${N(v,v<10?1:0)} veces el límite de riego`:''}${g?`<br>${X(g[0].toUpperCase()+g.slice(1))}`:''}${o.nl?'<br>'+X(o.nl):''}${LG[o.l].x==='aproximada'?'<br>Ubicación aproximada':''}`};
+// Escala vertical común
+let ES;function escala(){const vs=[...S.filter(o=>/^(pH|Q|Tu)$/.test(par)||!/[HP]/.test(LG[o.l].t)).flatMap(o=>o.m!=null?[o.v,o.m]:[o.v]),...G.map(g=>g[1])].filter(v=>v>0),l=P[par][2],lin=/^(pH|Q|Tu)$/.test(par);if(!vs.length)vs.push(1);let a=Math.min(...vs,l||1e9),b=Math.max(...vs,l||0),tk=[];
+ if(lin){if(par==='pH'){a=Math.min(4,Math.floor(a));b=Math.max(9,b)}else a=0;const s0=(b-a)/4,pw=10**Math.floor(Math.log10(s0)),st=[1,2,5,10].find(k=>k*pw>=s0)*pw;b=Math.ceil(b/st)*st;for(let i=a;i<=b+st/9;i+=st)tk.push(+i.toFixed(6))}
+ else{a=Math.floor(Math.log10(a)+1e-9);b=Math.ceil(Math.log10(b)-1e-9);if(a===b)b++;for(let i=a;i<=b;i++)tk.push(10**i)}
+ ES={tk,k:v=>Math.max(-.02,Math.min(1.04,((lin?v:Math.log10(Math.max(v,1e-9)))-a)/(b-a))),lin}}
+const ejes=(w,y,L,r,li=1)=>ES.tk.map(t=>`<line x1="${L}" x2="${w-r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-7}" y="${y(t)+4}" text-anchor="end">${N(t)}</text>`).join('')+(P[par][2]&&li?`<line x1="${L}" x2="${w-r}" y1="${y(P[par][2])}" y2="${y(P[par][2])}" stroke="var(--ink)" stroke-dasharray="6 4" stroke-width="1.3"/>`:'');
+// Zona sensible: elige la marca más cercana al puntero
+function cerca(s,pts,clic){s._p=pts;if(s._ok)return;s._ok=1;const b=(e,d=26)=>{const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let m=null;(s._p||[]).forEach(p=>{const g=Math.hypot(p.x-x,p.y-y)-(p.r||4);if(g<d){d=g;m=p}});return m};
+ s.addEventListener('pointermove',e=>{const m=b(e);tip(m&&m.h(),e)});s.addEventListener('pointerleave',()=>tip());s.addEventListener('click',e=>{const m=b(e);if(m)tip(m.h(),e);clic&&clic(e,s)})}
+const rad=o=>{if(o.p==='pH')return 5+4*Math.max(0,5.5-o.v);const v=veces(o);return v==null?7:5+4.2*Math.log10(Math.max(1,v))};
+function mapa(){const s=$('mapa'),w=s.clientWidth,h=s.clientHeight;if(!w)return;const[x0,y0,x1,y1]=zona?[308500,6266500,379500,6331500]:[360600,6303700,378600,6332000],k=Math.min((w-24)/(x1-x0),(h-24)/(y1-y0)),ox=(w-k*(x1-x0))/2,oy=(h-k*(y1-y0))/2,x=e=>ox+(e-x0)*k,y=n=>oy+(y1-n)*k;
+ const L=delDia(dia),M={};L.forEach(o=>{const c=LG[o.l];if(!c.e)return;const a=M[o.l+o.w];if(!a||(o.p==='pH'?peor(o)<peor(a):peor(o)>peor(a)))M[o.l+o.w]=o});
+ let o=D.rios.map(r=>`<path class="rv" d="M${r[1].map(q=>x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join('L')}" stroke-width="${r[0]}"/>`).join('');const pts=[],oc=[];
+ const vis=(a,b)=>a>-5&&a<w+5&&b>-5&&b<h+5;
+ // lugares sin medición ese día
+ const uso=new Set(Object.values(M).map(o=>o.l)),LL=new Map();[...R.filter(r=>on.has(r.w)&&r.t>=ini*1440).map(r=>[r.l,r.w]),...(on.has(1)?[['DGA-LA',1]]:[])].forEach(([l,f])=>{if(!uso.has(l)&&LG[l].e)LL.set(l,f)});
+ LL.forEach((f,l)=>{const a=x(LG[l].e),b=y(LG[l].y);if(!vis(a,b))return;o+=sim(f,a,b,3.5,1,'opacity=".6" style="--hu:var(--soft)"');pts.push({x:a,y:b,r:3,h:()=>`<b>Sin medición este día</b><br>${X(LG[l].n)}<br>${FU[f]}${LG[l].x==='aproximada'?'<br>Ubicación aproximada':''}`})});
+ const V=Object.values(M).sort((a,b)=>rad(b)-rad(a)),pos=[];let fuera=0;
+ V.sort((a,b)=>a.w-b.w).forEach(m=>{const a=x(LG[m.l].e),b=y(LG[m.l].y),r=rad(m)*(zona?w<500?.5:.7:1);if(!vis(a,b)){fuera++;return}let q=a,z=b;for(let i=1;i<40&&pos.some(p=>Math.hypot(p.q-q,p.z-z)<(p.r+r)*.92);i++){const an=i*.9;q=a+5*i*Math.cos(an)*.9+i;z=b+3.5*i*Math.sin(an)}pos.push({m,a,b,q,z,r})});
+ pos.forEach(p=>{if(Math.hypot(p.a-p.q,p.b-p.z)>5)o+=`<line x1="${p.a}" y1="${p.b}" x2="${p.q}" y2="${p.z}" stroke="var(--mut)"/>`});
+ [...pos].sort((a,b)=>b.r-a.r).forEach(p=>{o+=sim(p.m.w,p.q,p.z,p.r,hueco(p.m),'style="--hu:var(--soft)" fill-opacity=".88"');pts.push({x:p.q,y:p.z,r:p.r,h:()=>ficha(p.m)});oc.push([p.q-p.r,p.z-p.r,p.q+p.r,p.z+p.r])});
+ [...pos].sort((a,b)=>b.m.w-a.m.w||b.r-a.r).forEach(p=>{const t=vt(p.m,0),W=t.length*7.4+6;for(const[c,d,an]of[[p.r+5,5,'start'],[-p.r-5,5,'end'],[p.r+3,-p.r-2,'start'],[-p.r-3,p.r+12,'end'],[p.r+3,p.r+12,'start'],[-p.r-3,-p.r-2,'end']]){const A=an==='start'?p.q+c:p.q+c-W,B=p.z+d-12,bx=[A,B,A+W,B+15];if(A<2||A+W>w-2||B<2||B>h-16||oc.some(u=>u[0]<bx[2]&&u[2]>bx[0]&&u[1]<bx[3]&&u[3]>bx[1]))continue;oc.push(bx);o+=`<text class="v" x="${p.q+c}" y="${p.z+d}" text-anchor="${an}">${X(t)}</text>`;break}});
+ (zona?[['Mina Los Bronces',375400,6329800,'end'],['Santiago',346000,6301500,'middle'],['Talagante',321000,6273500,'middle'],['Río Mapocho',334500,6294500,'end']]:[['Descarga de la mina',374600,6328700,'end'],['Río San Francisco',373300,6316500,'end'],['Estero Yerba Loca',376800,6314000,'start'],['Río Molina',373900,6307300,'start'],['Río Mapocho',364000,6305100,'start'],['San Enrique',361000,6309600,'start']]).forEach(([t,e,n,a])=>{const A=x(e),B=y(n),W=t.length*6.6,l=a==='end'?A-W:a==='middle'?A-W/2:A;if(l<2||l+W>w-2||oc.some(u=>u[0]<l+W&&u[2]>l&&u[1]<B+3&&u[3]>B-12))return;o+=`<text class="rn" x="${A}" y="${B}" text-anchor="${a}">${t}</text>`});
+ const RP={};let rf=0;cid(dia).forEach(q=>{const a=x(q.e),b=y(q.y);if(!vis(a,b)){rf++;return}(RP[a+','+b]??=[]).push(q)});Object.values(RP).forEach(g=>{const a=x(g[0].e),b=y(g[0].y),z=1000*k;o+=`<rect x="${a-z/2}" y="${b-z/2}" width="${z}" height="${z}" fill="var(--s3)" fill-opacity=".18"/>`+sim(3,a,b,7,0,'style="--hu:var(--soft)"');if(g.length>1)o+=`<text class="v" x="${a+10}" y="${b+5}">${g.length}</text>`;pts.push({x:a,y:b,r:7,h:()=>g.map(q=>`<b>Reporte ciudadano: ${X(TM[q.k]||q.k)}</b><br>${X(q.t)}<br>${X(q.c)}, zona de cerca de un kilómetro${q.a?'. Fecha aproximada':''}`).join('<br><br>')})});
+ const km=zona?10:5;o+=`<path d="M14 ${h-14}h${km*1000*k}" stroke="var(--ink)" stroke-width="2"/><text x="14" y="${h-20}">${km} km</text>`;s.innerHTML=o;cerca(s,pts);
+ const sin=L.filter(o=>!LG[o.l].e&&LG[o.l].t!=='P').length;
+ $('ms').textContent=`${P[par][0]} el ${F(dF(dia),1)}. ${V.length?`${V.length} ${V.length===1?'lugar con medición':'lugares con medición'} en el mapa.`:'No hay mediciones reunidas con ubicación conocida.'}${fuera?` ${fuera} ${fuera===1?'está':'están'} más abajo: elija «Hasta El Monte».`:''}${sin?` ${sin} ${sin===1?'medición no tiene':'mediciones no tienen'} lugar exacto y ${sin===1?'está':'están'} solo en la lista.`:''}${cid(dia).length?` ${cid(dia).length===1?'Hay 1 reporte ciudadano':`Hay ${cid(dia).length} reportes ciudadanos`} de ese día${rf?', '+(rf===cid(dia).length?'':rf+' de ellos ')+'más abajo: elija «Hasta El Monte»':''}.`:''}`;const RD=cid(dia);$('rd').innerHTML=RD.length?`<h3>Reportes ciudadanos de ese día</h3><p class="nota">Observaciones de personas, no mediciones.</p>`+RD.map(q=>repo(q,q.a)).join(''):'';
+ $('mk').innerHTML=FU.map((f,i)=>`<span>${ico(i)}${f}</span>`).join('')+`<span>${ico(2,1)}Hueco: valor aproximado o sin indicar si es total o disuelto</span><span>${P[par][2]?(par==='pH'?'Más grande: más ácido':'Más grande: más veces sobre el límite de riego'):''}</span><span>Marcas chicas: lugar sin medición ese día</span><span>${ico(3)}Reporte ciudadano, en su zona de un kilómetro</span>`;
+ perfil(L);lista(L)}
+function perfil(L){const s=$('perfil'),w=s.clientWidth,h=s.clientHeight,l=46,r=14,t=34,b=38,K=zona?118:40,x=k=>l+(w-l-r)*(k+.5)/(K+1),y=v=>h-b-(h-b-t)*ES.k(v),pts=[];
+ $('pt').textContent=`Río abajo: ${P[par][0].toLowerCase().replace('ph','pH')} según la distancia a la descarga`;
+ let o=ejes(w,y,l,r);if(P[par][1])o+=`<text x="0" y="12">${P[par][1]}</text>`;
+ [[21.4,'Yerba Loca'],[26.7,'Molina'],[36.2,'San Enrique'],...(zona?[[59.7,'Quinta Normal'],[87.4,'Las Mercedes'],[114,'Talagante']]:[])].forEach(([k,n],i)=>{if(zona&&w<700&&(i<2||i===4||i===2&&w<450)||!zona&&w<450&&i===1)return;o+=`<line x1="${x(k)}" x2="${x(k)}" y1="${t-8}" y2="${h-b}" stroke="var(--rio)"/><text x="${x(k)}" y="${t-14}" text-anchor="${x(k)>w-60?'end':'middle'}">${n}</text>`});
+ for(let k=0;k<=K;k+=zona?20:10)o+=`<text x="${x(k)}" y="${h-b+18}" text-anchor="middle">${k}</text>`;o+=`<text x="${w-r}" y="${h-4}" text-anchor="end">kilómetros por el río</text>`;
+ const Q=L.filter(o=>LG[o.l].km!=null&&LG[o.l].km<=K).sort((a,b)=>LG[a.l].km-LG[b.l].km||a.t-b.t),E={};Q.filter(o=>o.w===0&&o.e).forEach(o=>{const a=E[o.l];if(!a||(par==='pH'?o.v<a.v:o.v>a.v))E[o.l]=o});
+ const e=Object.values(E).sort((a,b)=>LG[a.l].km-LG[b.l].km);if(e.length>1)o+=`<path d="M${e.map(q=>x(LG[q.l].km).toFixed(1)+' '+y(q.v).toFixed(1)).join('L')}" fill="none" stroke="var(--s0)" stroke-width="1.5" stroke-opacity=".55"/>`;
+ Q.forEach(q=>{const a=x(LG[q.l].km);if(q.m!=null)o+=`<line x1="${a}" x2="${a}" y1="${y(q.v)}" y2="${y(q.m)}" stroke="var(--s${q.w})" stroke-width="4" stroke-linecap="round" stroke-opacity=".6"/>`;const c=y(peor(q));o+=sim(q.w,a,c,5.5,hueco(q));pts.push({x:a,y:c,h:()=>ficha(q)})});
+ if(!Q.length)o+=`<text x="${(l+w-r)/2}" y="${h/2}" text-anchor="middle">Sin mediciones en el río este día</text>`;s.innerHTML=o;cerca(s,pts)}
+function lista(L){const u=D.rep[dF(dia)],Q=L.slice().sort((a,b)=>(LG[a.l].km??999)-(LG[b.l].km??999)||a.t-b.t);
+ $('lista').innerHTML=Q.length?`<table><thead><tr><th>Lugar</th><th>Quién y hora</th><th class="r">${P[par][1]||'Valor'}</th></tr></thead><tbody>${Q.map(o=>{const c=LG[o.l],g=[flags(o),o.nl,!c.e&&c.t!=='P'?'sin ubicación exacta':c.x==='aproximada'?'ubicación aproximada':''].filter(Boolean).join('; ');return`<tr><td>${X(c.n)}${g?`<small>${X(g)}</small>`:''}</td><td>${ico(o.w,hueco(o))}${o.e?(u?link(u,'Empresa'):'Empresa'):o.est?link('https://mineriatransparente.cl/data/los-bronces/','DGA'):o.u?link(o.u,o.q):X(o.q)}${hora(o)?'<small>'+X(hora(o))+'</small>':''}</td><td class="r">${X(vt(o,0,4))}</td></tr>`}).join('')}</tbody></table>`:`<p class="nota">No hay mediciones reunidas de este parámetro para este día.</p>`}
+function series(){const w0=S.concat();let H='';const act=TR.filter(([t])=>w0.some(o=>LG[o.l].t===t)||t==='E'&&G.length);
+ $('ss').textContent=`${P[par][0]}${P[par][1]?', en '+P[par][1]:''}. Los gráficos del río van de la mina hacia abajo y usan la misma escala${ES.lin?'':' (cada línea horizontal es 10 veces la anterior)'}. Cada marca es una medición a su hora. Toque un gráfico para ir a ese día.`;$('hi').textContent='Líneas verticales: '+D.hitos.map(([f,x])=>+f.slice(8)+'-'+f.slice(5,7)+' '+x[0].toLowerCase()+x.slice(1)).join('; ')+'.';
+ $('sk').innerHTML=FU.map((f,i)=>`<span>${ico(i)}${f}</span>`).join('')+`<span>${ico(2,1)}Aproximado o fracción sin indicar</span>${P[par][2]?`<span><svg class="sy" viewBox="0 0 20 20"><path d="M0 10h20" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/></svg>${par==='pH'?'Mínimo para riego: pH 5,5':`Límite de riego: ${N(P[par][2])} ${P[par][1]}`}</span>`:''}`;
+ $('ser').innerHTML=act.map(([t,n])=>{const L=[...new Set(S.filter(o=>LG[o.l].t===t).map(o=>LG[o.l].n))],c=FU.map((f,i)=>{const k=S.filter(o=>LG[o.l].t===t&&o.w===i).length;return k?`${N(k)} de ${['la empresa','la DGA','otras fuentes'][i]}`:''}).filter(Boolean);if(t==='E'&&G.length)c.push(`${N(G.length)} lecturas de la estación de la DGA`);return`<div><h3>${n}</h3><p>${X(c.join(', '))}${L.length>1?`, en ${L.length} lugares`:''}</p><svg data-t="${t}" role="img" aria-label="Serie de ${X(P[par][0])} en ${X(n)}"></svg></div>`}).join('')||'<p>No hay mediciones de este parámetro con las fuentes elegidas.</p>';
+ $('ser').querySelectorAll('svg').forEach(serie)}
+function serie(s){const t=s.dataset.t,w=s.clientWidth,h=s.clientHeight,l=46,r=10,tp=12,b=24,A=ini*1440,B=(fin+1)*1440,x=m=>l+(w-l-r)*(m-A)/(B-A),pl=t==='P'||t==='H';let k=ES.k,o='';const Q=S.filter(o=>LG[o.l].t===t),pts=[];
+ let esc=ES;if(pl&&!ES.lin){const a=Math.floor(Math.log10(Math.min(...Q.map(q=>q.v),t==='H'?P[par][2]||1e9:1e9))),z=Math.max(a+1,Math.ceil(Math.log10(Math.max(...Q.map(q=>q.m??q.v),t==='H'?P[par][2]||0:0))));ES={lin:0,tk:Array.from({length:z-a+1},(_,i)=>10**(a+i)),k:v=>(Math.log10(v)-a)/(z-a)}}
+ const y=v=>h-b-(h-b-tp)*ES.k(v);o+=ejes(w,y,l,r,t!=='P');
+ const n=fin-ini+1,larga=n>90;if(larga){for(let m=0;m<12;m++){const d=Date.UTC(2026,m,1);const X0=x((d-T0)/6e4);if(X0>=l&&X0<w-20)o+=`<line x1="${X0}" x2="${X0}" y1="${tp}" y2="${h-b}" stroke="var(--line)"/>`+(w>430||m%2===0?`<text x="${X0+3}" y="${h-7}">${MS[m].slice(0,3)}</text>`:'')}}
+ else{const st=Math.ceil(n/(w/62));for(let d=fin-1;d>=ini;d-=st)o+=`<text x="${x(d*1440+720)}" y="${h-7}" text-anchor="middle">${+dF(d).slice(8)}-${dF(d).slice(5,7)}</text>`}
+ D.hitos.forEach(([f])=>{const a=x(dI(f)*1440);o+=`<line x1="${a}" x2="${a}" y1="${tp-6}" y2="${h-b}" stroke="var(--mut)" stroke-opacity=".5"/>`});
+ o+=`<rect class="hoy" x="${x(dia*1440)}" y="${tp-6}" width="${Math.max(3,x(1440)-x(0))}" height="${h-b-tp+6}" fill="#e76624" fill-opacity=".2"/>`;
+ if(t==='E'&&G.length){let d='',u=-1e9;G.forEach(([m,v])=>{d+=(m-u>240?'M':'L')+x(m).toFixed(1)+' '+y(v).toFixed(1);u=m});o+=`<path d="${d}" fill="none" stroke="var(--s1)" stroke-width="1.5"/>`;const pa=Math.ceil(G.length/300);G.forEach(([m,v],i)=>{if(i%pa===0)pts.push({x:x(m),y:y(v),r:0,h:()=>`<b>${N(v)} ${P[par][1]}</b><br>Mapocho en Los Almendros (estación de la DGA)<br>${F(dF(Math.floor(m/1440)))}, ${hh(m)}`})})}
+ const PL={};Q.filter(q=>q.e).forEach(q=>(PL[q.l]??=[]).push(q));Object.values(PL).forEach(a=>{let d='',u=-1e9;a.sort((p,q)=>p.t-q.t).forEach(q=>{d+=(q.t-u>(larga?20:2.6)*1440?'M':'L')+x(q.t).toFixed(1)+' '+y(q.v).toFixed(1);u=q.t});o+=`<path d="${d}" fill="none" stroke="var(--s0)" stroke-width="1.3" stroke-opacity=".45"/>`});
+ Q.sort((a,b)=>a.w-b.w).forEach(q=>{const a=x(Math.max(q.t,A));if(q.t2!=null){const z=x(q.t2),y1=y(q.m??q.v),y2=y(q.v);o+=`<rect x="${a}" y="${y1}" width="${Math.max(3,z-a)}" height="${Math.max(3,y2-y1)}" fill="var(--s${q.w})" fill-opacity=".28" stroke="var(--s${q.w})" ${hueco(q)?'stroke-dasharray="3 2"':''}/>`;pts.push({x:(a+z)/2,y:(y1+y2)/2,r:Math.min(20,(z-a)/2),h:()=>ficha(q,1)});return}
+  const c=y(peor(q));if(q.m!=null)o+=`<line x1="${a}" x2="${a}" y1="${y(q.v)}" y2="${c}" stroke="var(--s${q.w})" stroke-width="3"/>`;o+=sim(q.w,a,c,q.w?5:larga?2.4:3.4,hueco(q)||q.c==='<');pts.push({x:a,y:c,r:q.w?5:3,h:()=>ficha(q,1)})});
+ ES=esc;s.innerHTML=o;s._x=x;cerca(s,pts,(e,z)=>{const c=z.getBoundingClientRect(),m=A+(e.clientX-c.left-l)/(w-l-r)*(B-A);parar();ir(Math.floor(m/1440),1)})}
+function calendario(){const mes=fin-ini>90,MET=/^(Mn|Cu|Fe|Al|As|Cd|Mo)/,rows={};const add=(w,k,n,d,tp)=>{const r=rows[w+k]??={w,n,o:0,d:{},c:{}};r.d[d]=Math.max(r.d[d]||0,tp);r.c[d]=(r.c[d]||0)+1;return r};
+ R.forEach(o=>{if(!on.has(o.w))return;const w=o.w,n=(o.w===2?o.q+': ':o.e?'':o.w===0?'Fuera de las planillas: ':'')+(o.w===1&&o.l==='DGA-LA'?'Mapocho en Los Almendros (muestra con metales)':LG[o.l].n.replace(o.w?/ \((Aguas Andinas|DGA)\)$/:/ \(empresa\)$/,'')),k=o.w===2?o.q+o.l:(o.e?'':'x')+o.l,a=Math.floor(o.t/1440),b=o.t2!=null?Math.floor(o.t2/1440):a;for(let d=Math.max(a,ini);d<=b;d++){const r=add(w,k,n,mes?+dF(d).slice(5,7):d,MET.test(o.p)?(b>a?2.5:3):2);r.o=(o.w===2?({'Aguas Andinas':0,'Municipalidad de Lo Barnechea':200,'Gobierno Regional Metropolitano':300})[o.q]??400:0)+(LG[o.l].km??120)}});
+ if(on.has(1))D.dga.forEach(g=>{const d=Math.floor(g[0]/1440);if(d>=ini)add(1,'est','Mapocho en Los Almendros (estación, cada 30 minutos)',mes?+dF(d).slice(5,7):d,2).o=-1});
+ if(on.has(3))D.cid.r.forEach(q=>{const d=dI(q.f);if(d>=ini)add(3,q.c,q.c,mes?+dF(d).slice(5,7):d,1).o=-q.e});
+ const col=mes?Array.from({length:12},(_,i)=>i+1):Array.from({length:fin-ini+1},(_,i)=>ini+i);$('cal').className=mes?'mes':'';$('ck').hidden=mes;
+ $('cs').textContent=`Todos los parámetros. ${mes?'Cada celda es un mes; el número es la cantidad de resultados o de reportes.':'Cada celda es un día. Toque una para verlo en el mapa.'}`;
+ $('cal').innerHTML=`<thead><tr><th></th>${col.map(c=>`<th data-d="${c}">${mes?MS[c-1].slice(0,3):(+dF(c).slice(8)===1||c===ini?MS[dF(c).slice(5,7)-1].slice(0,3)+'<br>':'')+ +dF(c).slice(8)}</th>`).join('')}</tr></thead><tbody>${[...FU,RC].map((f,w)=>{const L=Object.values(rows).filter(r=>r.w===w&&Object.keys(r.d).length).sort((a,b)=>a.o-b.o);return L.length?`<tr class="g"><th colspan="8">${ico(w)}${f}</th></tr>`+L.map(r=>`<tr style="--c:var(--s${w})"><th scope="row">${X(r.n)}</th>${col.map(c=>{const v=r.d[c];return mes?`<td ${v?`style="background:color-mix(in srgb,var(--c) 26%,var(--bg))"`:''}>${r.c[c]?N(r.c[c]):''}</td>`:`<td data-d="${c}" class="${v===3?'m':v===2?'p':v===1?'c':v?'u':''}" title="${X(r.n)}, ${F(dF(c))}: ${r.c[c]?(v===2.5?'rango de varios días':r.c[c]+(w===3?(r.c[c]===1?' reporte':' reportes'):r.c[c]===1?' resultado':' resultados')):'sin mediciones reunidas'}"></td>`}).join('')}</tr>`).join(''):''}).join('')}</tbody>`;marca();const c=$('cal').parentNode;c.scrollLeft=c.scrollWidth}
+const marca=()=>$('cal').querySelectorAll('[data-d]').forEach(c=>c.classList.toggle('hoy',+c.dataset.d===dia));
+function tabla(){const q=$('qui').value,H={};D.otras.forEach(o=>{if(q&&o.q!==q)return;(H[[o.q,o.l,o.f,o.h||'',o.fin||''].join('|')]??=[]).push(o)});const L=Object.values(H).sort((a,b)=>a[0].f+(a[0].h||'')<b[0].f+(b[0].h||'')?1:-1),V=verT?L:L.slice(0,12);
+ $('ot').innerHTML=`<thead><tr><th>Fecha</th><th>Quién midió</th><th>Lugar</th><th>Resultado</th><th>Fuente y precauciones</th></tr></thead><tbody>${V.map(g=>{const o=g[0],c=LG[D.ids[o.l]],nt=[...new Set(g.map(x=>x.n).filter(Boolean))],fs=[...new Map(g.map(x=>[x.s,x])).values()],a=[...new Set(g.map(x=>x.a).filter(Boolean))].map(z=>z[0].toUpperCase()+z.slice(1)+'.').concat([c.x==='aproximada'?'Ubicación aproximada.':!c.e?'Sin ubicación exacta.':'']).filter(Boolean);
+  return`<tr><td style="min-width:120px">${F(o.f,o.f<'2026')}${o.h?', '+o.h:''}${o.fin&&o.fin.slice(0,10)!==o.f?' al '+F(o.fin.slice(0,10)):''}</td><td>${ico(o.w,o.a)}${X(o.q)}</td><td>${X(c.n)}</td><td>${g.map(x=>{const p=D.par[x.p];return x.v==null?'Sin valor publicado':`<span style="white-space:nowrap">${X(PN[p][0].replace(' (acidez)',''))}${/\?/.test(p)?' (fracción no indicada)':''}: ${X(vt({...x,p},1,4))}</span>`}).join('<br>')}</td><td>${fs.map(x=>x.u?link(x.u,x.s):X(x.s)+' (enlace por agregar)').join('<br>')}<small>${X([...nt,...a].join(' '))}</small></td></tr>`}).join('')}</tbody>`;
+ $('todas').hidden=L.length<=12;$('todas').textContent=verT?'Ver solo las últimas 12':`Ver las ${L.length} mediciones`}
+function fijos(){const m=R.filter(o=>/^(Mn|Cu|Fe|Al|As|Cd|Mo)/.test(o.p)&&o.t>=dI('2026-11-25')*1440),e=m.filter(o=>o.e).length,ac=new Set(D.otras.filter(o=>o.w===2).map(o=>o.q));
+ $('baj').textContent=`Desde el primer derrame de la mina Los Bronces, el 25 de noviembre de 2026, se reunieron aquí ${N(m.length)} resultados de metales. ${N(e)} vienen de la empresa investigada.`;
+ const c=[[`${N(D.emp.length)} resultados de 2026, en ${new Set(D.emp.map(x=>x[0])).size} puntos. Hasta el ${F(D.ult[0])}.`],[`${N(D.dga.length)} lecturas de una estación, y ${new Set(D.otras.filter(o=>o.w===1).map(o=>o.l+o.f)).size} mediciones aisladas. Hasta el ${F(D.ult[1].slice(0,10))}.`],[`${D.otras.filter(o=>o.w===2&&o.v!=null).length} resultados sueltos de ${ac.size} actores, entre ellos Aguas Andinas, un municipio y el Gobierno Regional.`],[`${D.cid.r.length} observaciones de personas en ${new Set(D.cid.r.map(q=>q.c)).size} comunas. No son mediciones.`]];
+ $('src').innerHTML=[...FU,RC].map((f,i)=>`<button data-w="${i}" aria-pressed="${on.has(i)}">${ico(i).replace('class="sy"','')}<b>${f}</b><span>${c[i]}</span></button>`).join('');
+ const A={};D.otras.filter(o=>o.w===2).forEach(o=>(A[o.q]??=new Set()).add(o.f+(o.h||'')+o.l));
+ $('fu').innerHTML=`<div><h3>${ico(0)}Empresa</h3><p>Anglo American, la empresa investigada, toma muestras y las envía a la Superintendencia del Medio Ambiente (SMA). Las analiza un laboratorio externo autorizado por la SMA.</p><ul><li>Qué mide: metales, pH y conductividad. Casi todos los días desde el 21 de noviembre en los puntos principales.</li><li>Límite: las muestras son una o pocas al día, y no captan todo lo que pasa entre una y otra.</li><li>Los valores de Puente Ñilhue los difundió la empresa y no están en esas planillas.</li></ul><p>${link('https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536','Expediente en la SMA')}</p></div>
+<div><h3>${ico(1)}DGA</h3><p>La Dirección General de Aguas tiene una estación en el Mapocho en Los Almendros, unos 5 kilómetros más abajo del punto que la empresa llama igual.</p><ul><li>Qué mide: caudal, pH, conductividad y turbiedad cada 30 minutos. No mide metales.</li><li>Límite: los datos son preliminares. El pH y la conductividad empiezan el 2 de diciembre.</li><li>La DGA también tomó muestras con metales, pero de la emergencia solo se encontraron tres cifras, del 4 de diciembre.</li></ul><p>Los datos se obtienen de ${link('https://mineriatransparente.cl/data/los-bronces/','Minería Transparente')}, con licencia CC BY 4.0.</p></div>
+<div><h3>${ico(2)}Otras fuentes</h3><p>Mediciones reunidas de documentos oficiales, comunicados y prensa:</p><ul>${Object.entries(A).sort((a,b)=>b[1].size-a[1].size).map(([q,s])=>`<li>${X(q)}: ${s.size} ${s.size===1?'medición':'mediciones'}</li>`).join('')}</ul><p>Límite: cada actor usa su propio método, laboratorio y hora. Algunos valores se leyeron de un gráfico y son aproximados.</p></div>
+<div><h3>${ico(3)}${RC}</h3><p>Los reúne el Observatorio Ciudadano Río Mapocho, impulsado por el Centro de Estudios Ecológicos, Verde Nativo y Frente de Río.</p><ul><li>Qué muestran: lo que las personas observan en el agua, la fauna, los cultivos y las riberas.</li><li>Límite: no son mediciones. El Observatorio los revisa antes de publicarlos y advierte que por sí solos no prueban la causa.</li><li>El lugar es una zona de cerca de un kilómetro.</li></ul><p>${link(OC,'Mapa del Observatorio')}</p></div>`;
+ $('rs').innerHTML=`${D.cid.r.length} reportes publicados por el ${link(OC,'Observatorio Ciudadano Río Mapocho')}. Son observaciones de personas, no mediciones, y por sí solos no prueban la causa. Aquí se muestran tal como el Observatorio los resume.${D.cid.salud?` Hay además ${D.cid.salud} reportes de salud, que el Observatorio publica solo como total.`:''}`;$('rl').innerHTML=D.cid.r.map(q=>repo(q,1)).join('');
+ $('act').innerHTML=`<b>Fuentes:</b> planillas de Anglo American entregadas a la SMA (hasta el ${F(D.ult[0],1)}); estación Los Almendros de la DGA, a través de Minería Transparente (hasta el ${F(D.ult[1].slice(0,10),1)}); mediciones de otros actores: ${Object.keys(A).map(q=>X(q.replace(', medición en cámara','').replace('Un diputado','un diputado').replace('Canalistas','canalistas'))).join(', ').replace(/, ([^,]*)$/,' y $1')}; y reportes ciudadanos del Observatorio Ciudadano Río Mapocho. Ríos: OpenStreetMap. Esta página se actualiza a diario.`}
+const parar=()=>{clearInterval(timer);timer=null;$('ply').textContent='Recorrer'};
+function ir(d){dia=Math.max(ini,Math.min(fin,d));$('dia').value=dia;const z=D.hitos.find(q=>q[0]===dF(dia));$('fd').textContent=F(dF(dia),1)+(z?'. '+z[1]:'');$('dia').setAttribute('aria-valuetext',F(dF(dia)));mapa();
+ $('ser').querySelectorAll('svg').forEach(s=>{const r=s.querySelector('.hoy');if(r&&s._x)r.setAttribute('x',s._x(dia*1440))});marca()}
+const sig=(d,p)=>{for(let i=d+p;i>=ini&&i<=fin;i+=p)if(hay(i))return i;return null};
+function todo(){filtra();escala();$('dia').min=ini;$('dia').max=fin;series();ir(dia)}
+fetch('datos.json').then(r=>r.json()).then(d=>{D=d;const q=new URLSearchParams(location.search);arma();const od=/^(pH|CE|Q|Tu)$/;$('par').innerHTML=`<optgroup label="Metales">${Object.keys(P).filter(k=>!od.test(k)).map(k=>`<option value="${k}">${P[k][0]}</option>`).join('')}</optgroup><optgroup label="Medidos en el río">${Object.keys(P).filter(k=>od.test(k)).map(k=>`<option value="${k}">${P[k][0]}</option>`).join('')}</optgroup>`;
+ dia=dI(D.ult[0]);$('qui').innerHTML='<option value="">Todos</option>'+[...new Set(D.otras.map(o=>o.q))].sort().map(a=>`<option>${X(a)}</option>`).join('');fijos();todo();calendario();tabla();
+ $('par').onchange=e=>{parar();par=e.target.value;todo()};$('per').onchange=e=>{parar();ini=dI(e.target.value);todo();calendario()};
+ $('dia').oninput=e=>{parar();ir(+e.target.value)};$('men').onclick=()=>{parar();ir(dia-1)};$('mas').onclick=()=>{parar();ir(dia+1)};
+ $('ply').onclick=()=>{if(timer)return parar();if(sig(dia,1)==null){const p=hay(ini)?ini:sig(ini,1);if(p==null)return;ir(p)}$('ply').textContent='Detener';timer=setInterval(()=>{const n=sig(dia,1);if(n==null)return parar();ir(n)},900)};
+ $('src').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.w;on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));todo();calendario()};
+ document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;zona=+b.dataset.z;document.querySelectorAll('.seg button').forEach(z=>z.setAttribute('aria-pressed',z===b));mapa()};
+ $('cal').onclick=e=>{const c=e.target.closest('td[data-d]');if(c){parar();ir(+c.dataset.d)}};
+ $('qui').onchange=()=>{verT=false;tabla()};$('todas').onclick=()=>{verT=!verT;tabla()};
+ let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!==an){an=innerWidth;todo()}});document.fonts&&document.fonts.ready.then(()=>todo())
+}).catch(e=>{console.error(e);$('baj').textContent='No se pudieron cargar los datos. Recargue la página.'})
+}
+};
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i),IDS=[...document.querySelectorAll('#menu a')].map(a=>a.hash.slice(1)),pos={},M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+let act='';
+function ruta(){
+  const h=location.hash.slice(1),id=IDS.find(x=>h===x||h.startsWith(x+'-'))||'inicio',R=$('v-'+id);
+  if(id===act){if(h===id||!h)scrollTo(0,0);else R.querySelector(`a[href="#${CSS.escape(h.slice(id.length+1))}"]`)?.click();return}
+  if(act){pos[act]=scrollY;$('v-'+act).querySelectorAll('#pl[aria-label=Pausar],#ply').forEach(b=>{if(b.id==='pl'||b.textContent==='Detener')b.click()})}
+  act=id;document.documentElement.dataset.v=id;
+  for(const x of IDS)$('v-'+x).hidden=x!==id;
+  document.querySelectorAll('#menu a').forEach(a=>{const s=a.hash==='#'+id;s?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(s)a.parentNode.scrollLeft=a.offsetLeft-60});
+  document.title=(id==='inicio'?'':document.querySelector(`#menu a[href="#${id}"]`).textContent.replace('Mapa de actoresActores','Mapa de actores')+' · ')+'Los Bronces y el Mapocho';
+  const f=HERR.ini[id];scrollTo(0,h===id?pos[id]||0:0);
+  if(f){delete HERR.ini[id];f()}else{R.dispatchEvent(new Event('vuelve'));if(h!==id&&h)R.querySelector(`a[href="#${CSS.escape(h.slice(id.length+1))}"]`)?.click()}
+}
+window.history.scrollRestoration='manual';addEventListener('hashchange',ruta);ruta();
+$('menu').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash==='#'+act)scrollTo(0,0)};
+// portada: cifras y dibujos salen de los mismos datos de cada sección
+const n=x=>x.toLocaleString('es-CL',{useGrouping:true}),fd=s=>+s.slice(8,10)+' de '+M[+s.slice(5,7)-1],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const pon=(k,t,vb,s)=>{$('c'+k).textContent=t;$('d'+k).setAttribute('viewBox',vb);$('d'+k).innerHTML=s};
+const mal=k=>e=>{console.error(e);$('c'+k).textContent=''};
+HERR.bajar('tiempo/datos.json').then(d=>{
+  const C=d.eventos.filter(e=>e.i.length===10&&e.i>='2026-11-25'&&e.i<=d.corte.slice(0,10)),q={};C.forEach(e=>q[e.i]=(q[e.i]||0)+1);
+  const a=Date.parse('2026-11-25'),N=Math.round((Date.parse(d.corte.slice(0,10))-a)/864e5)+1,x=Math.max(...Object.values(q)),w=210/N;
+  const b=Array.from({length:N},(_,j)=>{const v=q[new Date(a+j*864e5).toISOString().slice(0,10)]||0,h=v/x*112;return v?`<rect x="${(j*w).toFixed(1)}" y="${(118-h).toFixed(1)}" width="${Math.max(1,w-1.5).toFixed(1)}" height="${h.toFixed(1)}" fill="light-dark(#d4501c,#f0743a)"/>`:''}).join('');
+  pon(0,`${n(d.eventos.length)} acontecimientos. Actualizada el ${fd(d.corte)}.`,'0 0 210 120',b+'<path d="M0 119H210" stroke="light-dark(#8fc4cf,#2f6f7b)" stroke-width="2"/>');
+  const u=[...C].sort((x,y)=>x.i<y.i?1:-1)[0];if(u)$('ult').textContent=`Último acontecimiento registrado: ${fd(u.i)}.`;
+}).catch(mal(0));
+HERR.bajar('argumentos/datos.json').then(d=>{
+  const c=['light-dark(#1f6fb5,#6db3ee)','light-dark(#c9541a,#f2894f)','light-dark(#7a4bb0,#b998e6)','light-dark(#2f7d46,#6cc28a)'];
+  const s=d.preg.map((p,j)=>{const T=p.r.reduce((t,r)=>t+r.c.length,0);let x=0;return p.r.map((r,k)=>{const w=Math.max(8,r.c.length/T*(210-4*(p.r.length-1))),o=`<rect x="${x.toFixed(1)}" y="${j*20+2}" width="${w.toFixed(1)}" height="14" rx="2" fill="${c[k%4]}"/>`;x+=w+4;return o}).join('')}).join('');
+  pon(1,`${d.preg.length} temas, ${d.preg.reduce((t,p)=>t+p.r.length,0)} posiciones. Actualizada el ${fd(d.corte)}.`,'0 0 212 120',s);
+}).catch(mal(1));
+HERR.bajar('actores/datos.json').then(d=>{
+  const m={};d.eventos.forEach(e=>m[e[1]+'-'+e[2]]=e[3]);const X=a=>8+a[2]*1.94,Y=a=>5+a[3]*1.1,c={r:'light-dark(#c22f3d,#ff7f86)',o:'light-dark(#c07a00,#f3b13f)',v:'light-dark(#1b8a5a,#57cf98)'};
+  const V=Object.entries(m).filter(([,t])=>c[t]),k=new Set(V.flatMap(([k])=>k.split('-')));
+  pon(2,`${Object.keys(d.actores).length} actores, ${Object.keys(m).length} relaciones. Actualizado el ${fd(d.corte)}.`,'0 0 210 120',V.map(([k,t])=>{const[a,b]=k.split('-').map(q=>d.actores[q]);return`<path d="M${X(a)} ${Y(a)}L${X(b)} ${Y(b)}" stroke="${c[t]}" stroke-width="1.8"/>`}).join('')+[...k].map(q=>`<circle cx="${X(d.actores[q])}" cy="${Y(d.actores[q])}" r="${q==='anglo'?8:4}" fill="light-dark(#0a343d,#cfe3e3)"/>`).join(''));
+}).catch(mal(2));
+HERR.bajar('datos/datos.json').then(d=>{
+  // manganeso total desde el 25 de noviembre, un punto por resultado de la empresa, escala logarítmica
+  const T=472320,P=d.emp.filter(e=>e[2]===0&&e[1]>=T&&e[3]>0),t1=Math.max(...P.map(e=>e[1])),L=P.map(e=>Math.log10(e[3])),a=Math.min(...L),b=Math.max(...L);
+  pon(3,`${n(d.emp.length+d.dga.length+d.otras.length)} resultados y lecturas. Actualizada el ${fd(d.rev)}.`,'0 0 210 120',P.map((e,j)=>`<circle cx="${(4+(e[1]-T)/(t1-T)*202).toFixed(1)}" cy="${(114-(L[j]-a)/(b-a)*108).toFixed(1)}" r="2.6" fill="light-dark(#2a78d6,#4b9bf0)" fill-opacity=".55"/>`).join(''));
+}).catch(mal(3));
+}
+</script></body></html>

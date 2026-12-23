@@ -1,0 +1,1294 @@
+{
+"actores": {
+"anglo": [
+"Anglo American",
+"Empresa",
+50.0,
+45.0
+],
+"jva": [
+"Junta de Vigilancia del Aconcagua",
+"Regantes",
+13.0,
+5.0
+],
+"dga": [
+"Dirección General de Aguas",
+"Gobierno",
+13.0,
+16.0
+],
+"ctc": [
+"Contratistas de Los Bronces",
+"Sindicato",
+13.0,
+27.0
+],
+"min": [
+"Ministerio de Minería",
+"Gobierno",
+13.0,
+38.0
+],
+"lob": [
+"Munici­palidad de Lo Barnechea",
+"Municipio",
+13.0,
+49.5
+],
+"del": [
+"Delegación Presidencial",
+"Gobierno",
+13.0,
+61.0
+],
+"col": [
+"Areneros y vecinos de Colina",
+"Comunidad",
+13.0,
+61.0
+],
+"gor": [
+"Gobierno Regional de Santiago",
+"Gobierno regional",
+13.0,
+72.5
+],
+"sna": [
+"Sociedad Nacional de Agricultura",
+"Gremio",
+13.0,
+84.0
+],
+"apc": [
+"Asociación Parque Cordillera",
+"Municipios",
+13.0,
+84.0
+],
+"aso": [
+"Ferias libres (ASOF)",
+"Gremio",
+13.0,
+95.5
+],
+"muc": [
+"Movimiento Unitario Campesino",
+"Organi­zación",
+38.5,
+95.5
+],
+"sma": [
+"Superinten­dencia del Medio Ambiente",
+"Gobierno",
+38.0,
+5.0
+],
+"cod": [
+"Codelco",
+"Empresa",
+62.5,
+5.0
+],
+"ftc": [
+"Federación de Trabaja­dores del Cobre",
+"Sindicato",
+38.5,
+82.0
+],
+"agu": [
+"Aguas Andinas",
+"Empresa",
+63.0,
+95.5
+],
+"cde": [
+"Consejo de Defensa del Estado",
+"Estado",
+87.0,
+5.0
+],
+"uc": [
+"Universidad Católica",
+"Universidad",
+87.0,
+16.0
+],
+"tal": [
+"Munici­palidad de Talagante",
+"Municipio",
+87.0,
+27.0
+],
+"fsp": [
+"Fundación Santuario El Plomo",
+"Fundación",
+87.0,
+27.0
+],
+"mel": [
+"Vecinos de El Melón",
+"Comunidad",
+87.0,
+38.0
+],
+"mod": [
+"Modatima",
+"Organi­zación",
+87.0,
+49.5
+],
+"gre": [
+"Greenpeace",
+"Organi­zación",
+87.0,
+61.0
+],
+"sea": [
+"Servicio de Evaluación Ambiental",
+"Gobierno",
+87.0,
+72.5
+],
+"fim": [
+"FIMA",
+"Organi­zación",
+87.0,
+84.0
+],
+"cor": [
+"Defensa de la Cuenca del Mapocho",
+"Organi­zación",
+87.0,
+95.5
+]
+},
+"eventos": [
+[
+"2011-11-10",
+"ftc",
+"anglo",
+"o",
+"La Federación de Trabajadores del Cobre acusó a la empresa de eludir el derecho de Codelco a comprar el 49% de sus acciones.",
+"DOC-0858"
+],
+[
+"2011-12-23",
+"lob",
+"anglo",
+"o",
+"El alcalde de Lo Barnechea acusó a la empresa de excavar en el glaciar La Paloma. La empresa lo negó.",
+"DOC-0872"
+],
+[
+"2012-01-10",
+"cod",
+"anglo",
+"r",
+"Codelco demandó a la empresa para que le traspasara el 49% de sus acciones.",
+"DOC-0764"
+],
+[
+"2012-05-22",
+"ftc",
+"anglo",
+"o",
+"La Federación de Trabajadores del Cobre pidió a la empresa «enmendar su posición usurpadora».",
+"DOC-0765"
+],
+[
+"2012-08-23",
+"cod",
+"anglo",
+"v",
+"Codelco y la empresa cerraron su disputa judicial y formaron una asociación: Codelco pasó a ser socia de la mina.",
+"DOC-0695"
+],
+[
+"2013-07-23",
+"cde",
+"anglo",
+"r",
+"El Consejo de Defensa del Estado, que había demandado a la empresa por destruir bosque nativo en El Melón, decidió no negociar un acuerdo.",
+"DOC-0662"
+],
+[
+"2014-03-24",
+"ctc",
+"anglo",
+"o",
+"Contratistas en paro tomaron el campamento de la mina. Al día siguiente se instaló una mesa de negociación con la empresa.",
+"DOC-0769"
+],
+[
+"2014-04-16",
+"ctc",
+"anglo",
+"v",
+"Trabajadores contratistas y la empresa firmaron un acuerdo marco de beneficios laborales.",
+"DOC-0770"
+],
+[
+"2014-06-12",
+"sma",
+"anglo",
+"r",
+"La Superintendencia formuló cargos contra la empresa, entre otras infracciones, por drenajes ácidos en el depósito Donoso.",
+"DOC-0862"
+],
+[
+"2015-05-05",
+"sma",
+"anglo",
+"r",
+"La Superintendencia multó a la empresa por daños ambientales graves y gravísimos.",
+"DOC-0862"
+],
+[
+"2016-02-10",
+"col",
+"anglo",
+"r",
+"El sindicato de areneros de Colina llevó a la empresa a tribunales por la rotura de un ducto. Al día siguiente lo hicieron vecinos.",
+"DOC-1062"
+],
+[
+"2016-07-05",
+"col",
+"anglo",
+"x",
+"La Corte de Apelaciones rechazó el recurso de los vecinos de Colina.",
+"DOC-0499"
+],
+[
+"2016-10-27",
+"ftc",
+"anglo",
+"o",
+"La Federación de Trabajadores del Cobre repudió 140 despidos en la empresa.",
+"DOC-0775"
+],
+[
+"2016-11-28",
+"ctc",
+"anglo",
+"r",
+"Contratistas mantenían tomada la mina y la empresa recurrió a la Corte de Apelaciones.",
+"DOC-0777"
+],
+[
+"2016-12-08",
+"ctc",
+"anglo",
+"r",
+"Los contratistas denunciaron a la empresa por prácticas antisindicales.",
+"DOC-0781"
+],
+[
+"2017-02-13",
+"ctc",
+"anglo",
+"r",
+"La Dirección del Trabajo dio la razón a los contratistas y pidió a la empresa disculpas públicas.",
+"DOC-0402"
+],
+[
+"2017-05-27",
+"lob",
+"anglo",
+"v",
+"La Municipalidad de Lo Barnechea y la empresa pusieron en marcha un plan de seguridad para el camino a Farellones.",
+"DOC-0384"
+],
+[
+"2017-11-11",
+"lob",
+"anglo",
+"v",
+"La Municipalidad de Lo Barnechea y la empresa se sumaron a un proyecto de biodiversidad del Ministerio del Medio Ambiente.",
+"DOC-0382"
+],
+[
+"2019-02-12",
+"fim",
+"sea",
+"r",
+"FIMA, en representación de vecinos de Lo Barnechea, ganó un juicio contra el Servicio de Evaluación Ambiental, que debió abrir la revisión del permiso de 2007.",
+"DOC-1416"
+],
+[
+"2019-05-03",
+"cor",
+"anglo",
+"o",
+"La Corporación de Defensa de la Cuenca del Mapocho, recién creada, convocó a una protesta contra la ampliación de la mina.",
+"DOC-1182"
+],
+[
+"2019-05-03",
+"lob",
+"anglo",
+"v",
+"La Municipalidad de Lo Barnechea y la empresa organizaron juntas una reunión con vecinos.",
+"DOC-1182"
+],
+[
+"2019-05-31",
+"apc",
+"anglo",
+"v",
+"La Asociación de Municipalidades Parque Cordillera y la empresa firmaron un convenio por 1.400 millones de pesos.",
+"DOC-0266"
+],
+[
+"2019-11-07",
+"mel",
+"anglo",
+"o",
+"Vecinos de El Melón ocuparon un pozo de la empresa para exigir agua. La toma duró hasta febrero de 2020.",
+"DOC-1180"
+],
+[
+"2019-12-19",
+"mod",
+"anglo",
+"o",
+"Modatima Colina protestó frente a las oficinas de la empresa.",
+"DOC-1081"
+],
+[
+"2019-12-19",
+"cor",
+"anglo",
+"o",
+"La Corporación de Defensa de la Cuenca del Mapocho protestó frente a las oficinas de la empresa.",
+"DOC-1081"
+],
+[
+"2020-01-07",
+"apc",
+"anglo",
+"x",
+"La Asociación Parque Cordillera dejó en pausa el convenio con la empresa, a pedido del nuevo alcalde de Lo Barnechea.",
+"DOC-0266"
+],
+[
+"2020-04-22",
+"mel",
+"anglo",
+"r",
+"Vecinos de El Melón acusaron a la empresa de acaparar agua ante la Corte de Apelaciones de Valparaíso.",
+"DOC-0678"
+],
+[
+"2020-04-30",
+"cor",
+"anglo",
+"o",
+"La Corporación de Defensa de la Cuenca del Mapocho rechazó un acuerdo de trabajo conjunto que le propuso la empresa.",
+"DOC-0196"
+],
+[
+"2020-09-15",
+"gre",
+"anglo",
+"o",
+"Greenpeace acusó públicamente a la empresa de sobreexplotar el agua en la región de Valparaíso.",
+"DOC-0503"
+],
+[
+"2020-10-31",
+"agu",
+"anglo",
+"o",
+"Aguas Andinas advirtió a las autoridades que la empresa no se hacía cargo de los efectos de la ampliación en el agua.",
+"DOC-0631"
+],
+[
+"2020-12-28",
+"cde",
+"anglo",
+"r",
+"El Consejo de Defensa del Estado mantenía otra demanda por daño ambiental, por el depósito Donoso, mientras negociaba con la empresa.",
+"DOC-0876"
+],
+[
+"2021-01-18",
+"mel",
+"anglo",
+"r",
+"La Corte Suprema falló a favor de los vecinos de El Melón y ordenó al municipio asegurarles agua.",
+"DOC-1367"
+],
+[
+"2021-04-21",
+"fsp",
+"anglo",
+"v",
+"Se conoció que la empresa financiaba obras de la Fundación Santuario El Plomo en el cerro El Plomo.",
+"DOC-1098"
+],
+[
+"2021-04-25",
+"fsp",
+"anglo",
+"x",
+"La empresa suspendió su aporte a la Fundación Santuario El Plomo tras las denuncias por las obras.",
+"DOC-0653"
+],
+[
+"2022-03-17",
+"lob",
+"anglo",
+"o",
+"La Municipalidad de Lo Barnechea presentó 18 observaciones a la ampliación de la mina.",
+"DOC-1193"
+],
+[
+"2022-05-02",
+"sea",
+"anglo",
+"o",
+"El Servicio de Evaluación Ambiental rechazó la ampliación de la mina.",
+"DOC-0205"
+],
+[
+"2022-06-13",
+"sea",
+"anglo",
+"o",
+"La empresa reclamó ante el Comité de Ministros contra el rechazo del Servicio de Evaluación Ambiental.",
+"DOC-1117"
+],
+[
+"2022-06-20",
+"mel",
+"anglo",
+"o",
+"Vecinos de El Melón alertaron de grietas en el tranque de relaves El Torito, de la empresa.",
+"DOC-1392"
+],
+[
+"2022-06-24",
+"fim",
+"cor",
+"v",
+"FIMA y la Corporación de Defensa de la Cuenca del Mapocho reclamaron juntas para mantener el rechazo de la ampliación.",
+"DOC-1335"
+],
+[
+"2022-06-24",
+"fim",
+"anglo",
+"o",
+"FIMA pidió al Comité de Ministros mantener el rechazo de la ampliación.",
+"DOC-1335"
+],
+[
+"2022-06-24",
+"cor",
+"anglo",
+"o",
+"La Corporación de Defensa de la Cuenca del Mapocho pidió al Comité de Ministros mantener el rechazo de la ampliación.",
+"DOC-1335"
+],
+[
+"2022-07-18",
+"jva",
+"anglo",
+"r",
+"La Junta de Vigilancia del Aconcagua denunció una posible extracción irregular de agua por parte de la empresa.",
+"DOC-0684"
+],
+[
+"2022-08-19",
+"cde",
+"anglo",
+"v",
+"El Tribunal Ambiental aprobó el acuerdo entre el Consejo de Defensa del Estado y la empresa por el depósito Donoso.",
+"DOC-0231"
+],
+[
+"2023-04-17",
+"sea",
+"anglo",
+"x",
+"El Comité de Ministros aprobó la ampliación y dejó sin efecto el rechazo del Servicio de Evaluación Ambiental.",
+"DOC-0214"
+],
+[
+"2023-09-22",
+"dga",
+"anglo",
+"r",
+"La Dirección General de Aguas multó a la empresa por extraer agua sin autorización.",
+"DOC-1194"
+],
+[
+"2024-01-10",
+"mod",
+"gre",
+"v",
+"Modatima y Greenpeace presentaron juntas un recurso contra la ampliación de la mina.",
+"DOC-0922"
+],
+[
+"2024-01-10",
+"mod",
+"anglo",
+"o",
+"Modatima pidió anular el permiso de la ampliación.",
+"DOC-0922"
+],
+[
+"2024-01-10",
+"gre",
+"anglo",
+"o",
+"Greenpeace pidió anular el permiso de la ampliación.",
+"DOC-0922"
+],
+[
+"2024-04-18",
+"gre",
+"anglo",
+"o",
+"Greenpeace lanzó una campaña contra la ampliación de la mina.",
+"DOC-0628"
+],
+[
+"2024-12-20",
+"sma",
+"anglo",
+"r",
+"La Superintendencia volvió a formular cargos contra la empresa por drenajes ácidos.",
+"DOC-0052"
+],
+[
+"2025-02-20",
+"cod",
+"anglo",
+"v",
+"Codelco y la empresa acordaron coordinar las minas Andina y Los Bronces.",
+"DOC-1381"
+],
+[
+"2025-04",
+"jva",
+"anglo",
+"r",
+"La Junta de Vigilancia del Aconcagua presentó observaciones y pidió rechazar el plan de la empresa para corregir las infracciones.",
+"DOC-0597"
+],
+[
+"2025-08-08",
+"dga",
+"anglo",
+"r",
+"La Dirección General de Aguas multó otra vez a la empresa. La empresa rechazó la acusación.",
+"DOC-0223"
+],
+[
+"2025-09-16",
+"cod",
+"anglo",
+"v",
+"Codelco y la empresa firmaron el acuerdo definitivo para operar en conjunto Andina y Los Bronces.",
+"DOC-1382"
+],
+[
+"2026-06-24",
+"cod",
+"anglo",
+"v",
+"Codelco y la empresa completaron el acuerdo por Andina y Los Bronces.",
+"DOC-0221"
+],
+[
+"2026-08-24",
+"uc",
+"anglo",
+"v",
+"La Universidad Católica y la empresa firmaron un convenio de investigación en biodiversidad.",
+"DOC-1197"
+],
+[
+"2026-08-26",
+"jva",
+"anglo",
+"x",
+"La Junta de Vigilancia del Aconcagua retiró sus presentaciones y dejó de ser denunciante de la empresa.",
+"DOC-0597"
+],
+[
+"2026-12-04",
+"lob",
+"anglo",
+"o",
+"El alcalde de Lo Barnechea criticó el aviso del derrame: «Se avisó tarde y se avisó mal».",
+"DOC-0813"
+],
+[
+"2026-12-09",
+"del",
+"gor",
+"o",
+"El delegado presidencial acusó al gobernador de generar alarma pública. El gobernador respondió que la tranquilidad se logra con soluciones y no minimizando los riesgos.",
+"DOC-0434"
+],
+[
+"2026-12-10",
+"del",
+"gor",
+"o",
+"El delegado presidencial volvió a criticar la advertencia del gobernador de un posible racionamiento.",
+"DOC-0819"
+],
+[
+"2026-12-10",
+"mod",
+"anglo",
+"r",
+"Modatima denunció a la empresa ante la brigada de delitos ambientales de la PDI, junto con trabajadores de la salud municipal.",
+"DOC-0063"
+],
+[
+"2026-12-11",
+"cor",
+"anglo",
+"r",
+"La Corporación de Defensa de la Cuenca del Mapocho apoyó la denuncia de vecinos contra la empresa ante la Superintendencia del Medio Ambiente.",
+"DOC-0801"
+],
+[
+"2026-12-11",
+"fim",
+"anglo",
+"r",
+"FIMA denunció a la empresa ante la Superintendencia del Medio Ambiente, junto con vecinos de la cuenca.",
+"DOC-0801"
+],
+[
+"2026-12-11",
+"fim",
+"cor",
+"v",
+"FIMA y la Corporación de Defensa de la Cuenca del Mapocho apoyaron juntas la denuncia de los vecinos contra la empresa.",
+"DOC-0801"
+],
+[
+"2026-12-12",
+"gor",
+"lob",
+"v",
+"El gobernador respaldó las acciones legales que evalúan Lo Barnechea, Vitacura y Las Condes.",
+"DOC-0823"
+],
+[
+"2026-12-12",
+"lob",
+"anglo",
+"o",
+"La Municipalidad de Lo Barnechea anunció que evalúa acciones legales contra la empresa, junto con Vitacura y Las Condes.",
+"DOC-0438"
+],
+[
+"2026-12-14",
+"lob",
+"del",
+"o",
+"El alcalde de Lo Barnechea sostuvo que el suministro de agua no estaba garantizado y contradijo al delegado presidencial.",
+"DOC-0831"
+],
+[
+"2026-12-15",
+"agu",
+"anglo",
+"o",
+"Aguas Andinas afirmó que la empresa le avisó doce horas después, cuando ya tenía detenidas sus plantas.",
+"DOC-0797"
+],
+[
+"2026-12-15",
+"gre",
+"anglo",
+"r",
+"Greenpeace denunció a la empresa ante la Superintendencia del Medio Ambiente.",
+"DOC-0445"
+],
+[
+"2026-12-15",
+"sna",
+"gor",
+"o",
+"El Gobierno Regional advirtió del manganeso en el agua de riego. La Sociedad Nacional de Agricultura respondió que por el momento no había afectación.",
+"DOC-0448"
+],
+[
+"2026-12-17",
+"sma",
+"anglo",
+"r",
+"La Superintendencia formuló tres cargos contra la empresa.",
+"DOC-0460"
+],
+[
+"2026-12-19",
+"lob",
+"min",
+"o",
+"El alcalde de Lo Barnechea dijo que el Ministerio de Minería había estado ausente.",
+"DOC-0318"
+],
+[
+"2026-12-20",
+"gor",
+"anglo",
+"o",
+"El gobernador cuestionó que se dependa de las mediciones de la empresa y dijo que esta mintió a la población.",
+"DOC-0245"
+],
+[
+"2026-12-20",
+"tal",
+"anglo",
+"r",
+"El alcalde de Talagante presentó un recurso de protección contra la empresa.",
+"DOC-0975"
+],
+[
+"2026-12-21",
+"aso",
+"muc",
+"v",
+"Las ferias libres y el Movimiento Unitario Campesino participan en el mismo comité de crisis.",
+"DOC-1009"
+],
+[
+"2026-12-21",
+"cde",
+"anglo",
+"r",
+"El Consejo de Defensa del Estado demandó a la empresa para que repare el daño ambiental.",
+"DOC-1419"
+],
+[
+"2026-12-21",
+"cod",
+"anglo",
+"v",
+"Codelco sigue siendo socia: es dueña indirecta del 20% de Anglo American Sur, titular de la mina.",
+"DOC-0595"
+],
+[
+"2026-12-21",
+"ftc",
+"anglo",
+"o",
+"La Federación de Trabajadores del Cobre repudió la actuación de la empresa y pidió sanciones para sus ejecutivos.",
+"DOC-0153"
+],
+[
+"2026-12-21",
+"gor",
+"anglo",
+"o",
+"El Gobierno Regional anunció acciones legales contra la empresa, junto con los municipios.",
+"DOC-0042"
+],
+[
+"2026-12-21",
+"gor",
+"lob",
+"v",
+"El Gobierno Regional y los 52 municipios de la región anunciaron acciones legales contra la empresa.",
+"DOC-0042"
+],
+[
+"2026-12-21",
+"min",
+"anglo",
+"o",
+"El ministro de Minería dijo que el Gobierno perdió la confianza en los antecedentes que entrega la empresa.",
+"DOC-0180"
+],
+[
+"2026-12-21",
+"sna",
+"aso",
+"v",
+"La Sociedad Nacional de Agricultura y las ferias libres formaron un comité de crisis y una mesa de trabajo por los alimentos y el riego.",
+"DOC-1009"
+],
+[
+"2026-12-21",
+"sna",
+"muc",
+"v",
+"La Sociedad Nacional de Agricultura y el Movimiento Unitario Campesino formaron un comité de crisis y una mesa de trabajo por los alimentos y el riego.",
+"DOC-1009"
+],
+[
+"2026-12-22",
+"cde",
+"anglo",
+"r",
+"El Consejo de Defensa del Estado se querelló contra dos gerentes de la empresa.",
+"DOC-1481"
+],
+[
+"2026-12-22",
+"sma",
+"anglo",
+"r",
+"La Superintendencia denunció por tercera vez a la empresa ante el Ministerio Público, por presunta entrega de información falsa.",
+"DOC-1488"
+],
+[
+"2026-12-22",
+"sma",
+"anglo",
+"r",
+"La empresa contradijo a la Superintendencia: sostiene que las descargas terminaron el domingo a las 23:51.",
+"DOC-1491"
+]
+],
+"fijas": [
+"cod-anglo"
+],
+"docs": {
+"DOC-0858": [
+"Trabajadores del cobre acusan a Anglo American de “provocación inaceptable” hacia Chile",
+"El Dínamo",
+"https://www.eldinamo.cl/negocios/2011/11/10/trabajadores-del-cobre-acusan-a-anglo-american-de-provocacion-inaceptable-hacia-chile/",
+""
+],
+"DOC-0872": [
+"Acusan a Anglo American de excavar en glaciar",
+"OCMAL",
+"https://www.ocmal.org/acusan-a-anglo-american-de-excavar-en-glaciar/",
+""
+],
+"DOC-0764": [
+"Anglo American señala que no está obligada a venderle acciones a Codelco y denuncia abuso",
+"BioBioChile",
+"https://www.biobiochile.cl/2012/01/10/anglo-american-senala-que-no-esta-obligada-a-venderle-acciones-a-codelco-y-denuncia-abuso.shtml",
+""
+],
+"DOC-0765": [
+"Federación de Trabajadores del Cobre: “Anglo American debe enmendar su posición usurpadora”",
+"BioBioChile",
+"https://www.biobiochile.cl/2012/05/22/federacion-de-trabajadores-del-cobre-anglo-american-debe-enmendar-su-posicion-usurpadora.shtml",
+""
+],
+"DOC-0695": [
+"Anglo American y Codelco ponen fin a disputa judicial: ambas compañías formarán nueva asociación",
+"BioBioChile",
+"https://www.biobiochile.cl/2012/08/23/anglo-american-y-codelco-sellan-acuerdo-ante-la-justicia-ambas-companias-formaran-nueva-asociacion.shtml",
+""
+],
+"DOC-0662": [
+"CDE pide multa contra Anglo American por desastre ambiental en Nogales",
+"BioBioChile",
+"https://www.biobiochile.cl/2013/08/20/cde-multa-a-empresa-anglo-american-por-danos-causados-al-ecosistema-en-nogales.shtml",
+""
+],
+"DOC-0769": [
+"Diálogo entre Anglo American y trabajadores movilizados se retomará el viernes",
+"BioBioChile",
+"https://www.biobiochile.cl/2014/03/25/dialogo-entre-anglo-american-y-trabajadores-movilizados-se-retomara-el-viernes.shtml",
+""
+],
+"DOC-0770": [
+"Acuerdo entre Trabajadores del Cobre y Anglo American beneficiará a contratistas y subcontratistas",
+"BioBioChile",
+"https://www.biobiochile.cl/2014/04/16/acuerdo-entre-trabajadores-del-cobre-y-anglo-american-beneficiara-a-contratistas-y-subcontratistas.shtml",
+""
+],
+"DOC-0862": [
+"Anglo American es multado con $3.842 millones por daños ambientales graves y gravísimos",
+"El Dínamo",
+"https://www.eldinamo.cl/ambiente/2015/05/05/anglo-american-multa-danos-ambientales-graves/",
+""
+],
+"DOC-1062": [
+"Vecinos de Colina interponen nuevo recurso contra Anglo American y llaman a protestar este sábado",
+"Chicureo Hoy",
+"https://www.chicureohoy.cl/actualidad/vecinos-de-colina-interponen-nuevo-recurso-contra-anglo-american-y-llaman-a-protestar-este-sabado/",
+""
+],
+"DOC-0499": [
+"Justicia rechazó recurso de vecinos de Colina contra minera Anglo American por derrame",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2016/07/05/justicia-rechazo-recurso-de-vecinos-de-colina-contra-minera-anglo-american-por-derrame.shtml",
+""
+],
+"DOC-0775": [
+"Anglo American despide a 140 trabajadores y anuncia que no serán reemplazados",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/nacional/chile/2016/10/27/anglo-american-despide-a-140-trabajadores-y-anuncia-que-no-seran-reemplazados.shtml",
+""
+],
+"DOC-0777": [
+"Angloamerican interpone recurso de protección por toma de mina Los Bronces",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/nacional/chile/2016/11/28/angloamerican-interpone-recurso-de-proteccion-por-toma-de-mina-los-bronces.shtml",
+""
+],
+"DOC-0781": [
+"Subcontratistas de mina Los Bronces presentan denuncia contra Anglo American",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/economia/negocios-y-empresas/2016/12/08/subcontratistas-de-mina-los-bronces-presentan-denuncia-acusando-practicas-antisindicales.shtml",
+""
+],
+"DOC-0402": [
+"Estado obliga a Angloamerican a pedir disculpas públicas por prácticas antisindicales contra trabajadores contratistas",
+"La Izquierda Diario Chile",
+"https://www.laizquierdadiario.cl/Estado-obliga-a-Angloamerican-a-pedir-disculpas-publicas-por-practicas-antisindicales-contra",
+""
+],
+"DOC-0384": [
+"Municipalidad de Lo Barnechea y Anglo American mejoran medidas de seguridad en Ruta G-21",
+"Anglo American Chile, noticias",
+"https://chile.angloamerican.com/es-es/medios/noticias/pr-2017/2017-05-27",
+""
+],
+"DOC-0382": [
+"Anglo American y Municipalidad de Lo Barnechea se suman a Proyecto GEF del Ministerio ...",
+"Anglo American Chile, noticias",
+"https://chile.angloamerican.com/es-es/medios/noticias/pr-2017/2017-11-11",
+""
+],
+"DOC-1416": [
+"Tribunal Ambiental ordena al Director Ejecutivo del SEA abrir procedimiento para revisar resolución que aprobó proyecto Los Bronces",
+"ONG FIMA",
+"https://www.fima.cl/2019/02/12/9679/",
+""
+],
+"DOC-1182": [
+"Entre protestas se realizó reunión de Anglo American en Lo Barnechea",
+"OLCA",
+"https://olca.cl/articulo/nota.php?id=107628",
+""
+],
+"DOC-0266": [
+"Alcalde Cristóbal Lira frena convenio millonario que ex edil Felipe Guevara firmó con Anglo American | Interferencia",
+"Interferencia",
+"https://interferencia.cl/articulos/alcalde-cristobal-lira-frena-convenio-millonario-que-ex-edil-felipe-guevara-firmo-con",
+""
+],
+"DOC-1180": [
+"Vecinos de El Melón se enfrentan a Anglo American por el agua",
+"Vergara 240, Universidad Diego Portales",
+"https://vergara240.udp.cl/sequia-lucha-por-el-agua-habitantes-el-melon-con-anglo-american/",
+""
+],
+"DOC-1081": [
+"Comunidades protestan contra las operaciones de Anglo American en Chile",
+"El Periodista",
+"https://www.elperiodista.cl/2019/12/comunidades-protestan-contra-las-operaciones-de-anglo-american-en-chile/",
+""
+],
+"DOC-0678": [
+"Valparaíso: Justicia revisará recurso de protección contra Anglo American por acaparamiento de aguas",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2020/04/22/valparaiso-justicia-revisara-recurso-de-proteccion-contra-anglo-american-por-acaparamiento-de-aguas.shtml",
+""
+],
+"DOC-0196": [
+"Vecinos de la operación Los Bronces rechazan acuerdo de trabajo conjunto con Anglo American",
+"Interferencia",
+"https://interferencia.cl/articulos/vecinos-de-la-operacion-los-bronces-rechazan-acuerdo-de-trabajo-conjunto-con-anglo",
+""
+],
+"DOC-0503": [
+"Greenpeace denuncia a Anglo American por sobre explotación de agua en la región de Valparáiso",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2020/09/15/greenpeace-denuncia-a-anglo-american-por-sobre-explotacion-de-agua-en-la-region-de-valparaiso.shtml",
+""
+],
+"DOC-0631": [
+"La dura carta de la CEO de Aguas Andinas contra el proyecto de US$ 3.000 millones de Minera Los Bronces",
+"La Tercera",
+"https://www.latercera.com/pulso/noticia/la-dura-carta-de-la-ceo-de-aguas-andinas-contra-el-proyecto-de-us-3000-millones-de-minera-los-bronces/NVPFPFFKZFAWVGBTKIN5JNKJYU/",
+""
+],
+"DOC-0876": [
+"Tribunal Ambiental inspeccionó Los Bronces, en demanda por daño ambiental del CDE",
+"OCMAL",
+"https://www.ocmal.org/tribunal-ambiental-inspecciono-los-bronces-en-demanda-por-dano-ambiental-del-cde/",
+""
+],
+"DOC-1367": [
+"Greenpeace y sentencia de la Corte Suprema en El Melón: “Este fallo reconoce la realidad del agua en Chile donde sólo 2% es para las personas y el 98% está en manos de privados como Anglo American”",
+"Greenpeace Chile",
+"https://www.greenpeace.org/chile/noticia/greenpeace/greenpeace-y-sentencia-de-la-corte-suprema-en-el-melon-este-fallo-reconoce-la-realidad-del-agua-en-chile-donde-solo-2-es-para-las-personas-y-el-98-esta-en-manos-de-privados-como-anglo-americ/",
+""
+],
+"DOC-1098": [
+"El camino de las máquinas: Fundación ligada a Anglo American y Valle Nevado destruye santuario inca Cerro El Plomo",
+"El Ciudadano",
+"https://www.elciudadano.com/medio-ambiente/el-camino-de-las-maquinas-fundacion-ligada-a-anglo-american-y-valle-nevado-destruye-santuario-inca-cerro-el-plomo/04/21/",
+""
+],
+"DOC-0653": [
+"Anglo American suspende financiamiento a Santuario El Plomo tras críticas por destrucción de patrimonio indígena",
+"Interferencia",
+"https://interferencia.cl/articulos/anglo-american-suspende-financiamiento-santuario-el-plomo-tras-criticas-por-destruccion-de",
+""
+],
+"DOC-1193": [
+"Lo Barnechea presenta observaciones en el segundo proceso de Participación Ciudadana de la evaluación ambiental proyecto Los Bronces Integrado",
+"Municipalidad de Lo Barnechea",
+"https://lobarnechea.cl/Noticias/lo-barnechea-presenta-observaciones-en-el-segundo-proceso-de-participacion-ciudadana-de-la-evaluacion-ambiental-proyecto-los-bronces-integrado/",
+""
+],
+"DOC-0205": [
+"SEA rechaza Los Bronces Integrado de Anglo American",
+"Interferencia",
+"https://interferencia.cl/articulos/definitivo-sea-rechaza-mega-mina-los-bronces-integrados-de-anglo-american",
+""
+],
+"DOC-1117": [
+"Anglo American recurre al Comité de Ministros para aprobar Los Bronces Integrado",
+"Fundación Terram",
+"https://www.terram.cl/anglo-american-recurre-al-comite-de-ministros-para-aprobar-los-bronces-integrado/",
+""
+],
+"DOC-1392": [
+"Comunidad de El Melón preocupada por grietas en el tranque de relaves El Torito de la minera Anglo American",
+"OCMAL",
+"https://www.ocmal.org/comunidad-de-el-melon-preocupada-por-grietas-en-el-tranque-de-relaves-el-torito-de-la-minera-anglo-american/",
+""
+],
+"DOC-1335": [
+"Comunidades recurren al Comité de Ministros para reforzar su rechazo a la expansión de mina Los Bronces Integrado de Anglo American",
+"ONG FIMA",
+"https://www.fima.cl/2022/06/24/comunidades-recurren-al-comite-de-ministros-para-reforzar-su-rechazo-a-la-expansion-de-mina-los-bronces-integrado-de-anglo-american/",
+""
+],
+"DOC-0684": [
+"Gobierno confirma investigación contra minera por posible extracción ilegal de agua en Río Aconcagua",
+"BioBioChile",
+"https://www.biobiochile.cl/especial/aqui-tierra/noticias/2022/07/18/gobierno-confirma-investigacion-contra-minera-por-posible-extraccion-ilegal-de-agua-en-rio-aconcagua.shtml",
+""
+],
+"DOC-0231": [
+"Tribunal aprobó avenimiento en causa por daño ambiental del CDE contra Anglo American",
+"Segundo Tribunal Ambiental",
+"https://tribunalambiental.cl/avenimiento-cde-anglo-american-esteriles-donoso/",
+""
+],
+"DOC-0214": [
+"Gobierno de Boric aprueba Los Bronces, desestimando rechazo del SEA hace un año",
+"Interferencia",
+"https://interferencia.cl/articulos/gobierno-de-boric-aprueba-megaproyecto-los-bronces-desestimando-rechazo-del-sea-hace-un",
+""
+],
+"DOC-1194": [
+"DGA Valparaíso cursa multas a Codelco División Andina y Anglo American por extracción no autorizada de aguas en la comuna de Los Andes | Dirección General de Aguas",
+"Dirección General de Aguas",
+"https://dga.mop.gob.cl/dga-valparaiso-cursa-multas-a-codelco-division-andina-y-anglo-american-por-extraccion-no-autorizada-de-aguas-en-la-comuna-de-los-andes/",
+""
+],
+"DOC-0922": [
+"Modatima por recurso de anulación presentado ante el SEA por Los Bronces Integrado: «La RM puede convertirse por completo en una nueva zona de sacrificio»",
+"El Ciudadano",
+"https://www.elciudadano.com/mineria/modatima-por-recurso-de-anulacion-presentado-ante-el-sea-por-los-bronces-integrado-la-rm-puede-convertirse-por-completo-en-una-nueva-zona-de-sacrificio/01/10/",
+""
+],
+"DOC-0628": [
+"“Subamos la voz, bajemos Los Bronces”: Greenpeace lanza campaña contra ampliación de proyecto minero de Anglo American",
+"La Tercera",
+"https://www.latercera.com/pulso/noticia/subamos-a-la-voz-bajemos-los-bronces-greenpeace-lanza-campana-contra-ampliacion-de-proyecto-minero-de-anglo-american/NWKYIW5FDBE7XECEMA6KN7GFGY/",
+""
+],
+"DOC-0052": [
+"Los cargos de la SMA de 2024: un expediente abierto por drenajes ácidos",
+"Duplos.cl",
+"https://duplos.cl/actualidad/los-bronces-cargos-sma-2024-expediente-abierto-drenajes-acidos-anglo-american/295863/2026/12/19/",
+""
+],
+"DOC-1381": [
+"Codelco y Anglo American firman histórico Memorándum de Entendimiento para impulsar desarrollo del distrito minero Andina - Los Bronces",
+"Codelco",
+"https://www.codelco.com/prensa/2025/alianza-andina-los-bronces",
+""
+],
+"DOC-0597": [
+"Las otras causas ambientales que complican a Anglo American en medio de crisis por Los Bronces",
+"El Desconcierto",
+"https://eldesconcierto.cl/medio-ambiente/las-otras-causas-ambientales-que-complican-anglo-american-medio-crisis-los-bronces-n5464890",
+""
+],
+"DOC-0223": [
+"Multan a Anglo American con $168 millones por uso irregular de aguas: empresa rechaza acusación",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/economia/negocios-y-empresas/2025/08/08/multan-a-anglo-american-con-168-millones-por-uso-irregular-de-agua-empresa-niega-acusacion.shtml",
+""
+],
+"DOC-1382": [
+"Codelco y Anglo American firman acuerdo definitivo para implementar Plan Minero Conjunto en el distrito Andina-Los Bronces",
+"Codelco",
+"https://www.codelco.com/prensa/2025/codelco-y-anglo-american-firman-acuerdo-definitivo-para-implementar-plan",
+""
+],
+"DOC-0221": [
+"Anglo American y Codelco completan acuerdo Andina–Los Bronces",
+"Anglo American Chile, noticias",
+"https://chile.angloamerican.com/es-es/medios/noticias/pr-2026/2026-06-24",
+""
+],
+"DOC-1197": [
+"Anglo American Chile y UC sellan alianza para impulsar soluciones en biodiversidad y capital natural",
+"Pontificia Universidad Católica de Chile",
+"https://agronomia.uc.cl/actualidad/noticias/anglo-american-chile-y-uc-sellan-alianza-para-impulsar-soluciones-en-biodiversidad-y-capital-natural/",
+""
+],
+"DOC-0813": [
+"“Se avisó tarde y se avisó mal”: alcaldes piden certezas a Anglo American por descargas al Río Mapocho",
+"Radio Agricultura",
+"https://www.radioagricultura.cl/noticias/nacional/se-aviso-tarde-y-se-aviso-mal-alcaldes-piden-certezas-a-anglo-american-por-descargas-al-rio-mapocho_20261204/",
+""
+],
+"DOC-0434": [
+"Codina acusa a Orrego de \"generar alarma pública\" por Los Bronces y gobernador exige \"transparencia\"",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/09/codina-acusa-a-orrego-de-generar-alarma-publica-por-los-bronces-y-gobernador-exige-transparencia.shtml",
+""
+],
+"DOC-0819": [
+"Codina emplaza a Orrego por advertencia de racionamiento: “Un titular en el diario, en la prensa, no puede ser a costa de generar una alarma”",
+"CNN Chile",
+"https://www.cnnchile.com/lodijeronencnn/german-codina-emplaza-orrego-racionamiento-agua-contaminacion-mapocho/",
+""
+],
+"DOC-0063": [
+"Organizaciones ingresan denuncia contra Anglo American por riesgo a la salud",
+"El Desconcierto",
+"https://eldesconcierto.cl/medio-ambiente/contaminacion-rio-mapocho-organizaciones-ingresan-denuncia-contra-anglo-american-riesgo-salud-la-rm-n5464807",
+""
+],
+"DOC-0801": [
+"\"Queremos que se deje de contaminar\": Vecinos del Mapocho denuncian a Anglo American y exigen cárcel por vertimientos tóxicos",
+"El Ciudadano",
+"https://www.elciudadano.com/actualidad/queremos-que-se-deje-de-contaminar-vecinos-del-mapocho-denuncian-a-anglo-american-y-exigen-carcel-por-vertimientos-toxicos/12/12/",
+""
+],
+"DOC-0823": [
+"Orrego respalda acciones legales contra Anglo American y exige al Gobierno revisar permisos ambientales de Los Bronces",
+"Radio Agricultura",
+"https://www.radioagricultura.cl/noticias/nacional/orrego-respalda-acciones-legales-contra-anglo-american-y-exige-al-gobierno-revisar-permisos-ambientales-de-los-bronces_20261212/",
+""
+],
+"DOC-0438": [
+"Vitacura, Las Condes y Lo Barnechea estudian acciones legales contra Anglo American por contaminación",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/12/vitacura-las-condes-y-lo-barnechea-estudian-acciones-legales-contra-anglo-american-por-contaminacion.shtml",
+""
+],
+"DOC-0831": [
+"Lo Barnechea reitera que suministro de agua no está garantizado: “Anglo American no ha podido frenar sus descargas”",
+"El Dínamo",
+"https://www.eldinamo.cl/pais/2026/12/14/lo-barnechea-reitera-que-suministro-de-agua-no-esta-garantizado-anglo-american-no-ha-podido-frenar-sus-descargas/",
+""
+],
+"DOC-0797": [
+"Aguas Andinas afirma que Anglo American les avisó doce horas después sobre contaminación en el Mapocho: \"Ya teníamos las plantas detenidas\"",
+"T13",
+"https://www.t13.cl/noticia/nacional/ya-teniamos-las-plantas-detenidas-aguas-andinas-afirma-anglo-american-les-aviso-15-12-2026",
+""
+],
+"DOC-0445": [
+"Comisión investigadora y denuncia ante la SMA: arrecia ofensiva contra Anglo American por Los Bronces",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/nacional/chile/2026/12/15/comision-investigadora-y-denuncia-ante-la-sma-arrecia-ofensiva-contra-anglo-american-por-los-bronces.shtml",
+""
+],
+"DOC-0448": [
+"SNA rebate al GORE y asegura que descargas de Los Bronces al Mapocho no afectan riego \"por el momento\"",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/15/sna-rebate-al-gore-y-asegura-que-descargas-de-los-bronces-al-mapocho-no-afectan-riego-por-el-momento.shtml",
+""
+],
+"DOC-0460": [
+"SMA asegura que no hay riesgo al consumir agua potable y alimentos ante contaminación de río Mapocho",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/17/sma-asegura-que-no-hay-riesgo-de-consumo-de-agua-potable-y-alimentos-ante-contaminacion-de-rio-mapocho.shtml",
+""
+],
+"DOC-0318": [
+"Alcaldes del sector oriente emplazan al Gobierno por nuevo derrame de Los Bronces: exigen mayor fiscalización",
+"La Tercera",
+"https://www.latercera.com/nacional/noticia/alcaldes-del-sector-oriente-emplazan-al-gobierno-por-nuevo-derrame-de-los-bronces-exigen-mayor-fiscalizacion/",
+""
+],
+"DOC-0245": [
+"Orrego ofrece recursos para mediciones y emplaza al gobierno",
+"La Tercera",
+"https://www.latercera.com/nacional/noticia/orrego-ofrece-recursos-para-mediciones-en-el-rio-mapocho-y-emplaza-al-gobierno-a-que-trate-con-seriedad-esta-crisis/",
+""
+],
+"DOC-0975": [
+"Alcalde de Talagante califica derrame en Los Bronces como \"el Chernóbil de Chile\"",
+"24horas",
+"https://www.24horas.cl/actualidad/nacional/alcalde-de-talagante-derrame-los-bronces-chernobil",
+""
+],
+"DOC-1009": [
+"SNA y representantes de la cadena de abastecimiento constituyen comité de crisis por emergencia en el río Mapocho",
+"Radio Agricultura",
+"https://www.radioagricultura.cl/noticias/nacional/sna-y-representantes-de-la-cadena-de-abastecimiento-constituyen-comite-de-crisis-por-emergencia-en-el-rio-mapocho_20261221/",
+""
+],
+"DOC-1419": [
+"Demanda del Estado de Chile por daño ambiental, causa D-100-2026",
+"Consejo de Defensa del Estado",
+"https://causas.tribunalambiental.cl/causas/consultas",
+"buscar el rol D-100-2026"
+],
+"DOC-0595": [
+"Codelco, socia de Los Bronces, se sienta hoy en la mesa de expertos que asesorará al gobierno por la emergencia",
+"Interferencia",
+"https://interferencia.cl/articulos/codelco-socia-de-los-bronces-se-sienta-hoy-en-la-mesa-de-expertos-que-asesorara-al",
+""
+],
+"DOC-0153": [
+"FTC llama al Gobierno a actuar con firmeza",
+"Federación de Trabajadores del Cobre",
+"https://www.ftc.cl/ante-desastre-ambiental-provocado-por-anglo-american-ftc-llama-al-gobierno-a-actuar-con-firmeza/",
+""
+],
+"DOC-0042": [
+"GORE y 52 municipios de la RM anuncian acciones legales contra Anglo American",
+"BioBioChile",
+"https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/21/gore-y-52-municipios-de-la-rm-anuncian-acciones-legales-contra-anglo-american-por-crisis-del-mapocho.shtml",
+""
+],
+"DOC-0180": [
+"El Gobierno afirma que la emergencia sigue sin estar contenida",
+"La Tercera",
+"https://www.latercera.com/nacional/noticia/emergencia-en-los-bronces-tranque-perez-caldera-dejara-de-recibir-liquidos-y-gobierno-alerta-por-peak-de-deshielos-a-mediados-de-enero/",
+""
+],
+"DOC-1481": [
+"Contaminación del río Mapocho escala a la justicia penal: CDE acusa a dos gerentes de Anglo American de delitos ambientales",
+"El Desconcierto",
+"https://eldesconcierto.cl/medio-ambiente/contaminacion-del-rio-mapocho-escala-la-justicia-penal-cde-acusa-dos-gerentes-anglo-american-delitos-ambientales-n5465132",
+""
+],
+"DOC-1488": [
+"SMA denuncia a Anglo American por presunta información falsa sobre derrame en Los Bronces",
+"El Desconcierto",
+"https://eldesconcierto.cl/medio-ambiente/sma-denuncia-anglo-american-presunta-informacion-falsa-derrame-los-bronces-n5465140",
+""
+],
+"DOC-1491": [
+"Anglo American desmiente a la SMA sobre la fecha de término de las descargas en Los Bronces",
+"24horas",
+"https://www.24horas.cl/actualidad/nacional/anglo-american-desmiente-a-la-sma-sobre-la-fecha-de-termino-descargas",
+""
+]
+},
+"corte": "2026-12-23 08:26"
+}

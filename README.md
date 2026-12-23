@@ -1,2 +1,5 @@
-# mapocho
-La controversia por Los Bronces y el río Mapocho
+# Los Bronces y el Mapocho
+
+Página sobre la controversia por los vertimientos de la mina Los Bronces en el río Mapocho: línea de tiempo, argumentos, mapa de actores y datos.
+
+`index.html` es la página. Cada carpeta contiene el archivo de datos de una sección.
