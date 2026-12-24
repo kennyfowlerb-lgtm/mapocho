@@ -43,7 +43,7 @@ body{margin:0;background:var(--pbg);color:var(--pink);font:16px/1.5 Barlow,"Sego
 /* linea-de-tiempo */
 .v-linea-de-tiempo{
 
-&{--bg:light-dark(#fff,#07191e);--ink:light-dark(#10262c,#e6f0f0);--mut:light-dark(#53686e,#9db3b6);--line:light-dark(#d5dfe0,#21414a);--soft:light-dark(#eef5f4,#0d2930);--teal:light-dark(#0b7f74,#4bc9b8);--rio:light-dark(#8fc4cf,#2f6f7b);--agua:light-dark(#d4501c,#f0743a);--deep:#0a343d}
+&{--bg:light-dark(#fff,#07191e);--ink:light-dark(#10262c,#e6f0f0);--mut:light-dark(#53686e,#9db3b6);--line:light-dark(#d5dfe0,#21414a);--soft:light-dark(#eef5f4,#0d2930);--teal:light-dark(#0b7f74,#4bc9b8);--rio:light-dark(#8fc4cf,#2f6f7b);--F:light-dark(#c8481a,#f0743a);--G:light-dark(#6a4ce2,#a898f5);--J:light-dark(#806600,#f2cf4a);--P:light-dark(#2169c4,#62a8f5);--E:light-dark(#b0246f,#f08fc0);--O:light-dark(#1a7f37,#5fd08a);--deep:#0a343d}
 *{box-sizing:border-box;min-width:0}
 &{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,.yr{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
@@ -66,13 +66,13 @@ section{padding-top:34px}section>p{color:var(--mut);margin-top:6px}
 .d>div:first-child{text-align:right;padding-top:20px}
 .yr{font-size:28px;display:block}.d small{font-size:14px;color:var(--mut);display:block}
 .ev{border-left:3px solid var(--rio);padding:0 0 4px 26px}
-.e{position:relative;padding:20px 0 10px}.e::before{content:"";position:absolute;left:-35.5px;top:25px;width:14px;height:14px;border-radius:50%;background:var(--teal);border:2px solid var(--bg)}
-.e.F::before{background:var(--agua)}.e.m::before{width:10px;height:10px;left:-33.5px;top:27px}
-.e h4{font-size:19px}.e.m h4{font-size:17px;font-weight:500}.e p{margin-top:4px}.e .t{font-size:14px;color:var(--mut);margin:0 0 2px}.e.F .t b{color:var(--agua)}.t b{font-weight:600;color:var(--ink)}
+.e{position:relative;padding:20px 0 10px}.e::before{content:"";position:absolute;left:-35.5px;top:25px;width:14px;height:14px;border-radius:50%;background:var(--k);border:2px solid var(--bg)}
+.e.F{--k:var(--F)}.e.G{--k:var(--G)}.e.J{--k:var(--J)}.e.P{--k:var(--P)}.e.E{--k:var(--E)}.e.O{--k:var(--O)}.e.m::before{width:10px;height:10px;left:-33.5px;top:27px}
+.e h4{font-size:19px}.e.m h4{font-size:17px;font-weight:500}.e p{margin-top:4px}.e .t{font-size:14px;color:var(--mut);margin:0 0 2px}.t b{font-weight:600;color:var(--k)}
 details{margin-top:6px;font-size:15px}summary{cursor:pointer;color:var(--teal);min-height:32px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;list-style:none}summary::-webkit-details-marker{display:none}
 details ul{margin:4px 0 8px;padding-left:18px}details li{margin-bottom:6px;line-height:1.35}
 #px{background:var(--soft);padding-block:34px 40px}#px ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 34px}#px b{font:600 28px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;display:block}#px button{border:0;background:none;padding:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-size:15px}
-#tip{position:fixed;z-index:9;pointer-events:none;background:#fff;color:#10262c;border-radius:4px;box-shadow:0 4px 18px #0005;padding:10px 12px;font-size:14px;max-width:290px;line-height:1.35}
+#tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}#tip{color-scheme:light;position:fixed;z-index:9;pointer-events:none;background:#fff;color:#10262c;border-radius:4px;box-shadow:0 4px 18px #0005;padding:10px 12px;font-size:14px;max-width:290px;line-height:1.35}
 footer{background:var(--deep);color:#cfe3e3;padding-block:26px;font-size:15px}footer a{color:#7fdccf}footer p+p{margin-top:8px}footer p{max-width:100ch}
 [hidden]{display:none!important}
 @media(max-width:760px){#ctl .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-block:8px}.seg{grid-column:1/-1}#q{grid-column:1/-1}#ctl{position:static}.d{grid-template-columns:minmax(0,1fr);scroll-margin-top:10px}.d>div:first-child{text-align:left;padding-top:24px;display:flex;align-items:baseline;gap:10px}.ev{padding-left:20px;margin-left:6px}.e{padding:14px 0 8px}.e::before{left:-29.5px;top:19px}.e.m::before{left:-27.5px;top:21px}}
@@ -215,7 +215,7 @@ footer{background:var(--deep);color:#cfe3e3;padding-block:26px;font-size:15px}fo
 <a href="#datos"><div><h2>Datos</h2><p>Quién midió el agua, dónde y qué días, y lo que reportan las personas.</p><small id="c3"></small></div><svg id="d3" aria-hidden="true"></svg></a>
 </nav></div>
 <div class="v-linea-de-tiempo" id="v-linea-de-tiempo" hidden><header><div class="in"><h1>Los Bronces y el Mapocho: la controversia, paso a paso</h1><p id="baj">Cargando los acontecimientos…</p>
-<h2>La emergencia, día por día</h2><p class="sub">Cada cuadro es un acontecimiento registrado; los más claros son los principales. Toca un día para leerlo.</p><svg id="g" role="img" aria-label="Acontecimientos por día y por tipo durante la emergencia; la lista completa está más abajo"></svg></div></header>
+<h2>La emergencia, día por día</h2><p class="sub">Cada cuadro es un acontecimiento registrado; cada color es un ámbito y los más intensos son los principales. Toca un día para leerlo.</p><svg id="g" role="img" aria-label="Acontecimientos por día y por tipo durante la emergencia; la lista completa está más abajo"></svg></div></header>
 <div id="ctl"><div class="in"><div class="seg" role="group" aria-label="Cuánto mostrar"><button id="b1" aria-pressed="true">Lo principal</button><button id="b0" aria-pressed="false">Todo</button></div>
 <select id="tipo" aria-label="Tipo de acontecimiento"></select><select id="ir" aria-label="Ir a un período"></select><input type="search" id="q" placeholder="Buscar" aria-label="Buscar en los acontecimientos"></div></div>
 <main class="in"><p id="n" role="status"></p><div id="lin"></div></main>
@@ -296,6 +296,7 @@ HERR.ini['linea-de-tiempo']=()=>{const{document,fetch,location,history,scrollTo,
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const TI={F:'En la mina, el río y el agua potable',G:'Gobierno y organismos públicos',J:'Tribunales y Fiscalía',P:'Congreso, municipios y Gobierno Regional',E:'La empresa',O:'Organizaciones, vecinos y trabajadores'};
+const CH={F:'#f0743a',G:'#a898f5',J:'#f2cf4a',P:'#62a8f5',E:'#f08fc0',O:'#5fd08a'};
 const CE={D:'',C:'Confirmado por varias fuentes',A:'Según lo informado por un actor o un medio',P:'Comprobado solo en parte'};
 const M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),MC=M.map(m=>m.slice(0,3)),DS='domingo lunes martes miércoles jueves viernes sábado'.split(' ');
 const T0='2026-11-25',G0='2026-11-23';
@@ -314,7 +315,7 @@ function ev(e){
   return`<article class="e ${e.k}${e.h?'':' m'}" id="${e.id}"><p class="t"><b>${TI[e.k]}</b>${ex.length?' · '+ex.join(' · '):''}</p><h4>${esc(e.n)}</h4>${e.t?`<p>${esc(e.t)}</p>`:''}${e.p?`<p><b style="font-weight:600">${/^(Falta|Pendiente|No se (sabe|conoce)|Sin (sentencia|resolución))/.test(e.p)?'Por saber':'Después'}:</b> ${esc(e.p)}</p>`:''}<details><summary>${e.d.length===1?'Ver la fuente':`Ver las ${e.d.length} fuentes`}</summary><ul>${li}</ul><small>${[esc(e.l),CE[e.c]].filter(Boolean).join('. ')}</small></details></article>`}
 const orden=e=>e.i==='2026-12'?'2026-12-00':e.i;
 function lista(){
-  const t=$('tipo').value,q=fold($('q').value.trim());
+  const t=$('tipo').value;$('tipo').style.borderLeft=t?`8px solid var(--${t})`:'';const q=fold($('q').value.trim());
   const L=D.eventos.filter(e=>(!t||e.k===t)&&(q?e._.includes(q):(!prin||e.h)));
   $('n').textContent=q?`${L.length} de ${D.eventos.length} acontecimientos contienen «${$('q').value.trim()}».`:`Se muestran ${L.length} de ${D.eventos.length} acontecimientos.`;
   $('lin').innerHTML=Object.keys(PE).map(p=>{const X=L.filter(e=>per(e)===p);if(!X.length)return'';
@@ -328,10 +329,10 @@ function graf(){
   const E=D.eventos.filter(e=>e.i>=G0&&e.i.length>7),a=ut(G0),z=ut(E.at(-1).i),n=z-a+1,w=W/n,c=Math.min(w-1.5,11),pt=c+2;
   let y=4,h="";
   for(const k of Object.keys(TI)){const X=E.filter(e=>e.k===k),by={};for(const e of X)(by[e.i]??=[]).push(e);
-    const mx=Math.max(1,...Object.values(by).map(v=>v.length));y+=16;h+=`<text class="ln" x="0" y="${y}">${TI[k]}</text>`;
+    const mx=Math.max(1,...Object.values(by).map(v=>v.length));y+=16;h+=`<text class="ln" style="fill:${CH[k]}" x="0" y="${y}">${TI[k]}</text>`;
     y+=Math.max(0,mx*pt+2);
     h+=`<line x1="0" x2="${W}" y1="${y+1}" y2="${y+1}" stroke="#2c5a65"/>`;
-    for(const[d,v]of Object.entries(by))v.sort((p,q)=>q.h-p.h).forEach((e,i)=>{h+=`<rect x="${(ut(d)-a)*w+(w-c)/2}" y="${y-1-(i+1)*pt+1}" width="${c}" height="${c}" rx="1.5" fill="${k==='F'?'#f0743a':'#8fd6cc'}" opacity="${e.h?1:.5}"/>`});
+    for(const[d,v]of Object.entries(by))v.sort((p,q)=>q.h-p.h).forEach((e,i)=>{h+=`<rect x="${(ut(d)-a)*w+(w-c)/2}" y="${y-1-(i+1)*pt+1}" width="${c}" height="${c}" rx="1.5" fill="${CH[k]}" opacity="${e.h?1:.5}"/>`});
     y+=8}
   const paso=Math.ceil(62/w);
   for(let i=n-1;i>=0;i-=paso){const x=i*w+w/2,d=iso(a+i),anc=x>W-30?'end':x<30?'start':'middle';h+=`<text x="${anc==='end'?W:anc==='start'?0:x}" y="${y+14}" text-anchor="${anc}">${+d.slice(8)} ${MC[+d.slice(5,7)-1]}</text>`}
@@ -339,7 +340,7 @@ function graf(){
   s.setAttribute('height',y+20);s.setAttribute('viewBox',`0 0 ${W} ${y+20}`);s.innerHTML=h;geo={a,n,w,E}}
 const dia=ev=>{const r=$('g').getBoundingClientRect(),i=Math.max(0,Math.min(geo.n-1,Math.floor((ev.clientX-r.left)/geo.w)));return[i,iso(geo.a+i)]};
 $('g').addEventListener('pointermove',v=>{if(!geo||v.pointerType==='touch')return;const[i,d]=dia(v),X=geo.E.filter(e=>e.i===d),c=$('cur');c.setAttribute('x',i*geo.w);c.setAttribute('opacity',.14);
-  const t=$('tip');t.hidden=false;t.innerHTML=`<b>${dm(d)}</b><br>`+(X.length?X.slice(0,7).map(e=>esc(e.n)).join('<br>')+(X.length>7?`<br>y ${X.length-7} más`:''):'Sin acontecimientos registrados');
+  const t=$('tip');t.hidden=false;t.innerHTML=`<b>${dm(d)}</b><br>`+(X.length?X.slice(0,7).map(e=>`<i style="background:var(--${e.k})"></i>${esc(e.n)}`).join('<br>')+(X.length>7?`<br>y ${X.length-7} más`:''):'Sin acontecimientos registrados');
   t.style.left=Math.min(v.clientX+14,innerWidth-t.offsetWidth-8)+'px';t.style.top=Math.min(v.clientY+14,innerHeight-t.offsetHeight-8)+'px'});
 $('g').addEventListener('pointerleave',()=>{$('tip').hidden=true;$('cur')?.setAttribute('opacity',0)});
 $('g').addEventListener('click',v=>{if(!geo)return;const[,d]=dia(v),X=geo.E.filter(e=>e.i===d);if(!X.length)return;$('tip').hidden=true;modo(false);$('tipo').value='';$('q').value='';lista();ve('d'+d)});
