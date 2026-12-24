@@ -415,7 +415,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const MS='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),fl=s=>(s[8]?+s.slice(8,10)+' de ':'')+(s[5]?MS[+s.slice(5,7)-1]+' de ':'')+s.slice(0,4);
 const K={r:'c',o:'o',v:'a',d:'a',j:'a',m:'m'},N={c:'Demanda o acción formal',o:'Crítica pública',a:'Acuerdos y colaboración',m:'Medición'},DE='2026-11-25';
 // orden de los grupos alrededor de la red: el que deja menos líneas cruzadas; los que no tienen relaciones se saltan
-const OR=['rio','usu','oem','uni','civ','fis','tra','jus','gob','gem','reg','lab'];
+const OR=['rio','usu','oem','uni','civ','fis','tra','jus','gob','gem','reg','pre','lab'];
 let LG={};
 const L=t=>`<svg viewBox="0 0 34 8" aria-hidden="true"><path class="${t}" d="M1 4H33"/></svg>`;
 let D,EV,LI=[],sel=new Set,solo=false,emp=false,PS=[],paso=null,modo='a',reloj=0,FI={},vista=['',''],dib=()=>{};
@@ -459,7 +459,7 @@ function general(){
   M.querySelectorAll('.g').forEach(b=>{if(!ac[b.dataset.n])b.remove()});
   for(const f of fs){let b=M.querySelector(`.g[data-n="${f}"]`);if(!b){M.insertAdjacentHTML('beforeend',`<button class="g${f==='emp'?' z':f==='rio'?' rio':''}" data-ir="g-${f}" data-n="${f}"></button>`);b=M.lastElementChild}
     b.style.left=LG[f][0]+'%';b.style.top=LG[f][1]+'%';const v=ac[f].size,tt=miem(f).length;b.innerHTML=esc(gn(f))+(f==='rio'?'':`<small>${v<tt&&filtrada()?`${v} de ${tt} actores`:pl(tt,'actor','actores')}</small>`)}
-  const ng=al.filter(f=>f!=='rio').length+(ac.emp?1:0);$('tit').textContent='Vista general: '+(ng<12?ng+' de 12 grupos con relaciones':'12 grupos');
+  const ng=al.filter(f=>f!=='rio').length+(ac.emp?1:0);$('tit').textContent='Vista general: '+(ng<13?ng+' de 13 grupos con relaciones':'13 grupos');
   if(!fs.length)M.insertAdjacentHTML('beforeend',`<p class="vacio">${VA}</p>`);
   dib=()=>{LI=[];const w=M.clientWidth,Q={},par={};for(const f in LG)Q[f]=caja(M.querySelector(`[data-n="${f}"]`));
     for(const k in m){const[a,b,t]=k.split('-');(par[a+'-'+b]??=[]).push([t,m[k].size,se[k],ee[k]])}
@@ -524,7 +524,7 @@ function ruta(ir){const[n,k]=location.hash.slice(1).split('-');vista=(n==='g'&&D
 async function ini(){
   D=await(await fetch('datos.json')).json();EV=D.eventos;const pp=e=>e[0]==='2026-12'?'2026-12-10':e[0]<DE?e[0].slice(0,4):e[0];PS=[...new Set(EV.map(pp))].sort();EV.forEach(e=>e.p=PS.indexOf(pp(e)));
   const rel=new Set(EV.map(e=>[e[1],e[2]].sort().join()+e[3])).size;
-  $('baj').textContent=`${Object.keys(D.actores).length-miem('rio').length} actores en 12 grupos y ${rel} relaciones documentadas desde 2011.`;
+  $('baj').textContent=`${Object.keys(D.actores).length-miem('rio').length} actores en 13 grupos y ${rel} relaciones documentadas desde 2011.`;
   $('ley').innerHTML='<b>Tipo de relación</b><button class="t" data-t="">Todas</button>'+Object.entries(N).map(([t,n])=>`<button class="t" data-t="${t}">${L(t)}${n}</button>`).join('');
   $('lsact').innerHTML=Object.values(D.actores).map(a=>`<option value="${esc(a[0])}">`).join('');
   $('tb').innerHTML=`<table><thead><tr><th>Fecha</th><th>De quién a quién</th><th>Relación</th><th>Alcance y hecho</th><th>Fuente</th></tr></thead><tbody>${[...EV].reverse().map(e=>`<tr><td>${fl(e[0])}</td><td>${esc(nom(e[1]))} ${mut(e)?'↔':'→'} ${esc(nom(e[2]))}</td><td><span class="tr">${L(K[e[3]])}<b>${N[K[e[3]]]}</b></span>${e[4].includes('x')?' (terminó o se suspendió)':e[4].includes('e')?' (lo dice solo la empresa)':e[4].includes('i')?' (informa las mediciones; no se indica quién toma las muestras)':''}</td><td><b>${esc(e[5])}.</b> ${esc(e[6])}</td><td>${fu(e[7])}</td></tr>`).join('')}</tbody></table>`;
@@ -761,7 +761,7 @@ HERR.bajar('argumentos/datos.json').then(d=>{
 }).catch(mal(1));
 HERR.bajar('actores/datos.json').then(d=>{
   // los grupos de actores alrededor de la empresa, con el tipo de relación más frecuente entre cada par
-  const T={r:'r',o:'o',v:'v',d:'v',j:'v',m:'m'},c={r:'light-dark(#b3261e,#e5484d)',o:'light-dark(#c97a00,#cf9020)',v:'light-dark(#2a6fd6,#4a8ee8)',m:'light-dark(#2ba36a,#2f8f55)'},O=['rio','usu','oem','uni','civ','fis','tra','jus','gob','gem','reg','lab'],g=k=>d.actores[k][1];
+  const T={r:'r',o:'o',v:'v',d:'v',j:'v',m:'m'},c={r:'light-dark(#b3261e,#e5484d)',o:'light-dark(#c97a00,#cf9020)',v:'light-dark(#2a6fd6,#4a8ee8)',m:'light-dark(#2ba36a,#2f8f55)'},O=['rio','usu','oem','uni','civ','fis','tra','jus','gob','gem','reg','pre','lab'],g=k=>d.actores[k][1];
   const Q={emp:[105,60]};O.forEach((f,i)=>{const t=(90-i*360/O.length)*Math.PI/180;Q[f]=[105+Math.cos(t)*94,60+Math.sin(t)*50]});
   const m={},rel=new Set;d.eventos.forEach(e=>{rel.add([e[1],e[2]].sort().join()+e[3]);const[a,b]=[g(e[1]),g(e[2])].sort();if(a!==b){const q=m[a+'-'+b]??={};q[T[e[3]]]=(q[T[e[3]]]||0)+1}});
   pon(2,`${Object.keys(d.actores).filter(k=>g(k)!=='rio').length} actores, ${rel.size} relaciones. Actualizado el ${fd(d.corte)}.`,'0 0 210 120',Object.entries(m).map(([k,q])=>{const[a,b]=k.split('-').map(f=>Q[f]),t=Object.keys(q).sort((x,y)=>q[y]-q[x])[0];return`<path d="M${a.map(v=>v.toFixed(1)).join(' ')}L${b.map(v=>v.toFixed(1)).join(' ')}" stroke="${c[t]}" stroke-width="1.5"/>`}).join('')+Object.entries(Q).map(([f,[x,y]])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${f==='emp'?9:5}" fill="${f==='rio'?c.m:'light-dark(#0a343d,#cfe3e3)'}"/>`).join(''));
