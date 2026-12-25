@@ -133,7 +133,7 @@ path{fill:none;stroke-width:2.4}path.h{stroke:none!important}.gx{stroke:var(--mu
 #ma path{transition:opacity .15s}#ma.f path{opacity:.08}#ma.f path.si{opacity:1}
 .g{position:absolute;transform:translate(-50%,-50%);transition:left .55s,top .55s,opacity .5s;@starting-style{opacity:0}width:min(28%,176px);min-height:54px;padding:7px 8px;border:1.5px solid var(--mut);border-radius:27px;background:var(--bg);line-height:1.14;font-size:15px;font-weight:600;text-align:center}.g small{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:2px}.g:hover,.i:hover{border-color:var(--teal);background:var(--soft)}
 .g.z{background:var(--deep);border-color:var(--deep);color:#fff;font-size:18px;padding-block:20px;border-radius:40px;width:min(32%,210px)}.g.z small{color:#cfe3e3}
-#ma path.vi{opacity:.28}#guia.inv{display:inline-block;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600}#pop.g0{--q:var(--mut)}#pop .fila{margin-top:10px;gap:8px}#pop .fila .b{text-align:left;padding-block:6px;line-height:1.2}#ma .vacio{padding:60px 0;text-align:center;color:var(--mut);max-width:none}.g.rio{border:2px solid var(--v);border-radius:6px;background:var(--vs);min-height:54px}.i.rio{border:2px solid var(--v);border-radius:6px!important;background:var(--vs)}
+#ma path.vi{opacity:.28}#guia.inv{display:inline-block;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600}#pop.g0{--q:var(--mut)}#ma .vacio{padding:60px 0;text-align:center;color:var(--mut);max-width:none}.g.rio{border:2px solid var(--v);border-radius:6px;background:var(--vs);min-height:54px}.i.rio{border:2px solid var(--v);border-radius:6px!important;background:var(--vs)}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,.7fr) minmax(0,.85fr);align-items:center}.dos>div{display:grid;gap:8px}.dos .iz{padding-left:34px}#ma path.lej:not(.si){opacity:.06}.dos .pega{position:sticky;align-self:start}.de h3{margin:14px 0 0}.de h3:first-child{margin-top:0}.de h3 .li{font-weight:600;text-align:left;line-height:1.2;min-height:36px}
 .i{position:relative;z-index:1;display:block;width:100%;min-height:46px;padding:6px 12px;border:1.5px solid var(--mut);border-radius:10px;background:var(--bg);text-align:left;font-weight:600;line-height:1.2;font-size:15px}.i small{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:1px}.de .i{min-height:40px}
 .ego{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.62fr) minmax(0,1fr);gap:0 70px;align-items:center}.ego #yo{grid-column:2;grid-row:1;background:var(--deep);color:#fff;border-radius:30px;padding:20px 14px;text-align:center;font-weight:600;font-size:18px;line-height:1.15;position:relative;z-index:1}#ma path.z{stroke:transparent;stroke-width:16;stroke-dasharray:none;pointer-events:stroke;cursor:pointer;opacity:1!important}#ma path{pointer-events:none}
@@ -470,10 +470,11 @@ function general(){
       for(const f in Q)if(f!==a&&f!==b){const C=Q[f],d=(C.cx-A.cx)*nx+(C.cy-A.cy)*ny,u=((C.cx-A.cx)*dx+(C.cy-A.cy)*dy)/l/l,R=Math.abs(nx)*C.w/2+Math.abs(ny)*C.h/2+16;if(u>.08&&u<.92&&Math.abs(d)<R){const q=Math.min(w*.4,(R-Math.abs(d))/(2*u*(1-u)))*(Math.abs(d)<6&&f!=='emp'?Math.sign(hacia):d>0?-1:1);if(Math.abs(q)>Math.abs(q0))q0=q}}
       return curva(A,B,q0,0,mov?1.8:2.2,`class="gx${vieja(es)}" data-l="${k}"`,es)}).join(''))};
 }
-function grupo(f){
+function grupo(f,h){
   // izquierda: los actores del grupo; derecha: cada actor de otros grupos con el que se relacionan, reunidos por grupo
+  // con h, solo las relaciones entre los dos grupos
   const x={},den={},ee={},ve={};
-  for(const e of ev()){const a=gr(e[1])===f,b=gr(e[2])===f;if(!a&&!b)continue;const[p,q]=a&&b?[e[1],e[2]].sort():a?[e[1],e[2]]:[e[2],e[1]],k=p+'-'+q+'-'+K[e[3]],m=a&&b?den:x;m[k]|=sen(e,p);(ee[k]??=[]).push(e);if(m===x){cj(ve,p,q);cj(ve,q,p)}}
+  for(const e of ev()){const a=gr(e[1])===f,b=gr(e[2])===f;if(!a&&!b||h&&gr(e[a?2:1])!==h)continue;const[p,q]=a&&b?[e[1],e[2]].sort():a?[e[1],e[2]]:[e[2],e[1]],k=p+'-'+q+'-'+K[e[3]],m=a&&b?den:x;m[k]|=sen(e,p);(ee[k]??=[]).push(e);if(m===x){cj(ve,p,q);cj(ve,q,p)}}
   const en=new Set(Object.keys({...x,...den}).flatMap(k=>k.split('-').slice(0,2))),orden=(a,b)=>nom(a).localeCompare(nom(b),'es');
   // ordena los dos lados por la posición media de sus vecinos, sin separar los subgrupos ni los grupos, para que se crucen menos líneas
   const sub=[...new Set(miem(f).map(k=>A(k)[3]))];let iz=sub.map(s=>miem(f).filter(k=>A(k)[3]===s&&en.has(k)).sort(orden)).filter(b=>b.length);
@@ -482,17 +483,17 @@ function grupo(f){
   for(let n=0;n<12;n++){de=baja(de,iz);const b=baja(iz,de);iz=b}
   const M=$('ma');M.className='';M.style.height='';if(!iz.length){M.innerHTML=`<p class="vacio">${VA}</p>`;dib=()=>{};return}
   const it=(k,d)=>`<button class="i${gr(k)==='rio'?' rio':''}" data-ir="a-${k}" data-n="${k}">${esc(nom(k))}${d&&A(k)[2]?`<small>${esc(A(k)[2])}</small>`:''}</button>`;
-  M.innerHTML=`<div class="dos"><div class="iz">${iz.map(b=>(A(b[0])[3]?`<h3>${esc(A(b[0])[3])}</h3>`:'')+b.map(k=>it(k,true)).join('')).join('')}</div><i></i><div class="de">${de.map(b=>`<h3><button class="li" data-ir="g-${gr(b[0])}">${esc(gn(gr(b[0])))}</button></h3>`+b.map(k=>it(k)).join('')).join('')}</div></div>`;
+  M.innerHTML=`<div class="dos"><div class="iz">${h?`<h3><button class="li" data-ir="g-${f}">${esc(gn(f))}</button></h3>`:''}${iz.map(b=>(A(b[0])[3]?`<h3>${esc(A(b[0])[3])}</h3>`:'')+b.map(k=>it(k,true)).join('')).join('')}</div><i></i><div class="de">${de.map(b=>`<h3><button class="li" data-ir="g-${gr(b[0])}">${esc(gn(gr(b[0])))}</button></h3>`+b.map(k=>it(k)).join('')).join('')}</div></div>`;
   // si una columna es mucho más corta que la otra, acompaña al desplazarse para que sus líneas sigan a la vista
   const I=M.querySelector('.iz'),E=M.querySelector('.de');let alto='';
   const pega=()=>{const a=I.offsetHeight,b=E.offsetHeight,n=[a,b,innerHeight].join();if(n===alto)return;alto=n;for(const c of[I,E]){c.classList.remove('pega');c.style.top=''}if(Math.max(a,b)>innerHeight-90&&b){const c=a<b?I:E;c.classList.add('pega');c.style.top=Math.min(72,innerHeight-Math.min(a,b)-16)+'px'}};
   const fina=Object.keys(x).length+Object.keys(den).length>70?' style="stroke-width:1.5px"':'';
   // las líneas que salen de la pantalla quedan tenues, para poder leer las que se ven completas
-  dib=()=>{LI=[];pega();const y0=-M.getBoundingClientRect().top,larga=!!M.querySelector('.pega'),lej=(a,b)=>larga&&[a,b].some(c=>c.cy<y0+40||c.cy>y0+innerHeight-4)?' lej':'';const C={},q=k=>C[k]??=caja(M.querySelector(`[data-n="${k}"]`)),c={};let h='';
+  dib=()=>{LI=[];pega();const y0=-M.getBoundingClientRect().top,larga=!!M.querySelector('.pega'),lej=(a,b)=>larga&&[a,b].some(c=>c.cy<y0+40||c.cy>y0+innerHeight-4)?' lej':'';const C={},q=k=>C[k]??=caja(M.querySelector(`[data-n="${k}"]`)),c={};let s='';
     for(const k in x)(c[k.slice(0,k.lastIndexOf('-'))]??=[]).push(k.split('-')[2]);
-    for(const k in c){const[i,o]=k.split('-'),a=q(i),b=q(o);c[k].forEach((t,j)=>{const d=(j-(c[k].length-1)/2)*7,x1=a.x+a.w,x2=b.x,mx=(x1+x2)/2;h+=hilo(x1,a.cy+d,x2,b.cy+d,mx,mx,-1,1,x[k+'-'+t],`class="${t}${vieja(ee[k+'-'+t])}${lej(a,b)}"${fina} data-l="${i} ${o}"`,ee[k+'-'+t])})}
-    for(const k in den){const[i,o,t]=k.split('-'),a=q(i),b=q(o),r=Math.min(34,14+Math.abs(a.cy-b.cy)*.09)*(innerWidth<761?.62:1),c=a.x-r*1.3;h+=hilo(a.x,a.cy+4,b.x,b.cy-4,c,c,1,1,den[k],`class="${t}${vieja(ee[k])}${lej(a,b)}"${fina} data-l="${i} ${o}"`,ee[k])}
-    lienzo(h)};
+    for(const k in c){const[i,o]=k.split('-'),a=q(i),b=q(o);c[k].forEach((t,j)=>{const d=(j-(c[k].length-1)/2)*7,x1=a.x+a.w,x2=b.x,mx=(x1+x2)/2;s+=hilo(x1,a.cy+d,x2,b.cy+d,mx,mx,-1,1,x[k+'-'+t],`class="${t}${vieja(ee[k+'-'+t])}${lej(a,b)}"${fina} data-l="${i} ${o}"`,ee[k+'-'+t])})}
+    for(const k in den){const[i,o,t]=k.split('-'),a=q(i),b=q(o),r=Math.min(34,14+Math.abs(a.cy-b.cy)*.09)*(innerWidth<761?.62:1),c=a.x-r*1.3;s+=hilo(a.x,a.cy+4,b.x,b.cy-4,c,c,1,1,den[k],`class="${t}${vieja(ee[k])}${lej(a,b)}"${fina} data-l="${i} ${o}"`,ee[k])}
+    lienzo(s)};
 }
 const hecho=e=>`<p>${e[4].includes('e')?'<span class="av">Lo dice solo la empresa.</span> ':''}${e[4].includes('i')?'<span class="av">Informa las mediciones; el documento no dice quién toma las muestras.</span> ':''}${esc(e[6])}<small>${fl(e[0])}, ${fu(e[7])}</small></p>`;
 function actor(k){
@@ -510,26 +511,26 @@ function actor(k){
 }
 function pinta(){
   LI=[];cierra();
-  const[n,k]=vista,f=n==='a'?gr(k):k;
-  $('mig').innerHTML=n?`<button data-ir="">Toda la red</button><span>›</span>${n==='a'?`<button data-ir="g-${f}">${esc(gn(f))}</button><span>›</span><b>${esc(nom(k))}</b>`:`<b>${esc(gn(k))}</b>`}`:'';$('mig').hidden=!n;$('mig').style.display=n?'':'none';
-  $('tit').textContent=n==='a'?nom(k):n?gn(k)+', por dentro':'Vista general';
-  $('fic').innerHTML=n==='a'?`${esc(A(k)[2])} ${esc(A(k)[4])}${A(k)[5]?` <a href="${esc(A(k)[5].replace(/^f:/,''))}" target="_blank" rel="noopener">${A(k)[5].startsWith('f:')?'Ver la fuente que lo menciona':'Ver su presentación pública'}</a>`:''}`:n?esc(D.familias[k][1]):'';$('fic').hidden=!$('fic').innerHTML;
-  $('guia').textContent=n==='a'?'La flecha va de quien actúa a quien recibe. Pasa el cursor sobre una línea, o toca una línea o un recuadro, para leer qué pasó, cuándo y con qué fuente.':n?'A la izquierda, cada actor de este grupo. A la derecha, los actores con los que se relacionan, reunidos por agrupación. Las líneas del borde izquierdo son relaciones dentro del grupo. Pasa el cursor sobre un actor para destacar sus líneas, o sobre una línea para leer la relación. Haz clic en un actor para verlo al centro.':'Haz clic en una agrupación para ver las relaciones entre sus actores: quién demanda, critica, colabora, apoya o mide.';$('guia').className=n?'':'inv';
+  const[n,k,k2]=vista,f=n==='a'?gr(k):k,dos=n==='r'?gn(k)+' y '+gn(k2):'';
+  $('mig').innerHTML=n?`<button data-ir="">Toda la red</button><span>›</span>${n==='a'?`<button data-ir="g-${f}">${esc(gn(f))}</button><span>›</span><b>${esc(nom(k))}</b>`:`<b>${esc(dos||gn(k))}</b>`}`:'';$('mig').hidden=!n;$('mig').style.display=n?'':'none';
+  $('tit').textContent=dos||(n==='a'?nom(k):n?gn(k)+', por dentro':'Vista general');
+  $('fic').innerHTML=n==='a'?`${esc(A(k)[2])} ${esc(A(k)[4])}${A(k)[5]?` <a href="${esc(A(k)[5].replace(/^f:/,''))}" target="_blank" rel="noopener">${A(k)[5].startsWith('f:')?'Ver la fuente que lo menciona':'Ver su presentación pública'}</a>`:''}`:n==='g'?esc(D.familias[k][1]):'';$('fic').hidden=!$('fic').innerHTML;
+  $('guia').textContent=n==='a'?'La flecha va de quien actúa a quien recibe. Pasa el cursor sobre una línea, o toca una línea o un recuadro, para leer qué pasó, cuándo y con qué fuente.':dos?'Solo los actores de estas dos agrupaciones que se relacionan entre sí. Toca una línea para leer la relación y su fuente, o un actor para verlo al centro. El título de cada columna abre la agrupación completa.':n?'A la izquierda, cada actor de este grupo. A la derecha, los actores con los que se relacionan, reunidos por agrupación. Las líneas del borde izquierdo son relaciones dentro del grupo. Pasa el cursor sobre un actor para destacar sus líneas, o sobre una línea para leer la relación. Haz clic en un actor para verlo al centro.':'Haz clic en una agrupación para ver todas sus relaciones, o en una línea para ver solo las que hay entre dos agrupaciones.';$('guia').className=n?'':'inv';
   document.querySelectorAll('#ley button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t?sel.has(b.dataset.t):!sel.size));
-  n==='a'?actor(k):n?grupo(k):general();n?dib():sigue();tiempo();
+  n==='a'?actor(k):n?grupo(k,k2):general();n?dib():sigue();tiempo();
 }
 function tiempo(){
-  const v=paso!==null,[n,k]=vista,i0=PS.findIndex(p=>p>=DE),R=$('ran');R.min=solo?i0:0;R.max=PS.length-1;R.value=v?paso:PS.length-1;
+  const v=paso!==null,[n,k,k2]=vista,i0=PS.findIndex(p=>p>=DE),R=$('ran');R.min=solo?i0:0;R.max=PS.length-1;R.value=v?paso:PS.length-1;
   $('em').setAttribute('aria-pressed',emp);$('de').setAttribute('aria-pressed',solo);$('todo').hidden=!v;$('modo').hidden=!v;$('play').textContent=reloj?'Pausar':v&&paso<PS.length-1?'Seguir reproduciendo':'Reproducir en el tiempo';
   document.querySelectorAll('#modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===modo));
   const p=PS[paso];$('fec').textContent=v?(p==='2026'?'2026, antes del derrame':fl(p)):solo?'Desde el derrame, 25 de noviembre de 2026':`Todo el período, ${PS[0].slice(0,4)} a 2026`;R.setAttribute('aria-valuetext',$('fec').textContent);
   $('mar').innerHTML=(solo?[[i0,fl(PS[i0]).replace(' de 2026','')],[PS.length-1,fl(PS.at(-1)).replace(' de 2026','')]]:[[0,PS[0].slice(0,4)],[PS.indexOf('2016'),'2016'],[PS.indexOf('2021'),'2021'],[i0,'Derrame'],[PS.length-1,'Hoy']]).map(([i,t])=>`<span style="left:${(i-R.min)/(R.max-R.min)*100}%">${t}</span>`).join('');
   if(!v){$('cap').innerHTML='';return}
-  const es=ev().filter(e=>e.p===paso&&(n===''||(n==='a'?e[1]===k||e[2]===k:gr(e[1])===k||gr(e[2])===k)));
+  const es=ev().filter(e=>e.p===paso&&(n===''||(n==='a'?e[1]===k||e[2]===k:n==='r'?[gr(e[1]),gr(e[2])].sort().join()===[k,k2].join():gr(e[1])===k||gr(e[2])===k)));
   $('cap').innerHTML=es.length?es.slice(0,2).map(e=>`<p><b>${esc(nom(e[1]))} ${mut(e)?'↔':'→'} ${esc(nom(e[2]))}.</b> ${esc(e[6])}</p>`).join('')+(es.length>2?`<small>Y ${pl(es.length-2,'hecho más','hechos más')} en este momento.</small>`:''):'<small>Sin hechos nuevos en esta vista en este momento.</small>'}
 function para(){clearInterval(reloj);reloj=0}
 function corre(){const a=+$('ran').min;if(paso===null||paso>=PS.length-1)paso=a;reloj=setInterval(()=>{if(paso>=PS.length-1||!$('ma').offsetParent){para();tiempo();return}paso++;pinta()},2000);pinta()}
-function ruta(ir){const[n,k]=location.hash.slice(1).split('-');vista=(n==='g'&&D.familias[k])||(n==='a'&&D.actores[k])?[n,k]:['',''];pinta();if(ir)$(vista[0]?'mig':'tit').scrollIntoView()}
+function ruta(ir){const[n,k,k2]=location.hash.slice(1).split('-');vista=n==='r'&&k!==k2&&D.familias[k]&&D.familias[k2]?[n,...[k,k2].sort()]:(n==='g'&&D.familias[k])||(n==='a'&&D.actores[k])?[n,k]:['',''];pinta();if(ir)$(vista[0]?'mig':'tit').scrollIntoView()}
 async function ini(){
   D=await(await fetch('datos.json')).json();EV=D.eventos;const pp=e=>e[0]==='2026-12'?'2026-12-10':e[0]<DE?e[0].slice(0,4):e[0];PS=[...new Set(EV.map(pp))].sort();EV.forEach(e=>e.p=PS.indexOf(pp(e)));
   const rel=new Set(EV.map(e=>[e[1],e[2]].sort().join()+e[3])).size;
@@ -549,7 +550,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 function cierra(){fijo=false;act=null;$('pop').hidden=true;$('ma').classList.remove('f')}
 function abre(p,x,y,f){const es=LI[p.dataset.i];if(!es)return;if(f&&reloj){para();$('play').textContent='Seguir reproduciendo'}const P=$('pop'),gen=!vista[0],t=K[es[0][3]],par={};for(const e of[...es].reverse())(par[e[1]<e[2]||!mut(e)?e[1]+'-'+e[2]:e[2]+'-'+e[1]]??=[]).push(e);
   const g=Object.values(par),max=f?1e9:2,tot=es.length;let n=0;fijo=f;act=p;P.className=(gen?'g0':t)+(f?' fijo':'');
-  if(gen){const G=p.dataset.l.split('-'),c=new Set(es.map(par2)).size;P.innerHTML=(f?'<button class="cer" aria-label="Cerrar">×</button>':'')+`<p class="ti" style="margin:0">${G.map(g=>esc(gn(g))).join(' y ')}</p><p style="margin-top:4px">${pl(c,'relación','relaciones')} entre sus actores.</p>`+(f?`<div class="fila">${G.map(g=>`<button class="b" data-ir="g-${g}">Abrir «${esc(gn(g))}»</button>`).join('')}</div>`:'<p class="cl">Haz clic para elegir qué agrupación abrir y ver el detalle.</p>')}
+  if(gen){const G=p.dataset.l.split('-'),c=new Set(es.map(par2)).size;P.innerHTML=`<p class="ti" style="margin:0">${G.map(g=>esc(gn(g))).join(' y ')}</p><p style="margin-top:4px">${pl(c,'relación','relaciones')} entre sus actores.</p><p class="cl">Haz clic para verlas.</p>`}
   else P.innerHTML=(f?'<button class="cer" aria-label="Cerrar">×</button>':'')+`<div class="cl">${N[t]}</div>`+g.map(v=>{if(n>=max)return'';const e=v[0],w=v.slice(0,max-n);n+=w.length;return`<p class="ti">${esc(nom(e[1]))} ${mut(e)?'↔':'→'} ${esc(nom(e[2]))}</p>`+w.map(e=>`<p style="margin-top:3px"><b>${esc(e[5])}.</b> `+hecho(e).slice(3)).join('')}).join('')+(f?'':`<p class="cl">${tot>n?`Y ${pl(tot-n,'hecho más','hechos más')}. `:''}Haz clic para ${tot>n?'verlos todos':'fijar esta ventana'} y abrir las fuentes.</p>`);
   P.hidden=false;P.scrollTop=0;const w=P.offsetWidth,h=P.offsetHeight,vw=$('ma').closest('body').clientWidth;
   // en pantallas anchas va al costado del cursor, para no tapar la línea
@@ -558,7 +559,8 @@ function abre(p,x,y,f){const es=LI[p.dataset.i];if(!es)return;if(f&&reloj){para(
   // resalta la línea elegida
   const m=$('ma');m.classList.add('f');const v=p.dataset.v;m.querySelectorAll('path').forEach(q=>q.classList.toggle('si',q.dataset.v===v))}
 document.addEventListener('mousemove',e=>{if(fijo||!D)return;const p=e.target.closest?.('path.z');if(p)abre(p,e.clientX,e.clientY,false);else if(act)cierra()});
-document.addEventListener('click',e=>{const p=e.target.closest?.('path.z');if(p)return abre(p,e.clientX,e.clientY,true);if(e.target.closest?.('.cer')||(fijo&&!e.target.closest('#pop')))cierra()});
+document.addEventListener('click',e=>{const p=e.target.closest?.('path.z');// en la vista general, la línea lleva directo a las relaciones entre los dos grupos
+  if(p&&!vista[0])return ir('r-'+p.dataset.l);if(p)return abre(p,e.clientX,e.clientY,true);if(e.target.closest?.('.cer')||(fijo&&!e.target.closest('#pop')))cierra()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cierra()});
 let cuad=0;addEventListener('scroll',()=>{if(cuad||!$('ma').querySelector('.pega'))return;cuad=requestAnimationFrame(()=>{cuad=0;if($('ma').offsetParent)dib()})},{passive:true});
 const luz=e=>{if(fijo||e.target.closest?.('path.z'))return;const b=e.target.closest?.('#ma [data-n]'),m=$('ma');m.classList.toggle('f',!!b);m.querySelectorAll('path').forEach(p=>p.classList.toggle('si',!!b&&!!p.dataset.l&&p.dataset.l.split(vista[0]?' ':'-').includes(b.dataset.n)))};
