@@ -9,8 +9,8 @@
 :root{color-scheme:light dark;--mh:50px;--pbg:light-dark(#fff,#07191e);--pink:light-dark(#10262c,#e6f0f0);--pmut:light-dark(#53686e,#9db3b6);--pline:light-dark(#d5dfe0,#21414a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html{scroll-padding-top:var(--mh)}
-html[data-v=linea-de-tiempo]{scroll-padding-top:calc(84px + var(--mh))}html[data-v=argumentos]{scroll-padding-top:calc(16px + var(--mh))}html[data-v=datos]{scroll-padding-top:calc(150px + var(--mh))}
-@media(max-width:760px){html[data-v=linea-de-tiempo]{scroll-padding-top:calc(12px + var(--mh))}}@media(max-width:700px){html[data-v=datos]{scroll-padding-top:calc(120px + var(--mh))}}
+html[data-v=argumentos]{scroll-padding-top:calc(16px + var(--mh))}html[data-v=datos]{scroll-padding-top:calc(150px + var(--mh))}
+@media(max-width:700px){html[data-v=datos]{scroll-padding-top:calc(120px + var(--mh))}}
 body{margin:0;background:var(--pbg);color:var(--pink);font:16px/1.5 Barlow,"Segoe UI",sans-serif}
 #menu{position:sticky;top:0;z-index:20;height:var(--mh);background:#062a32;border-bottom:1px solid #2a5560;box-sizing:border-box}
 #menu div{max-width:1240px;margin:auto;padding-inline:max(16px,3vw);display:flex;gap:30px;height:100%;overflow-x:auto;scrollbar-width:none;box-sizing:border-box}
@@ -43,39 +43,42 @@ body{margin:0;background:var(--pbg);color:var(--pink);font:16px/1.5 Barlow,"Sego
 /* linea-de-tiempo */
 .v-linea-de-tiempo{
 
-&{--bg:light-dark(#fff,#07191e);--ink:light-dark(#10262c,#e6f0f0);--mut:light-dark(#53686e,#9db3b6);--line:light-dark(#d5dfe0,#21414a);--soft:light-dark(#eef5f4,#0d2930);--teal:light-dark(#0b7f74,#4bc9b8);--rio:light-dark(#8fc4cf,#2f6f7b);--F:light-dark(#c8481a,#f0743a);--G:light-dark(#6a4ce2,#a898f5);--J:light-dark(#0b7f74,#8fd6cc);--P:light-dark(#2169c4,#62a8f5);--E:light-dark(#b0246f,#f08fc0);--O:light-dark(#5a7a00,#b5d334);--deep:#0a343d}
+&{--bg:light-dark(#fff,#07191e);--ink:light-dark(#10262c,#e6f0f0);--mut:light-dark(#53686e,#9db3b6);--line:light-dark(#d5dfe0,#21414a);--soft:light-dark(#eef5f4,#0d2930);--teal:light-dark(#0b7f74,#4bc9b8);--F:light-dark(#c8481a,#f0743a);--G:light-dark(#6a4ce2,#a898f5);--J:light-dark(#0b7f74,#8fd6cc);--P:light-dark(#2169c4,#62a8f5);--E:light-dark(#b0246f,#f08fc0);--O:light-dark(#5a7a00,#b5d334);--U:light-dark(#222,#fff);--deep:#0a343d}
 *{box-sizing:border-box;min-width:0}
 &{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,.yr{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,54px);max-width:30ch}h2{font-size:clamp(27px,3vw,36px)}h3,h4{margin:0;font-weight:600;line-height:1.3}
+h1,h2,.f b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);max-width:30ch}h2{font-size:clamp(25px,3vw,32px)}h3{margin:0;font-weight:600;line-height:1.3;font-size:19px}
 p{margin:0;max-width:70ch}a{color:var(--teal);text-underline-offset:3px}
 .in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
-header{background:var(--deep);color:#fff;padding-block:30px 26px}header p{color:#cfe3e3;margin-top:10px}header h2{font-size:22px;margin-top:26px}
-header .sub{font-size:15px;margin-top:4px}
-#g{display:block;width:100%;margin-top:12px;cursor:pointer;touch-action:manipulation}
-#g text{font:14px Barlow,"Segoe UI",sans-serif;fill:#cfe3e3}#g .ln{fill:#fff;font-weight:600}
-#ctl{position:sticky;top:var(--mh);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-#ctl .in{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:10px;padding-block:12px}
-select,button,input{font:16px Barlow,"Segoe UI",sans-serif;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
-button{cursor:pointer;width:auto}:focus-visible{outline:3px solid #e76624;outline-offset:2px}
-.seg{display:flex}.seg button{flex:1 0 auto;white-space:nowrap}.seg button:first-child{border-radius:4px 0 0 4px}.seg button+button{border-left:0;border-radius:0 4px 4px 0}.seg [aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal);font-weight:600}
-main{padding-block:28px 50px}
-#n{color:var(--mut);font-size:15px}
-section{padding-top:34px}section>p{color:var(--mut);margin-top:6px}
-.d{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 30px;scroll-margin-top:90px}
-.d>div:first-child{text-align:right;padding-top:20px}
-.yr{font-size:28px;display:block}.d small{font-size:14px;color:var(--mut);display:block}
-.ev{border-left:3px solid var(--rio);padding:0 0 4px 26px}
-.e{position:relative;padding:20px 0 10px}.e::before{content:"";position:absolute;left:-35.5px;top:25px;width:14px;height:14px;border-radius:50%;background:var(--k);border:2px solid var(--bg)}
-.e.F{--k:var(--F)}.e.G{--k:var(--G)}.e.J{--k:var(--J)}.e.P{--k:var(--P)}.e.E{--k:var(--E)}.e.O{--k:var(--O)}.e.m::before{width:10px;height:10px;left:-33.5px;top:27px}
-.e h4{font-size:19px}.e.m h4{font-size:17px;font-weight:500}.e p{margin-top:4px}.e .t{font-size:14px;color:var(--mut);margin:0 0 2px}.t b{font-weight:600;color:var(--k)}
-details{margin-top:6px;font-size:15px}summary{cursor:pointer;color:var(--teal);min-height:32px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;list-style:none}summary::-webkit-details-marker{display:none}
-details ul{margin:4px 0 8px;padding-left:18px}details li{margin-bottom:6px;line-height:1.35}
-#px{background:var(--soft);padding-block:34px 40px}#px ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 34px}#px b{font:600 28px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;display:block}#px button{border:0;background:none;padding:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-size:15px}
-#tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}#tip{color-scheme:light;position:fixed;z-index:9;pointer-events:none;background:#fff;color:#10262c;border-radius:4px;box-shadow:0 4px 18px #0005;padding:10px 12px;font-size:14px;max-width:290px;line-height:1.35}
-footer{background:var(--deep);color:#cfe3e3;padding-block:26px;font-size:15px}footer a{color:#7fdccf}footer p+p{margin-top:8px}footer p{max-width:100ch}
+header{background:var(--deep);color:#fff;padding-block:28px}header p{color:#cfe3e3;margin-top:10px}
+.F{--k:var(--F)}.G{--k:var(--G)}.J{--k:var(--J)}.P{--k:var(--P)}.E{--k:var(--E)}.O{--k:var(--O)}.U{--k:var(--U)}
+button,input,select{font:16px Barlow,"Segoe UI",sans-serif;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 12px}
+button{cursor:pointer}:focus-visible{outline:3px solid #e76624;outline-offset:2px}
+[aria-pressed=true]{font-weight:600}
+#tipos{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}#tipos button{display:flex;align-items:center;gap:8px;font-size:15px}#tipos button[aria-pressed=true]{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
+i.c{display:inline-block;flex:none;width:10px;height:10px;border-radius:2px;background:var(--k)}
+#ctl{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}#q{flex:1 1 200px}#quien{flex:1 1 260px;max-width:100%}
+.seg{display:flex}.seg button:first-child{border-radius:4px 0 0 4px}.seg button+button{border-left:0;border-radius:0 4px 4px 0}.seg [aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+#n{color:var(--mut);font-size:15px;padding-top:12px}
+main{padding-bottom:48px}section{padding-top:32px}section h2{margin-bottom:12px}
+.g,.no{border-top:1px solid var(--line)}section>:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.g>summary{display:grid;grid-template-columns:124px 450px minmax(0,1fr) 24px;gap:4px 20px;align-items:center;padding:9px 8px;min-height:52px;background:var(--bg)}
+.g>summary:hover{background:var(--soft)}.g[open]>summary{position:sticky;top:var(--mh);z-index:3;background:var(--soft)}
+.f b{font-size:25px;display:block}.f small,.no small{font-size:14px;color:var(--mut);display:block;line-height:1.2}
+.cs{display:flex;flex-wrap:wrap;gap:2px;align-items:center}.cs span{font-size:15px;margin-left:7px;color:var(--mut)}
+.pv{font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.g[open] .pv{visibility:hidden}
+.g>summary::after{content:"";width:9px;height:9px;border:solid var(--teal);border-width:0 2px 2px 0;transform:rotate(45deg);grid-column:4;grid-row:1;justify-self:center}.g[open]>summary::after{transform:rotate(225deg)}
+.no{display:flex;gap:20px;padding:7px 8px;color:var(--mut);font-size:15px}.no b{width:124px;font-weight:500}
+.ls{padding:4px 8px 22px 152px}
+.e{border-left:4px solid var(--k);padding:2px 0 4px 16px;margin-top:18px}.e p{margin-top:4px}.e .t{font-size:14px;color:var(--mut);margin:0}.t b,.e strong{font-weight:600}.t b{color:var(--k)}
+.e .qp{font-size:15px;color:var(--mut)}.s{margin-top:4px;font-size:15px}.s p{margin-top:6px}.s>summary{color:var(--teal);min-height:36px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.s ul{margin:4px 0 8px;padding-left:18px}.s li{margin-bottom:6px;line-height:1.35}
+#px{padding-top:26px}#px .g{border-bottom:1px solid var(--line)}#px .g>summary{grid-template-columns:minmax(0,1fr) 24px}#px .g>summary::after{grid-column:2}#px ol{list-style:none;margin:0;padding:8px 8px 16px;display:grid;gap:8px}#px li{display:grid;grid-template-columns:124px minmax(0,1fr);gap:20px}#px button{border:0;background:none;padding:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-size:15px;display:block}
+footer{background:var(--deep);color:#cfe3e3;padding-block:24px;font-size:15px}footer p{max-width:100ch}footer p+p{margin-top:8px}
 [hidden]{display:none!important}
-@media(max-width:760px){#ctl .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-block:8px}.seg{grid-column:1/-1}#q{grid-column:1/-1}#ctl{position:static}.d{grid-template-columns:minmax(0,1fr);scroll-margin-top:10px}.d>div:first-child{text-align:left;padding-top:24px;display:flex;align-items:baseline;gap:10px}.ev{padding-left:20px;margin-left:6px}.e{padding:14px 0 8px}.e::before{left:-29.5px;top:19px}.e.m::before{left:-27.5px;top:21px}}
+@media(max-width:960px){.g>summary{grid-template-columns:112px minmax(0,1fr) 24px;gap:4px 14px}.g>summary::after{grid-column:3}.pv{grid-column:2;-webkit-line-clamp:2}.g[open] .pv{display:none}#lin .f{grid-row:1/3;align-self:start}.ls{padding-left:134px}}
+@media(max-width:600px){.g>summary{grid-template-columns:98px minmax(0,1fr) 20px;padding-inline:0;gap:4px 10px}.f b{font-size:18px}#tipos{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:16px 16px 4px}#tipos button{flex:none}#ctl{padding-top:4px}.ls{padding:0 0 18px}.no{padding-inline:0;gap:10px}.no b{width:98px}#px li{grid-template-columns:86px minmax(0,1fr);gap:10px}#px ol{padding-inline:0}.seg,.seg button{flex:1 1 auto}}
 }
 /* argumentos */
 .v-argumentos{
@@ -225,14 +228,14 @@ footer{background:var(--deep);color:#cfe3e3;padding-block:26px;font-size:15px}fo
 <a href="#actores"><div><h2>Mapa de actores</h2><p>Cómo aparecen, cambian y se cortan las relaciones entre los principales actores.</p><small id="c2"></small></div><svg id="d2" aria-hidden="true"></svg></a>
 <a href="#datos"><div><h2>Datos</h2><p>Quién midió el agua, dónde y qué días, y lo que reportan las personas.</p><small id="c3"></small></div><svg id="d3" aria-hidden="true"></svg></a>
 </nav></div>
-<div class="v-linea-de-tiempo" id="v-linea-de-tiempo" hidden><header><div class="in"><h1>Los Bronces y el Mapocho: la controversia, paso a paso</h1><p id="baj">Cargando los acontecimientos…</p>
-<h2>La emergencia, día por día</h2><p class="sub">Cada cuadro es un acontecimiento registrado; cada color es un ámbito y los más intensos son los principales. Toca un día para leerlo.</p><svg id="g" role="img" aria-label="Acontecimientos por día y por tipo durante la emergencia; la lista completa está más abajo"></svg></div></header>
-<div id="ctl"><div class="in"><div class="seg" role="group" aria-label="Cuánto mostrar"><button id="b1" aria-pressed="true">Lo principal</button><button id="b0" aria-pressed="false">Todo</button></div>
-<select id="tipo" aria-label="Tipo de acontecimiento"></select><select id="ir" aria-label="Ir a un período"></select><input type="search" id="q" placeholder="Buscar" aria-label="Buscar en los acontecimientos"></div></div>
-<main class="in"><p id="n" role="status"></p><div id="lin"></div></main>
-<div id="px"><div class="in"><h2>Fechas que vienen</h2><ol></ol></div></div>
-<footer><div class="in"><p>«Lo principal» es una selección hecha para esta investigación. Que un acontecimiento siga a otro no significa que sea su consecuencia.</p><p id="act"></p></div></footer>
-<div id="tip" hidden></div></div>
+<div class="v-linea-de-tiempo" id="v-linea-de-tiempo" hidden><header><div class="in"><h1>Los Bronces y el Mapocho, de lo último a lo primero</h1><p id="baj">Cargando los acontecimientos…</p></div></header>
+<main class="in">
+<div id="tipos" role="group" aria-label="Filtrar por ámbito"></div>
+<div id="ctl"><select id="quien" aria-label="¿Quién participa?"></select><input type="search" id="q" placeholder="Buscar" aria-label="Buscar en los acontecimientos"><div class="seg"><button id="ab">Abrir todo</button><button id="ce">Compactar todo</button></div></div>
+<p id="n" role="status"></p>
+<div id="px" hidden><details class="g"><summary><span class="f"><b>Fechas que vienen</b></span></summary><ol></ol></details></div>
+<div id="lin"></div></main>
+<footer><div class="in"><p>Cada cuadro es un acontecimiento registrado y su color indica el ámbito. Se muestran todos por igual, sin destacar unos sobre otros. Dentro de un mismo día van agrupados por ámbito, no por hora. Que un acontecimiento siga a otro no significa que sea su consecuencia.</p><p>«¿Quién participa?» usa las agrupaciones del mapa de actores. Participa quien actúa, quien decide o a quien va dirigida la acción; también la empresa, cuando el trámite, la denuncia o la protesta es sobre su proyecto. No cuenta ser mencionado ni opinar después.</p><p id="act"></p></div></footer></div>
 <div class="v-argumentos" id="v-argumentos" hidden><header><div class="in"><h1>Qué se discute sobre Los Bronces y el Mapocho, y con qué argumentos</h1><p id="baj">Cargando…</p>
 <ol id="pq"></ol></div></header>
 <main><div class="in"><h2>Tema por tema</h2><p class="lead">Cada color marca una posición distinta dentro de un tema. El color se repite de un tema a otro, pero no indica un mismo bando.</p><div class="fil"><label for="g">Mostrar a</label><select id="g"></select></div><div id="dis"></div></div></main>
@@ -308,71 +311,75 @@ const HERR={copia:{},vistas:{},ini:{},alto:50,
 <script>
 HERR.ini['linea-de-tiempo']=()=>{const{document,fetch,location,history,scrollTo,ResizeObserver,addEventListener}=HERR.entorno('linea-de-tiempo','tiempo');
 {
+const RECIENTES=3; // días con registro que parten abiertos
+const T0='2026-11-25'; // primer derrame
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const TI={F:'En la mina, el río y el agua potable',G:'Gobierno y organismos públicos',J:'Tribunales y Fiscalía',P:'Congreso, municipios y Gobierno Regional',E:'La empresa',O:'Organizaciones, vecinos y trabajadores'};
-const CH={F:'#f0743a',G:'#a898f5',J:'#8fd6cc',P:'#62a8f5',E:'#f08fc0',O:'#b5d334'};
+const TI={F:'En la mina, el río y el agua potable',G:'Gobierno y organismos públicos e internacionales',J:'Tribunales y Fiscalía',P:'Congreso, municipios y Gobierno Regional',E:'La empresa y otras empresas',O:'Organizaciones, vecinos y trabajadores',U:'Universidades y estudios científicos'};
+const TC={F:'Mina, río y agua potable',G:'Gobierno',J:'Tribunales y Fiscalía',P:'Congreso y municipios',E:'Empresas',O:'Organizaciones y vecinos',U:'Universidades'};
 const CE={D:'',C:'Confirmado por varias fuentes',A:'Según lo informado por un actor o un medio',P:'Comprobado solo en parte'};
-const M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),MC=M.map(m=>m.slice(0,3)),DS='domingo lunes martes miércoles jueves viernes sábado'.split(' ');
-const T0='2026-11-25',G0='2026-11-23';
-const ut=s=>Date.UTC(+s.slice(0,4),(+s.slice(5,7)||1)-1,+s.slice(8,10)||1)/864e5,iso=n=>new Date(n*864e5).toISOString().slice(0,10);
-const dm=s=>(+s.slice(8))+' de '+M[+s.slice(5,7)-1];
-let D,prin=true;
+const M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),DS='domingo lunes martes miércoles jueves viernes sábado'.split(' ');
+const ut=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)),iso=n=>new Date(n).toISOString().slice(0,10);
+const mes=s=>M[+s.slice(5,7)-1],may=s=>s[0].toUpperCase()+s.slice(1),dm=s=>s.length>7?+s.slice(8)+' de '+mes(s):mes(s);
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const per=e=>e.i>=T0||e.i==='2026-12'?'em':e.i>='2026'?'p26':'an';
-const PE={an:['Antecedentes','De los primeros registros reunidos hasta 2025.'],p26:['2026, antes del primer derrame',''],em:['La emergencia','Desde el rebalse del 25 de noviembre de 2026.']};
-function fecha(e){const y=e.i.slice(0,4),m=+e.i.slice(5,7),d=+e.i.slice(8);
-  if(per(e)==='em')return d?[`${d} ${MC[m-1]}`,DS[new Date(ut(e.i)*864e5).getUTCDay()]]:['Diciembre','sin día preciso'];
-  return[y,!m?'':d?`${d} de ${M[m-1]}`:M[m-1]]}
+const sec=i=>i>=T0||i==='2026-12'?0:i>='2026'?1:2;
+const SE=['Desde el derrame, por día','2026 antes del derrame, por mes','Antes de 2026, por año'];
+const clave=e=>[e.i,e.i.slice(0,7),e.i.slice(0,4)][sec(e.i)];
+const ORD='FGJPEOU';
+let D,tipo='',gr='',rec=[],ab=new Map(),todo=null;
+function rot(k){ // rótulo de cada fila
+  if(k.length>7)return[+k.slice(8)+' '+mes(k).slice(0,3),DS[new Date(ut(k)).getUTCDay()]];
+  if(k==='2026-12')return['Diciembre','sin día preciso'];
+  if(k==='2026-11')return['Noviembre','hasta el 24'];
+  if(k==='2026')return['2026','sin mes preciso'];
+  return k.length>4?[may(mes(k)),'']:[k,'']}
+function quien(e){const[n,u]=e.x||[];
+  return`<p class="qp"><strong>Participan:</strong> ${e.g.map(x=>D.grupos[x]).join(' · ')}.${n?` ${esc(n)}`:''}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">Fuente</a>`:''}</p>`}
+function cuerpo(e){
+  const li=e.d.map(k=>{const[t,f,p,u,n]=D.docs[k],a=esc(t)||'Documento';return`<li>${/^https?:/.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${a}</a>`:a}${n?` (${esc(n)})`:''}<br><small>${esc([f,p.length>9?dm(p)+' de '+p.slice(0,4):p].filter(Boolean).join(', '))}</small></li>`}).join('');
+  return`${e.t?`<p>${esc(e.t)}</p>`:''}<details class="s"><summary>Más detalles y ${e.d.length===1?'fuente':e.d.length+' fuentes'}</summary>${e.p?`<p><strong>${/^(Falta|Pendiente|No se (sabe|conoce)|Sin (sentencia|resolución))/.test(e.p)?'Por saber':'Después'}:</strong> ${esc(e.p)}</p>`:''}${quien(e)}<ul>${li}</ul><small>${[esc(e.l),CE[e.c]].filter(Boolean).join('. ')}</small></details>`}
 function ev(e){
-  const ex=[];if(e.f&&e.f!==e.i)ex.push('hasta el '+(e.f.length>7?dm(e.f):M[+e.f.slice(5,7)-1]));if(e.a==='Ap')ex.push('fecha aproximada');
-  const li=e.d.map(k=>{const[t,f,p,u,n]=D.docs[k],a=esc(t)||'Documento';return`<li>${u&&/^https?:/.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${a}</a>`:a}${n?` (${esc(n)})`:''}<br><small>${esc([f,p.length>9?dm(p)+' de '+p.slice(0,4):p].filter(Boolean).join(', '))}</small></li>`}).join('');
-  return`<article class="e ${e.k}${e.h?'':' m'}" id="${e.id}"><p class="t"><b>${TI[e.k]}</b>${ex.length?' · '+ex.join(' · '):''}</p><h4>${esc(e.n)}</h4>${e.t?`<p>${esc(e.t)}</p>`:''}${e.p?`<p><b style="font-weight:600">${/^(Falta|Pendiente|No se (sabe|conoce)|Sin (sentencia|resolución))/.test(e.p)?'Por saber':'Después'}:</b> ${esc(e.p)}</p>`:''}<details><summary>${e.d.length===1?'Ver la fuente':`Ver las ${e.d.length} fuentes`}</summary><ul>${li}</ul><small>${[esc(e.l),CE[e.c]].filter(Boolean).join('. ')}</small></details></article>`}
-const orden=e=>e.i==='2026-12'?'2026-12-00':e.i;
+  const x=[];if(clave(e)!==e.i)x.push(e.i.length>4?dm(e.i):'');
+  if(e.f&&e.f!==e.i)x.push('hasta el '+dm(e.f)+(e.f.slice(0,4)!==e.i.slice(0,4)?' de '+e.f.slice(0,4):''));
+  if(e.f&&e.f.length<8)x[x.length-1]=x.at(-1).replace('hasta el','hasta');
+  if(e.a==='Ap')x.push('fecha aproximada');
+  const t=`<p class="t"><b>${TC[e.k]}</b>${x.filter(Boolean).map(s=>' · '+s).join('')}</p>`;
+  return`<article class="e ${e.k}" id="${e.id}">${t}<h3>${esc(e.n)}</h3>${cuerpo(e)}</article>`}
+function fila(k,x,q){
+  const[a,b]=rot(k),o=ab.has(k)?ab.get(k):todo??(!!q||rec.includes(k));
+  return`<details class="g" id="d${k}" data-k="${k}"${o?' open':''}><summary><span class="f"><b>${a}</b><small>${b}</small></span><span class="cs">${x.map(e=>`<i class="c ${e.k}"></i>`).join('')}<span aria-label="${x.length} acontecimientos">${x.length}</span></span><span class="pv">${x.slice(0,3).map(e=>esc(e.n)).join('; ')}</span></summary><div class="ls">${x.map(ev).join('')}</div></details>`}
 function lista(){
-  const t=$('tipo').value;$('tipo').style.borderLeft=t?`8px solid var(--${t})`:'';const q=fold($('q').value.trim());
-  const L=D.eventos.filter(e=>(!t||e.k===t)&&(q?e._.includes(q):(!prin||e.h)));
-  $('n').textContent=q?`${L.length} de ${D.eventos.length} acontecimientos contienen «${$('q').value.trim()}».`:`Se muestran ${L.length} de ${D.eventos.length} acontecimientos.`;
-  $('lin').innerHTML=Object.keys(PE).map(p=>{const X=L.filter(e=>per(e)===p);if(!X.length)return'';
-    const g=new Map();for(const e of X){const f=fecha(e).join('|');g.has(f)?g.get(f).push(e):g.set(f,[e])}
-    return`<section id="${p}"><h2>${PE[p][0]}</h2>${PE[p][1]?`<p>${PE[p][1]}</p>`:''}${[...g].map(([f,x])=>{const[a,b]=f.split('|');return`<div class="d" id="d${x[0].i}"><div><span class="yr">${a}</span><small>${b}</small></div><div class="ev">${x.map(ev).join('')}</div></div>`}).join('')}</section>`}).join('')||'<p style="margin-top:20px">Nada coincide. Prueba con otra palabra o con otro tipo.</p>'}
-function modo(p){prin=p;$('b1').setAttribute('aria-pressed',p);$('b0').setAttribute('aria-pressed',!p)}
-function ve(id){let n=$(id);if(!n){modo(false);$('tipo').value='';$('q').value='';lista();n=$(id)}n?.scrollIntoView({block:'start'})}
-let geo;
-function graf(){
-  const s=$('g'),W=s.clientWidth;if(!W||!D)return;
-  const E=D.eventos.filter(e=>e.i>=G0&&e.i.length>7),a=ut(G0),z=ut(E.at(-1).i),n=z-a+1,w=W/n,c=Math.min(w-1.5,11),pt=c+2;
-  let y=4,h="";
-  for(const k of Object.keys(TI)){const X=E.filter(e=>e.k===k),by={};for(const e of X)(by[e.i]??=[]).push(e);
-    const mx=Math.max(1,...Object.values(by).map(v=>v.length));y+=16;h+=`<text class="ln" style="fill:${CH[k]}" x="0" y="${y}">${TI[k]}</text>`;
-    y+=Math.max(0,mx*pt+2);
-    h+=`<line x1="0" x2="${W}" y1="${y+1}" y2="${y+1}" stroke="#2c5a65"/>`;
-    for(const[d,v]of Object.entries(by))v.sort((p,q)=>q.h-p.h).forEach((e,i)=>{h+=`<rect x="${(ut(d)-a)*w+(w-c)/2}" y="${y-1-(i+1)*pt+1}" width="${c}" height="${c}" rx="1.5" fill="${CH[k]}" opacity="${e.h?1:.5}"/>`});
-    y+=8}
-  const paso=Math.ceil(62/w);
-  for(let i=n-1;i>=0;i-=paso){const x=i*w+w/2,d=iso(a+i),anc=x>W-30?'end':x<30?'start':'middle';h+=`<text x="${anc==='end'?W:anc==='start'?0:x}" y="${y+14}" text-anchor="${anc}">${+d.slice(8)} ${MC[+d.slice(5,7)-1]}</text>`}
-  h+=`<rect id="cur" y="0" width="${w}" height="${y}" fill="#fff" opacity="0"/>`;
-  s.setAttribute('height',y+20);s.setAttribute('viewBox',`0 0 ${W} ${y+20}`);s.innerHTML=h;geo={a,n,w,E}}
-const dia=ev=>{const r=$('g').getBoundingClientRect(),i=Math.max(0,Math.min(geo.n-1,Math.floor((ev.clientX-r.left)/geo.w)));return[i,iso(geo.a+i)]};
-$('g').addEventListener('pointermove',v=>{if(!geo||v.pointerType==='touch')return;const[i,d]=dia(v),X=geo.E.filter(e=>e.i===d),c=$('cur');c.setAttribute('x',i*geo.w);c.setAttribute('opacity',.14);
-  const t=$('tip');t.hidden=false;t.innerHTML=`<b>${dm(d)}</b><br>`+(X.length?X.slice(0,7).map(e=>`<i style="background:var(--${e.k})"></i>${esc(e.n)}`).join('<br>')+(X.length>7?`<br>y ${X.length-7} más`:''):'Sin acontecimientos registrados');
-  t.style.left=Math.min(v.clientX+14,innerWidth-t.offsetWidth-8)+'px';t.style.top=Math.min(v.clientY+14,innerHeight-t.offsetHeight-8)+'px'});
-$('g').addEventListener('pointerleave',()=>{$('tip').hidden=true;$('cur')?.setAttribute('opacity',0)});
-$('g').addEventListener('click',v=>{if(!geo)return;const[,d]=dia(v),X=geo.E.filter(e=>e.i===d);if(!X.length)return;$('tip').hidden=true;modo(false);$('tipo').value='';$('q').value='';lista();ve('d'+d)});
-$('b1').onclick=()=>{modo(true);lista()};$('b0').onclick=()=>{modo(false);lista()};$('tipo').onchange=lista;$('q').oninput=lista;
-$('ir').onchange=e=>{const v=e.target.value;if(v)ve(v);e.target.value=''};
-$('px').onclick=e=>{const v=e.target.dataset?.e;if(v)ve(v)};
-const obs=new ResizeObserver(graf);
+  const q=fold($('q').value.trim()),L=D.eventos.filter(e=>(!tipo||e.k===tipo)&&(!gr||e.g.includes(gr))&&(!q||e._.includes(q))),g=new Map();
+  for(const e of L){const k=clave(e);g.has(k)?g.get(k).push(e):g.set(k,[e])}
+  const libre=!q&&!tipo&&!gr,ks=[...g.keys()];
+  $('n').textContent=q?`${L.length} de ${D.eventos.length} acontecimientos contienen «${$('q').value.trim()}».`:`Se muestran ${L.length} de ${D.eventos.length} acontecimientos. Toca una fila para abrirla o cerrarla.`;
+  if(gr)$('n').textContent+=` Participa: ${D.grupos[gr]}.`;
+  $('lin').innerHTML=SE.map((t,s)=>{const K=ks.filter(k=>sec(k)===s);if(!K.length)return'';let h='',ant='';
+    for(const k of K){
+      if(s===0&&libre&&k.length>7){if(ant)for(let n=ut(ant)-864e5;n>ut(k);n-=864e5){const[a,b]=rot(iso(n));h+=`<div class="no"><b>${a}</b><span>Sin acontecimientos registrados</span></div>`}ant=k}
+      h+=fila(k,g.get(k),q)}
+    return`<section><h2>${t}</h2>${h}</section>`}).join('')||'<p style="padding-top:20px">Nada coincide. Prueba con otra palabra o con otro ámbito.</p>'}
+function pinta(){for(const b of $('tipos').children)b.setAttribute('aria-pressed',b.dataset.t===tipo)}
+function ve(id){const e=D.eventos.find(e=>e.id===id);if(!e)return;tipo='';gr=$('quien').value='';$('q').value='';ab.set(clave(e),true);pinta();lista();const n=$(id);n.style.scrollMarginTop='70px';n.scrollIntoView({block:'start'})}
+$('lin').onclick=v=>{const s=v.target.closest('.g>summary');if(!s)return;const d=s.parentElement;ab.set(d.dataset.k,!d.open);
+  if(d.open&&d.getBoundingClientRect().top<50)setTimeout(()=>d.scrollIntoView({block:'start'}))}; // al cerrar un día largo, no perder el lugar
+$('tipos').onclick=v=>{const b=v.target.closest('button');if(!b)return;tipo=tipo===b.dataset.t?'':b.dataset.t;pinta();lista()};
+$('ab').onclick=()=>{ab.clear();todo=true;lista()};$('ce').onclick=()=>{ab.clear();todo=false;lista()};
+$('quien').onchange=()=>{gr=$('quien').value;ab.clear();todo=null;lista()};
+$('q').oninput=()=>{ab.clear();todo=null;lista()};
+$('px').onclick=v=>{const e=v.target.dataset?.e;if(e)ve(e)};
 fetch('datos.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;
   for(const e of d.eventos)e._=fold([e.n,e.t,e.p,e.l,...e.d.map(k=>d.docs[k][1])].join(' '));
-  d.eventos.sort((a,b)=>orden(a)<orden(b)?-1:orden(a)>orden(b)?1:0);
-  const u=d.eventos.at(-1).i,nd=Object.keys(d.docs).length;
-  $('baj').textContent=`${d.eventos.length} acontecimientos desde ${d.eventos[0].i.slice(0,4)} hasta el ${dm(u)} de ${u.slice(0,4)}, con las fuentes de cada uno: ${nd} documentos entre expedientes, comunicados, declaraciones y prensa.`;
-  $('tipo').innerHTML='<option value="">Todos los tipos</option>'+Object.entries(TI).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-  $('ir').innerHTML=`<option value="">Ir a…</option><option value="an">Antecedentes</option><option value="p26">2026, antes del derrame</option><option value="em">La emergencia</option><option value="d${u}">Último día registrado</option>`;
+  d.eventos.sort((a,b)=>a.i<b.i?1:a.i>b.i?-1:ORD.indexOf(a.k)-ORD.indexOf(b.k));
+  rec=[...new Set(d.eventos.filter(e=>e.i.length>7).map(e=>e.i))].slice(0,RECIENTES);
+  const u=d.eventos[0].i;
+  $('baj').textContent=`${d.eventos.length} acontecimientos, desde el ${dm(u)} de ${u.slice(0,4)} hacia atrás hasta ${d.eventos.at(-1).i.slice(0,4)}. Los ${RECIENTES} últimos días con registro están abiertos.`;
+  $('tipos').innerHTML=Object.keys(TI).map(k=>`<button class="${k}" data-t="${k}" title="${TI[k]}" aria-pressed="false"><i class="c"></i>${TC[k]}</button>`).join('');
+  const nq=g=>d.eventos.filter(e=>e.g.includes(g)).length;
+  $('quien').innerHTML='<option value="">¿Quién participa? Todos</option>'+Object.entries(d.grupos).filter(([k])=>nq(k)).map(([k,v])=>`<option value="${k}">${esc(v)} (${nq(k)})</option>`).join('');
   const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date()),P=d.proximas.filter(p=>p.i>=hoy);
-  $('px').hidden=!P.length;$('px').querySelector('ol').innerHTML=P.map(p=>`<li><b>${p.a?'Hacia el ':''}${dm(p.i)}</b>${esc(p.t)}.<br><button data-e="${p.e}">Ver el acontecimiento</button></li>`).join('');
-  $('act').textContent=`Actualizada el ${dm(d.corte.slice(0,10))} de ${d.corte.slice(0,4)} a las ${d.corte.slice(11)} (hora de Chile).`;
-  lista();obs.observe($('g'));graf();document.fonts?.ready.then(graf)
+  $('px').hidden=!P.length;$('px').querySelector('ol').innerHTML=P.map(p=>`<li><b>${p.a?'Hacia el ':''}${dm(p.i)}</b><span>${esc(p.t)}.<button data-e="${esc(p.e)}">Ver el acontecimiento</button></span></li>`).join('');
+  $('act').textContent=`Datos al ${dm(d.corte.slice(0,10))} de ${d.corte.slice(0,4)}, ${d.corte.slice(11)} (hora de Chile).`;
+  lista()
 }).catch(e=>{console.error(e);$('baj').textContent='No se pudieron cargar los acontecimientos. Vuelve a abrir la página.'})
 }
 };
