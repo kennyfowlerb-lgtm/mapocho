@@ -1,5 +1,5 @@
 {
-"corte": "2026-12-28 09:23",
+"corte": "2026-12-28 14:30",
 "grupos": {
 "C": "Comunidades y vecinos",
 "O": "Organizaciones ambientales y sociales",
@@ -1887,6 +1887,67 @@
 "x": "En 2024, sobre la ampliación de la mina; MPS es el polvo que se deposita"
 }
 ]
+},
+{
+"t": "El río ya traía esos metales.",
+"v": 2,
+"c": [
+{
+"k": 874,
+"w": "Ministra de Salud",
+"g": "G",
+"c": "Con estos últimos datos, hemos visto que lo habitual del río Mapocho es que trae una concentración de cobre mayor a la que dice la norma chilena de riego",
+"d": "DOC-1804"
+},
+{
+"k": 875,
+"w": "Dirección General de Aguas",
+"g": "G",
+"c": "Las excedencias de estos minerales no constituyen un fenómeno inédito: existen antecedentes históricos ampliamente documentados por la DGA en la cuenca de los ríos Maipo y Mapocho",
+"d": "DOC-1732"
+},
+{
+"k": 876,
+"w": "Ministra de Salud",
+"g": "G",
+"c": "Hasta el día de hoy, por lo menos hace 10 años, no se ha cumplido la norma que tenemos como país para el riego",
+"d": "DOC-1852"
+},
+{
+"k": 877,
+"w": "Ministra de Salud",
+"g": "G",
+"c": "Ayer pudimos comparar los resultados de cada bocatoma, y cada bocatoma está en un nivel que es igual o inferior al histórico",
+"d": "DOC-1852"
+}
+]
+},
+{
+"t": "Que ya los trajera no lo hace aceptable.",
+"v": 2,
+"c": [
+{
+"k": 878,
+"w": "Alcalde de Curacaví",
+"g": "M",
+"c": "Me preocupa que el argumento de que históricamente nuestras aguas han presentado altos niveles de metales termine por normalizar una situación que no tenemos en ningún caso que aceptar",
+"d": "DOC-1854"
+},
+{
+"k": 879,
+"w": "OLCA",
+"g": "O",
+"c": "Que un contaminante haya estado antes en el agua no demuestra que sea inocuo",
+"d": "DOC-1855"
+},
+{
+"k": 880,
+"w": "Especialista en contaminación ambiental",
+"g": "S",
+"c": "La existencia de estos precedentes históricos no permite descartar impactos adicionales asociados al reciente vertimiento",
+"d": "DOC-1801"
+}
+]
 }
 ]
 },
@@ -3609,6 +3670,26 @@
 ]
 },
 {
+"n": "Ministra de Salud",
+"g": "G",
+"d": "",
+"h": [],
+"r": [
+[
+2,
+0
+],
+[
+3,
+2
+],
+[
+3,
+3
+]
+]
+},
+{
 "n": "Movimiento No+Anglo",
 "g": "O",
 "d": "Reúne organizaciones contrarias a la ampliación. Pidió la misión de observación del Instituto de Derechos Humanos.",
@@ -3651,6 +3732,26 @@
 [
 4,
 1
+]
+]
+},
+{
+"n": "OLCA",
+"g": "O",
+"d": "Observatorio que apoya a comunidades en conflictos ambientales.",
+"h": [],
+"r": [
+[
+3,
+1
+],
+[
+3,
+4
+],
+[
+5,
+2
 ]
 ]
 },
@@ -3889,6 +3990,22 @@
 ]
 },
 {
+"n": "Dirección General de Aguas",
+"g": "G",
+"d": "",
+"h": [],
+"r": [
+[
+1,
+1
+],
+[
+3,
+3
+]
+]
+},
+{
 "n": "Escazú Ahora",
 "g": "O",
 "d": "Organización que promueve el acuerdo regional sobre acceso a la información y participación ambiental.",
@@ -3985,22 +4102,6 @@
 ]
 },
 {
-"n": "Ministra de Salud",
-"g": "G",
-"d": "",
-"h": [],
-"r": [
-[
-2,
-0
-],
-[
-3,
-2
-]
-]
-},
-{
 "n": "Ministro de Agricultura",
 "g": "G",
 "d": "",
@@ -4029,22 +4130,6 @@
 [
 5,
 1
-]
-]
-},
-{
-"n": "OLCA",
-"g": "O",
-"d": "Observatorio que apoya a comunidades en conflictos ambientales.",
-"h": [],
-"r": [
-[
-3,
-1
-],
-[
-5,
-2
 ]
 ]
 },
@@ -4338,6 +4423,18 @@
 [
 2,
 1
+]
+]
+},
+{
+"n": "Alcalde de Curacaví",
+"g": "M",
+"d": "",
+"h": [],
+"r": [
+[
+3,
+4
 ]
 ]
 },
@@ -5002,18 +5099,6 @@
 ]
 },
 {
-"n": "Dirección General de Aguas",
-"g": "G",
-"d": "",
-"h": [],
-"r": [
-[
-1,
-1
-]
-]
-},
-{
 "n": "Director de Ciencias Ecológicas, Universidad de Chile",
 "g": "S",
 "d": "",
@@ -5058,6 +5143,18 @@
 [
 3,
 2
+]
+]
+},
+{
+"n": "Especialista en contaminación ambiental",
+"g": "S",
+"d": "",
+"h": [],
+"r": [
+[
+3,
+4
 ]
 ]
 },
@@ -6477,6 +6574,48 @@
 "Nuevo Poder",
 "2026-12-24",
 "https://www.nuevopoder.cl/sna-critica-alerta-de-colegio-medico-por-verduras-del-mapocho-afecto-ventas-en-ferias-libres/",
+""
+],
+"DOC-1804": [
+"Minsal autoriza reanudar venta de lechugas tras contaminación del río Mapocho y mantiene restricción en un predio",
+"La Tercera",
+"2026-12-26",
+"https://www.latercera.com/nacional/noticia/minsal-autoriza-reanudar-venta-de-lechugas-tras-contaminacion-del-rio-mapocho-y-mantiene-restriccion-en-un-predio/",
+""
+],
+"DOC-1732": [
+"DGA tras informes PUCV y UPLA por río Maipo: «acreditan excedencias normativas, pero no demuestran su excepcionalidad histórica, su origen específico ni sus eventuales consecuencias agrícolas y sanitarias»",
+"G5noticias",
+"2026-12-25",
+"https://g5noticias.cl/2026/12/25/dga-tras-informes-pucv-y-upla-por-rio-maipo-acreditan-excedencias-normativas-pero-no-demuestran-su-excepcionalidad-historica-su-origen-especifico-ni-sus-eventuales-consecuencias-agricolas-y-sanit/",
+""
+],
+"DOC-1852": [
+"Ministra Chomali por venta de lechugas: “El agua no tiene más cobre ni manganeso que lo que ha tenido históricamente”",
+"La Tercera",
+"2026-12-27",
+"https://www.latercera.com/nacional/noticia/ministra-chomali-por-venta-lechugas-el-agua-no-tiene-mas-cobre-ni-manganeso-que-lo-que-ha-tenido-historicamente/",
+""
+],
+"DOC-1854": [
+"Derrame: Estigmatización de las hortalizas impide que los agricultores vendan sus productos",
+"Cooperativa.cl",
+"2026-12-27",
+"https://www.cooperativa.cl/noticias/economia/sectores-productivos/agricultura/derrame-estigmatizacion-de-las-hortalizas-impide-que-los-agricultores/2026-12-27/135233.html",
+""
+],
+"DOC-1855": [
+"OLCA presenta recurso de protección contra el Minsal y la DGA por reabrir las bocatomas del Mapocho",
+"El Ciudadano",
+"2026-12-27",
+"https://www.elciudadano.com/actualidad/olca-presenta-recurso-de-proteccion-contra-el-minsal-y-la-dga-por-reabrir-las-bocatomas-del-mapocho/12/27/",
+""
+],
+"DOC-1801": [
+"Manganeso en el río Maipo: registros históricos revelan concentraciones superiores a las reportadas recientemente",
+"Tu Opinas",
+"2026-12-26",
+"https://www.tuopinas.cl/2026/12/26/manganeso-en-el-rio-maipo-registros-historicos-revelan-concentraciones-superiores-a-las-reportadas-recientemente/",
 ""
 ],
 "DOC-1438": [
