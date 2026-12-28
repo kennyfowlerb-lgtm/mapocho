@@ -1,5 +1,5 @@
 {
-"corte": "2026-12-23 07:57",
+"corte": "2026-12-28 09:23",
 "grupos": {
 "C": "Comunidades y vecinos",
 "O": "Organizaciones ambientales y sociales",
@@ -120,6 +120,20 @@
 "d": "DOC-1497"
 },
 {
+"k": 835,
+"w": "Centro de Ciencia del Clima y la Resiliencia (CR2)",
+"g": "S",
+"c": "Las precipitaciones, la acumulación de nieve y los caudales observados tienen precedentes históricos y han alcanzado magnitudes mayores en años anteriores",
+"d": "DOC-1694"
+},
+{
+"k": 836,
+"w": "Querella de Lo Barnechea, Las Condes y Vitacura",
+"g": "M",
+"c": "Estos antecedentes permiten sostener, al menos indiciariamente, que la querellada conocía, desde hacía más de una década, tanto la capacidad lesiva de los drenajes ácidos sobre los ecosistemas acuáticos como las consecuencias ambientales derivadas de la insuficiencia de los sistemas destinados a su contención y tratamiento",
+"d": "DOC-1769"
+},
+{
 "k": 755,
 "w": "Superintendencia del Medio Ambiente",
 "g": "G",
@@ -230,6 +244,13 @@
 "g": "G",
 "c": "La RCA impuso al titular un deber de anticipación, exigiendo adoptar efectivamente medidas preventivas idóneas antes del deshielo, y no limitarse a responder una vez ocurrido el evento",
 "d": "DOC-0002"
+},
+{
+"k": 837,
+"w": "68 organizaciones firmantes",
+"g": "O",
+"c": "La resolución ambiental de Los Bronces, de 2007, ya preveía años muy lluviosos y exigía dejar volumen libre en el embalse antes del deshielo",
+"d": "DOC-1675"
 }
 ]
 },
@@ -299,6 +320,13 @@
 "d": "DOC-1498"
 },
 {
+"k": 838,
+"w": "Sociedad Nacional de Minería",
+"g": "N",
+"c": "Lo ocurrido daña la confianza en la minería y genera un impacto social y ambiental que lamentamos profundamente",
+"d": "DOC-1807"
+},
+{
 "k": 97,
 "w": "Exjefa técnica del Ministerio del Medio Ambiente, académica de la Universidad de los Andes",
 "g": "S",
@@ -359,6 +387,20 @@
 "g": "S",
 "c": "Atentar contra la salud ambiental es atentar contra la salud de la población. No basta con responder ante cada emergencia: necesitamos capacidades institucionales que permitan prevenir estos episodios, establecer responsabilidades y resguardar la salud de las personas",
 "d": "DOC-0328"
+},
+{
+"k": 839,
+"w": "Superintendencia del Medio Ambiente",
+"g": "G",
+"c": "La capacidad operativa y de fiscalización total de la SMA asciende a 105 funcionarios y funcionarias en todo el país",
+"d": "DOC-1724"
+},
+{
+"k": 840,
+"w": "Sociedad Chilena de Socioecología y Etnoecología",
+"g": "S",
+"c": "Nos cuesta entender y justificar tanto las fallas sistémicas que desencadenan un episodio como este, como una postura política que cuestiona y disminuye el presupuesto de la institucionalidad ambiental, que justamente permite fiscalizar episodios como los acontecidos en el río Mapocho",
+"d": "DOC-1655"
 },
 {
 "k": 281,
@@ -791,6 +833,13 @@
 "d": "DOC-0352"
 },
 {
+"k": 842,
+"w": "Ministro de Agricultura",
+"g": "G",
+"c": "Todas las mediciones que hicimos y el informe que nos entregó Achipia (Agencia Chilena para la Inocuidad y Calidad Alimentaria) nos indican que los niveles de los minerales pesados no ocasionaban riesgo alguno ni para la salud humana ni para la calidad de nuestras producciones",
+"d": "DOC-1566"
+},
+{
 "k": 82,
 "w": "Anglo American",
 "g": "E",
@@ -817,6 +866,13 @@
 "g": "G",
 "c": "Con el transcurso de los días las concentraciones en la columna de agua han disminuido, dado al control de los flujos descargados, que han permitido que la capacidad de amortiguamiento de los ríos vaya siendo suficiente para lograr un restablecimiento de las propiedades básicas en cuanto a calidad de las aguas",
 "d": "DOC-0001"
+},
+{
+"k": 843,
+"w": "Ministra de Salud",
+"g": "G",
+"c": "Hemos incorporado a la discusión los resultados de hoy día en la mañana y otros, que nos permiten asegurar que el agua que se está midiendo en las bocatomas es absolutamente segura para el riego",
+"d": "DOC-1773"
 },
 {
 "k": 175,
@@ -865,6 +921,13 @@
 "g": "P",
 "c": "Hay familias que se abastecen de norias y pozos, niños que se bañan en ríos y esteros, y una legítima preocupación por el impacto de la contaminación en la biodiversidad del Mapocho.",
 "d": "DOC-0313"
+},
+{
+"k": 844,
+"w": "Gobernador de Valparaíso",
+"g": "M",
+"c": "Por eso es importante hoy día que se analicen los pozos de captación de agua subterránea y que se decrete una alerta sanitaria",
+"d": "DOC-1731"
 },
 {
 "k": 240,
@@ -1042,6 +1105,20 @@
 "d": "DOC-0975"
 },
 {
+"k": 845,
+"w": "Municipalidad de El Monte",
+"g": "M",
+"c": "Escucho que las comunas de río arriba tienen mucha información, están constantemente monitoreando, acá nada",
+"d": "DOC-1627"
+},
+{
+"k": 846,
+"w": "Agricultor de Peñaflor",
+"g": "A",
+"c": "Nunca han venido a tomar medidas, medidas al agua, medidas al lecho del canal",
+"d": "DOC-1744"
+},
+{
 "k": 245,
 "w": "Doctora en química, Universidad Central",
 "g": "S",
@@ -1154,6 +1231,34 @@
 "d": "DOC-1517"
 },
 {
+"k": 847,
+"w": "Columna en Cooperativa",
+"g": "S",
+"c": "Una concentración baja en el río no descarta que, por bioacumulación, un contaminante se haya ido acumulando en los tejidos de plantas y animales que consumen tanto las personas como otras especies",
+"d": "DOC-1621"
+},
+{
+"k": 848,
+"w": "Consejo de Defensa del Estado",
+"g": "G",
+"c": "Vamos a tener que también revisar y reparar el cauce, el lecho y los sedimentos, porque evidentemente sobre esos elementos han quedado metales pesados",
+"d": "DOC-1584"
+},
+{
+"k": 849,
+"w": "Académico de la Universidad Católica",
+"g": "S",
+"c": "Podríamos experimentar nuevos episodios de contaminación incluso sin que se produzcan descargas desde la minera",
+"d": "DOC-1652"
+},
+{
+"k": 850,
+"w": "Instituto de Ciencias Agroalimentarias, Universidad de O’Higgins",
+"g": "S",
+"c": "Los metales no se degradan en el suelo, aunque pueden experimentar transformaciones químicas que modifican su movilidad y toxicidad, pueden permanecer en el ambiente durante períodos muy prolongados",
+"d": "DOC-1638"
+},
+{
 "k": 27,
 "w": "Greenpeace",
 "g": "O",
@@ -1187,6 +1292,27 @@
 "g": "S",
 "c": "El restablecimiento de las condiciones fisicoquímicas del agua no garantiza, por sí solo, la recuperación de la estructura y el funcionamiento de los ecosistemas afectados.",
 "d": "DOC-1304"
+},
+{
+"k": 851,
+"w": "Segundo Tribunal Ambiental",
+"g": "G",
+"c": "El cese de las descargas no permite descartar, por sí mismo, la persistencia de riesgo ambiental",
+"d": "DOC-1685"
+},
+{
+"k": 852,
+"w": "Sindicato de Pescadores Artesanales Boca del Río Maipo",
+"g": "T",
+"c": "Aunque el agua vuelva a aclarar y recupere su color, tenemos la incertidumbre de no saber si vamos a poder pescar",
+"d": "DOC-1625"
+},
+{
+"k": 853,
+"w": "Fundación Terram",
+"g": "O",
+"c": "No es que cuando veamos que el río Mapocho ya tiene un color homogéneo y pareciera que no hay contaminantes, todo pasó",
+"d": "DOC-1753"
 },
 {
 "k": 191,
@@ -1229,6 +1355,20 @@
 "g": "S",
 "c": "La emergencia no termina donde acaba el perímetro de la operación minera. Sus eventuales consecuencias deben investigarse a lo largo de toda la cuenca del río, desde los primeros cauces afectados hasta su desembocadura en el mar.",
 "d": "DOC-1330"
+},
+{
+"k": 854,
+"w": "Académico de la Universidad de Santiago",
+"g": "S",
+"c": "Lo que pasó el 25 de noviembre ya llegó al mar. Y lo que no sabemos es en qué magnitud llegó",
+"d": "DOC-1577"
+},
+{
+"k": 855,
+"w": "Colegio de Biólogas y Biólogos Marinos",
+"g": "S",
+"c": "Las condiciones hidrodinámicas y oceanográficas podrían favorecer el transporte y la dispersión de contaminantes hacia el ambiente costero, exponiendo potencialmente a la biodiversidad marina y a los recursos pesqueros de los cuales dependen numerosas comunidades",
+"d": "DOC-1664"
 },
 {
 "k": 606,
@@ -1290,6 +1430,13 @@
 "d": "DOC-0699"
 },
 {
+"k": 856,
+"w": "Agencia Chilena para la Inocuidad y Calidad Alimentaria (Achipia)",
+"g": "G",
+"c": "Superar estos valores es una señal de alerta, pero no implica necesariamente que los alimentos sean inseguros ni que exista daño a la salud",
+"d": "DOC-1700"
+},
+{
 "k": 285,
 "w": "Delegación Presidencial Metropolitana",
 "g": "G",
@@ -1309,6 +1456,13 @@
 "g": "S",
 "c": "No podemos decir simplemente ‘no coma hortalizas’, porque podemos generar un problema enorme a productores que quizás no van a poder vender sus productos y perderán una inversión importante.",
 "d": "DOC-1262"
+},
+{
+"k": 857,
+"w": "Sociedad Nacional de Agricultura",
+"g": "A",
+"c": "Parte muy fundamental del problema que hemos tenido es justamente esta desinformación, información errónea",
+"d": "DOC-1691"
 }
 ]
 },
@@ -1350,6 +1504,27 @@
 "g": "M",
 "c": "Lamentablemente la empresa ya quebró todas las confianzas. Es muy difícil creerle a una empresa hoy, que vino minimizando el problema hace tres semanas continuas y por ello necesitamos poder acceder a datos fidedignos, independientes, que podamos monitorear día a día",
 "d": "DOC-0356"
+},
+{
+"k": 858,
+"w": "Senador por Valparaíso",
+"g": "P",
+"c": "Información pública, transparente y generada por un tercero imparcial, no por la empresa, sobre los metales pesados en las aguas superficiales y en los sedimentos",
+"d": "DOC-1625"
+},
+{
+"k": 859,
+"w": "Columna en CIPER",
+"g": "S",
+"c": "El sistema depende de que la empresa fiscalizada decida si avisa, cuándo y cómo",
+"d": "DOC-1740"
+},
+{
+"k": 860,
+"w": "Asesoría de la Asamblea por el Agua del Huasco",
+"g": "O",
+"c": "La ciudadanía no puede depender exclusivamente de las estimaciones de la propia empresa que genera la contaminación",
+"d": "DOC-1762"
 },
 {
 "k": 763,
@@ -1406,6 +1581,13 @@
 "g": "M",
 "c": "Para una comuna situada aguas abajo, esa diferencia también condiciona la posibilidad de determinar qué información habría permitido orientar oportunamente a la población y coordinar la respuesta con los servicios competentes",
 "d": "DOC-0099"
+},
+{
+"k": 861,
+"w": "Centro de Estudios del Cobre y la Minería (Cesco)",
+"g": "N",
+"c": "Y habiendo pasado un mes, la información que se emite no es como uno espera, ha sido lenta e imprecisa",
+"d": "DOC-1807"
 },
 {
 "k": 697,
@@ -1510,6 +1692,20 @@
 "d": "DOC-1420"
 },
 {
+"k": 862,
+"w": "Instituto de Ciencias Agroalimentarias, Universidad de O’Higgins",
+"g": "S",
+"c": "La única forma de estimar el riesgo para la población a través de la dieta se basa en el análisis directo del manganeso en los alimentos",
+"d": "DOC-1638"
+},
+{
+"k": 863,
+"w": "Académico de Veterinaria, Universidad de Chile",
+"g": "S",
+"c": "Mientras no exista, no es posible afirmar ni que el río se limpió ni que quedó cargado",
+"d": "DOC-1741"
+},
+{
 "k": 321,
 "w": "Escuela de Salud Pública, Universidad de Chile",
 "g": "S",
@@ -1566,11 +1762,32 @@
 "d": "DOC-1324"
 },
 {
+"k": 864,
+"w": "Universidad de Chile",
+"g": "S",
+"c": "Si se detecta contaminación residual, deberán implementarse medidas de recuperación y vigilancia antes de autorizar el uso de agua de riego de forma segura",
+"d": "DOC-1660"
+},
+{
+"k": 865,
+"w": "Ministra de Salud",
+"g": "G",
+"c": "Las bocatomas se van a abrir solo cuando tengamos la certeza de que el agua con la cual se van a regar las hortalizas que todos nosotros tomamos sean seguras para el consumo humano",
+"d": "DOC-1563"
+},
+{
 "k": 722,
 "w": "Municipalidad de Pudahuel",
 "g": "M",
 "c": "Resultaría improcedente presumir la existencia de una afectación ambiental en la comuna a partir de mediciones efectuadas en otros tramos del río, como descartarla por la sola circunstancia de no disponer de antecedentes representativos de su territorio",
 "d": "DOC-0099"
+},
+{
+"k": 866,
+"w": "Servicio Nacional de Pesca y Acuicultura (Sernapesca)",
+"g": "G",
+"c": "La falta de capturas y de peces muertos visibles en las riberas inspeccionadas en Lo Barnechea no permite descartar mortalidad en El Monte ni efectos subletales en otros tramos",
+"d": "DOC-1693"
 },
 {
 "k": 308,
@@ -1620,6 +1837,13 @@
 "g": "O",
 "c": "Las comunidades tienen derecho a conocer con datos verificados la historia de su territorio. Para eso creamos este observatorio",
 "d": "DOC-1267"
+},
+{
+"k": 867,
+"w": "Gobernador de Santiago",
+"g": "M",
+"c": "Si hay datos, no los conocemos ninguno de los alcaldes y yo tampoco",
+"d": "DOC-1626"
 },
 {
 "k": 736,
@@ -1780,6 +2004,20 @@
 "d": "DOC-0105"
 },
 {
+"k": 868,
+"w": "Ministro de Minería",
+"g": "G",
+"c": "Sernageomin decide clausurar la operación de la mina por seguridad hasta que se cumplan todas las disposiciones que había impuesto Sernageomin para operar con seguridad",
+"d": "DOC-1548"
+},
+{
+"k": 869,
+"w": "Superintendencia del Medio Ambiente",
+"g": "G",
+"c": "La empresa no ha dado las garantías suficientes, por lo cual esta renovación se hace necesaria",
+"d": "DOC-1768"
+},
+{
 "k": 126,
 "w": "Bióloga, boletín propio",
 "g": "S",
@@ -1924,6 +2162,27 @@
 "g": "M",
 "c": "Hoy día nuestra gente no sabe si se puede consumir una lechuga, un tomate de manera normal. Hoy necesitamos más que nunca certezas de esta producción agroalimentaria que se da en nuestra ruralidad, y necesitamos por supuesto un plan de compensación",
 "d": "DOC-0356"
+},
+{
+"k": 841,
+"w": "Diputados de la UDI",
+"g": "P",
+"c": "La empresa es la única responsable de esta crisis, producto de una negligencia inexcusable de la que debe hacerse cargo en lo inmediato, sin esperar a que se interpongan demandas judiciales",
+"d": "DOC-1746"
+},
+{
+"k": 870,
+"w": "Gobernador de Santiago",
+"g": "M",
+"c": "Y el costo que eso tenga para los agricultores, la recuperación de esos terrenos, la recuperación de esos cultivos y lo que invirtieron lo debe pagar Anglo American",
+"d": "DOC-1576"
+},
+{
+"k": 871,
+"w": "Asociación Chilena de Municipalidades",
+"g": "M",
+"c": "Necesitamos también a Anglo American que nos apoye, que nos financie a las personas que son víctimas, que trabajemos en conjunto pero con medidas concretas",
+"d": "DOC-1636"
 },
 {
 "k": 150,
@@ -2394,6 +2653,13 @@
 "d": "DOC-1486"
 },
 {
+"k": 873,
+"w": "Columna en Diario Concepción",
+"g": "S",
+"c": "[El retiro del reglamento] postergó la implementación de un instrumento concebido precisamente para abordar situaciones como la que hoy afecta al Mapocho",
+"d": "DOC-1884"
+},
+{
 "k": 832,
 "w": "Académico de la Universidad Católica",
 "g": "S",
@@ -2406,6 +2672,13 @@
 "g": "S",
 "c": "Un sistema de información que esté en línea, que permita tener alertas para situaciones como esta",
 "d": "DOC-0146"
+},
+{
+"k": 872,
+"w": "Columna en CIPER",
+"g": "S",
+"c": "También se necesita un sistema de alerta temprana que entregue datos de monitoreo en tiempo real a toda la población, y no solo a los fiscalizadores y a las empresas involucradas",
+"d": "DOC-1740"
 },
 {
 "k": 831,
@@ -2601,6 +2874,63 @@
 ]
 },
 {
+"n": "Superintendencia del Medio Ambiente",
+"g": "G",
+"d": "Fiscaliza el permiso ambiental de la mina y puede sancionarla.",
+"h": [
+[
+"2026-12-02",
+"SMA ordena medidas urgentes",
+"DOC-0002"
+],
+[
+"2026-12-17",
+"SMA formula tres cargos (D-310-2026)",
+"DOC-0001"
+],
+[
+"2026-12-21",
+"La SMA constata que la descarga sigue tras el cese anunciado",
+"DOC-1488"
+],
+[
+"2026-12-22",
+"La SMA denuncia a la empresa por posible información falsa",
+"DOC-1488"
+]
+],
+"r": [
+[
+0,
+1
+],
+[
+1,
+1
+],
+[
+2,
+0
+],
+[
+3,
+0
+],
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+4,
+2
+]
+]
+},
+{
 "n": "Consejo de Defensa del Estado",
 "g": "G",
 "d": "Representa al Estado ante los tribunales.",
@@ -2789,59 +3119,6 @@
 [
 5,
 1
-]
-]
-},
-{
-"n": "Superintendencia del Medio Ambiente",
-"g": "G",
-"d": "Fiscaliza el permiso ambiental de la mina y puede sancionarla.",
-"h": [
-[
-"2026-12-02",
-"SMA ordena medidas urgentes",
-"DOC-0002"
-],
-[
-"2026-12-17",
-"SMA formula tres cargos (D-310-2026)",
-"DOC-0001"
-],
-[
-"2026-12-21",
-"La SMA constata que la descarga sigue tras el cese anunciado",
-"DOC-1488"
-],
-[
-"2026-12-22",
-"La SMA denuncia a la empresa por posible información falsa",
-"DOC-1488"
-]
-],
-"r": [
-[
-0,
-1
-],
-[
-2,
-0
-],
-[
-3,
-0
-],
-[
-3,
-1
-],
-[
-4,
-1
-],
-[
-4,
-2
 ]
 ]
 },
@@ -3094,6 +3371,30 @@
 ]
 },
 {
+"n": "Sociedad Nacional de Agricultura",
+"g": "A",
+"d": "Gremio de productores agrícolas.",
+"h": [],
+"r": [
+[
+2,
+0
+],
+[
+2,
+1
+],
+[
+3,
+0
+],
+[
+4,
+3
+]
+]
+},
+{
 "n": "Aguas Andinas",
 "g": "N",
 "d": "Produce el agua potable y mide el río. Detuvo seis de ocho plantas.",
@@ -3198,6 +3499,26 @@
 [
 5,
 0
+]
+]
+},
+{
+"n": "Columna en CIPER",
+"g": "S",
+"d": "",
+"h": [],
+"r": [
+[
+0,
+1
+],
+[
+3,
+1
+],
+[
+5,
+2
 ]
 ]
 },
@@ -3334,26 +3655,6 @@
 ]
 },
 {
-"n": "Sociedad Nacional de Agricultura",
-"g": "A",
-"d": "Gremio de productores agrícolas.",
-"h": [],
-"r": [
-[
-2,
-0
-],
-[
-2,
-1
-],
-[
-4,
-3
-]
-]
-},
-{
 "n": "Tesis, Universidad de Chile",
 "g": "S",
 "d": "",
@@ -3390,6 +3691,28 @@
 ]
 },
 {
+"n": "68 organizaciones firmantes",
+"g": "O",
+"d": "Declaración del 22 de diciembre. Entre las firmantes están Greenpeace, Amnistía Internacional, Terram y Oceana.",
+"h": [
+[
+"2026-12-22",
+"Sesenta y ocho organizaciones piden las máximas sanciones",
+"DOC-1508"
+]
+],
+"r": [
+[
+0,
+1
+],
+[
+5,
+1
+]
+]
+},
+{
 "n": "Académica de la Universidad de Chile",
 "g": "S",
 "d": "",
@@ -3418,6 +3741,38 @@
 [
 3,
 1
+]
+]
+},
+{
+"n": "Académico de la Universidad Católica",
+"g": "S",
+"d": "",
+"h": [],
+"r": [
+[
+2,
+2
+],
+[
+5,
+2
+]
+]
+},
+{
+"n": "Académico de la Universidad de Santiago",
+"g": "S",
+"d": "",
+"h": [],
+"r": [
+[
+0,
+1
+],
+[
+2,
+2
 ]
 ]
 },
@@ -3582,6 +3937,22 @@
 ]
 },
 {
+"n": "Instituto de Ciencias Agroalimentarias, Universidad de O’Higgins",
+"g": "S",
+"d": "",
+"h": [],
+"r": [
+[
+2,
+2
+],
+[
+3,
+2
+]
+]
+},
+{
 "n": "Investigadores de la Universidad de Chile",
 "g": "S",
 "d": "",
@@ -3694,6 +4065,33 @@
 ]
 },
 {
+"n": "Segundo Tribunal Ambiental",
+"g": "G",
+"d": "Autorizó la detención temporal de la mina y lleva la demanda por daño ambiental.",
+"h": [
+[
+"2026-12-19",
+"Tribunal autoriza paralizar la mina por 10 días",
+"DOC-0037"
+],
+[
+"2026-12-21",
+"El tribunal explica por qué fijó 10 días de detención",
+"DOC-1417"
+]
+],
+"r": [
+[
+2,
+2
+],
+[
+4,
+1
+]
+]
+},
+{
 "n": "Sindicato de Areneros del Río Colina",
 "g": "C",
 "d": "Recurrió a la justicia por el derrame de mineral de 2016 en el río Colina.",
@@ -3788,24 +4186,6 @@
 ]
 },
 {
-"n": "68 organizaciones firmantes",
-"g": "O",
-"d": "Declaración del 22 de diciembre. Entre las firmantes están Greenpeace, Amnistía Internacional, Terram y Oceana.",
-"h": [
-[
-"2026-12-22",
-"Sesenta y ocho organizaciones piden las máximas sanciones",
-"DOC-1508"
-]
-],
-"r": [
-[
-5,
-1
-]
-]
-},
-{
 "n": "Abogada e investigadora",
 "g": "S",
 "d": "",
@@ -3854,6 +4234,18 @@
 ]
 },
 {
+"n": "Académico de Veterinaria, Universidad de Chile",
+"g": "S",
+"d": "",
+"h": [],
+"r": [
+[
+3,
+2
+]
+]
+},
+{
 "n": "Académico de la Universidad Autónoma",
 "g": "S",
 "d": "",
@@ -3866,18 +4258,6 @@
 ]
 },
 {
-"n": "Académico de la Universidad Católica",
-"g": "S",
-"d": "",
-"h": [],
-"r": [
-[
-5,
-2
-]
-]
-},
-{
 "n": "Académico de la Universidad Finis Terrae",
 "g": "S",
 "d": "",
@@ -3885,18 +4265,6 @@
 "r": [
 [
 2,
-1
-]
-]
-},
-{
-"n": "Académico de la Universidad de Santiago",
-"g": "S",
-"d": "",
-"h": [],
-"r": [
-[
-0,
 1
 ]
 ]
@@ -3938,7 +4306,31 @@
 ]
 },
 {
+"n": "Agencia Chilena para la Inocuidad y Calidad Alimentaria (Achipia)",
+"g": "G",
+"d": "",
+"h": [],
+"r": [
+[
+3,
+0
+]
+]
+},
+{
 "n": "Agricultor de El Monte",
+"g": "A",
+"d": "",
+"h": [],
+"r": [
+[
+2,
+1
+]
+]
+},
+{
+"n": "Agricultor de Peñaflor",
 "g": "A",
 "d": "",
 "h": [],
@@ -4106,6 +4498,30 @@
 ]
 },
 {
+"n": "Asesoría de la Asamblea por el Agua del Huasco",
+"g": "O",
+"d": "",
+"h": [],
+"r": [
+[
+3,
+1
+]
+]
+},
+{
+"n": "Asociación Chilena de Municipalidades",
+"g": "M",
+"d": "",
+"h": [],
+"r": [
+[
+4,
+3
+]
+]
+},
+{
 "n": "Asociación de funcionarios del Servicio de Evaluación Ambiental",
 "g": "T",
 "d": "",
@@ -4160,6 +4576,18 @@
 ]
 },
 {
+"n": "Centro de Ciencia del Clima y la Resiliencia (CR2)",
+"g": "S",
+"d": "",
+"h": [],
+"r": [
+[
+0,
+1
+]
+]
+},
+{
 "n": "Centro de Ecología Aplicada, por encargo de Aguas Andinas",
 "g": "S",
 "d": "",
@@ -4168,6 +4596,18 @@
 [
 3,
 2
+]
+]
+},
+{
+"n": "Centro de Estudios del Cobre y la Minería (Cesco)",
+"g": "N",
+"d": "",
+"h": [],
+"r": [
+[
+3,
+1
 ]
 ]
 },
@@ -4214,6 +4654,18 @@
 ]
 },
 {
+"n": "Colegio de Biólogas y Biólogos Marinos",
+"g": "S",
+"d": "",
+"h": [],
+"r": [
+[
+2,
+2
+]
+]
+},
+{
 "n": "Columna en BioBioChile",
 "g": "S",
 "d": "",
@@ -4226,14 +4678,26 @@
 ]
 },
 {
-"n": "Columna en CIPER",
+"n": "Columna en Cooperativa",
 "g": "S",
 "d": "",
 "h": [],
 "r": [
 [
-0,
-1
+2,
+2
+]
+]
+},
+{
+"n": "Columna en Diario Concepción",
+"g": "S",
+"d": "",
+"h": [],
+"r": [
+[
+5,
+2
 ]
 ]
 },
@@ -4526,6 +4990,18 @@
 ]
 },
 {
+"n": "Diputados de la UDI",
+"g": "P",
+"d": "",
+"h": [],
+"r": [
+[
+4,
+3
+]
+]
+},
+{
 "n": "Dirección General de Aguas",
 "g": "G",
 "d": "",
@@ -4694,6 +5170,18 @@
 ]
 },
 {
+"n": "Fundación Terram",
+"g": "O",
+"d": "",
+"h": [],
+"r": [
+[
+2,
+2
+]
+]
+},
+{
 "n": "Fundación Terram y Fundación Plantae, columna",
 "g": "O",
 "d": "",
@@ -4845,6 +5333,18 @@
 [
 4,
 3
+]
+]
+},
+{
+"n": "Municipalidad de El Monte",
+"g": "M",
+"d": "",
+"h": [],
+"r": [
+[
+2,
+1
 ]
 ]
 },
@@ -5011,6 +5511,18 @@
 ]
 },
 {
+"n": "Querella de Lo Barnechea, Las Condes y Vitacura",
+"g": "M",
+"d": "",
+"h": [],
+"r": [
+[
+0,
+1
+]
+]
+},
+{
 "n": "Querellante de Modatima, columna en CIPER",
 "g": "O",
 "d": "",
@@ -5047,24 +5559,13 @@
 ]
 },
 {
-"n": "Segundo Tribunal Ambiental",
-"g": "G",
-"d": "Autorizó la detención temporal de la mina y lleva la demanda por daño ambiental.",
-"h": [
-[
-"2026-12-19",
-"Tribunal autoriza paralizar la mina por 10 días",
-"DOC-0037"
-],
-[
-"2026-12-21",
-"El tribunal explica por qué fijó 10 días de detención",
-"DOC-1417"
-]
-],
+"n": "Senador por Valparaíso",
+"g": "P",
+"d": "",
+"h": [],
 "r": [
 [
-4,
+3,
 1
 ]
 ]
@@ -5082,6 +5583,18 @@
 ]
 },
 {
+"n": "Servicio Nacional de Pesca y Acuicultura (Sernapesca)",
+"g": "G",
+"d": "",
+"h": [],
+"r": [
+[
+3,
+2
+]
+]
+},
+{
 "n": "Sindicato de Codelco Andina",
 "g": "T",
 "d": "",
@@ -5094,6 +5607,42 @@
 ]
 },
 {
+"n": "Sindicato de Pescadores Artesanales Boca del Río Maipo",
+"g": "T",
+"d": "",
+"h": [],
+"r": [
+[
+2,
+2
+]
+]
+},
+{
+"n": "Sociedad Chilena de Socioecología y Etnoecología",
+"g": "S",
+"d": "",
+"h": [],
+"r": [
+[
+1,
+1
+]
+]
+},
+{
+"n": "Sociedad Nacional de Minería",
+"g": "N",
+"d": "",
+"h": [],
+"r": [
+[
+1,
+0
+]
+]
+},
+{
 "n": "Toxicólogo, Universidad Diego Portales",
 "g": "S",
 "d": "",
@@ -5102,6 +5651,18 @@
 [
 2,
 1
+]
+]
+},
+{
+"n": "Universidad de Chile",
+"g": "S",
+"d": "",
+"h": [],
+"r": [
+[
+3,
+2
 ]
 ]
 },
@@ -5239,6 +5800,20 @@
 "https://www.24horas.cl/actualidad/nacional/manifestantes-de-greenpeace-protestan-frente-a-faena-de-los-bronces",
 ""
 ],
+"DOC-1694": [
+"Análisis CR2. Los Bronces y los deshielos de 2026: ¿condiciones hidrometeorológicas excepcionales?",
+"Centro de Ciencia del Clima y la Resiliencia (CR2)",
+"2026-12-24",
+"https://www.cr2.cl/analisis-cr2-los-bronces-y-los-deshielos-de-2026-condiciones-hidrometeorologicas-excepcionales/",
+""
+],
+"DOC-1769": [
+"Lo Barnechea, Las Condes y Vitacura se querellan contra Anglo American : acusan a la minera de “presentación maliciosa de información incompleta”",
+"La Tercera",
+"2026-12-26",
+"https://www.latercera.com/nacional/noticia/lo-barnechea-las-condes-y-vitacura-se-querellan-contra-anglo-american-acusan-a-la-minera-de-presentacion-maliciosa-de-informacion-incompleta",
+""
+],
 "DOC-0153": [
 "FTC llama al Gobierno a actuar con firmeza",
 "Federación de Trabajadores del Cobre",
@@ -5372,6 +5947,13 @@
 "https://snifa.sma.gob.cl/General/Descargar/2070300009338",
 ""
 ],
+"DOC-1675": [
+"Anglo American y la mina Los Bronces: el agua de Santiago no puede depender de una mina en su cabecera de cuenca (declaración con sus firmantes)",
+"ONG FIMA",
+"2026-12-22",
+"https://www.fima.cl/wp-content/uploads/2026/12/Declaracion-publica_-Los-Bronces-y-relave-Perez-Caldera.pdf",
+""
+],
 "DOC-0398": [
 "El Mapocho no es un rebosadero",
 "G5noticias",
@@ -5433,6 +6015,20 @@
 "La Tercera",
 "2026-12-20",
 "https://www.latercera.com/nacional/noticia/colmed-y-contaminacion-por-los-bronces-puede-tener-consecuencias-que-van-mucho-mas-alla-de-los-cursos-de-agua-afectados/",
+""
+],
+"DOC-1724": [
+"“No damos abasto”: así se distribuyen los fiscalizadores ambientales en Chile",
+"Informe Especial (TVN)",
+"2026-12-23",
+"https://www.24horas.cl/informe-especial/data/no-damos-abasto-asi-se-distribuyen-fiscalizadores-ambientales-chile",
+""
+],
+"DOC-1655": [
+"Comunicado por la contaminación del río Mapocho por minera Los Bronces Anglo American",
+"Sociedad Chilena de Socioecología y Etnoecología (SOSOET)",
+"2026-12-23",
+"https://www.sosoet.cl/index.php/comunicados/comunicado-contaminacion-rio-mapocho",
 ""
 ],
 "DOC-0931": [
@@ -5687,6 +6283,27 @@
 "https://www.ocmal.org/organizaciones-advierten-que-acuerdo-entre-anglo-american-y-la-anid-para-la-investigacion-cientifica-puede-responder-a-intereses-de-los-poderes-economicos/",
 ""
 ],
+"DOC-1625": [
+"\"Fueron millones de litros\": científicos toman muestras en la desembocadura del Maipo para medir el alcance de la contaminación del Mapocho",
+"Diario Sustentable",
+"2026-12-23",
+"https://www.diariosustentable.com/2026/12/fueron-millones-de-litros-cientificos-toman-muestras-en-la-desembocadura-del-maipo-para-medir-el-alcance-de-la-contaminacion-del-mapocho/",
+""
+],
+"DOC-1740": [
+"Anglo American y el desastre de Los Bronces: una crisis de seguridad pública",
+"CIPER Chile",
+"2026-12-25",
+"https://www.ciperchile.cl/2026/12/25/anglo-american-y-el-desastre-de-los-bronces-una-crisis-de-seguridad-publica/",
+""
+],
+"DOC-1762": [
+"Derrames de Los Bronces: fallas y responsabilidades",
+"Acero y Roca",
+"2026-12-25",
+"https://aceroyroca.com/2026/12/25/noticias-derrames-los-bronces-anglo-american-crisis-ambiental-chile/",
+""
+],
 "DOC-0699": [
 "Evaluación final de los efectos del derrame del 25 de noviembre (Anexo 12 c)",
 "SNIFA, Sistema Nacional de Información de Fiscalización Ambiental",
@@ -5743,6 +6360,13 @@
 "https://snifa.sma.gob.cl/General/Descargar/2061200101740",
 ""
 ],
+"DOC-1807": [
+"El sector minero también resiente el daño reputacional del caso Los Bronces",
+"La Tercera",
+"2026-12-26",
+"https://www.latercera.com/pulso/noticia/el-sector-minero-tambien-resiente-el-dano-reputacional-del-caso-los-bronces",
+""
+],
 "DOC-1466": [
 "Más de diez días de descargas y riesgo para el agua potable: llevan a Anglo American ante la justicia por contaminación del Mapocho",
 "Radio La Señal",
@@ -5776,6 +6400,13 @@
 "Radio Nuevo Mundo",
 "2026-12-21",
 "https://radionuevomundo.cl/2026/12/ical-lanza-el-observatorio-de-conflictos-ambientales-en-plena-crisis-del-mapocho/",
+""
+],
+"DOC-1626": [
+"Orrego y alcaldes de la RM exigen al Gobierno transparentar mediciones del río Mapocho aguas abajo",
+"BioBioChile",
+"2026-12-23",
+"https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/23/orrego-y-alcaldes-de-la-rm-exigen-al-gobierno-transparentar-mediciones-del-rio-mapocho-aguas-abajo.shtml",
 ""
 ],
 "DOC-0935": [
@@ -5841,6 +6472,13 @@
 "https://www.uv.cl/archivo-noticias-uv/30078-el-riesgo-invisible-de-la-contaminacion-del-rio-mapocho-una-lechuga-puede-verse-igual-y-estar-contaminada",
 ""
 ],
+"DOC-1691": [
+"SNA critica alerta de Colegio Médico por verduras del Mapocho: afectó ventas en ferias libres",
+"Nuevo Poder",
+"2026-12-24",
+"https://www.nuevopoder.cl/sna-critica-alerta-de-colegio-medico-por-verduras-del-mapocho-afecto-ventas-en-ferias-libres/",
+""
+],
 "DOC-1438": [
 "SISS refuerza fiscalización permanente a Aguas Andinas y descarta riesgos para la calidad del agua potable por alteraciones en el río Mapocho",
 "Superintendencia de Servicios Sanitarios",
@@ -5883,6 +6521,13 @@
 "https://www.latercera.com/cartas-al-director/noticia/contaminacion-del-rio-mapocho/",
 ""
 ],
+"DOC-1731": [
+"Gobernador Mundaca solicita decretar alerta sanitaria en Valparaíso tras informe por altos niveles de manganeso en el río Maipo - CNN Chile",
+"CNN Chile",
+"2026-12-25",
+"https://www.cnnchile.com/pais/gobernador-mundaca-solicita-decretar-alerta-sanitaria-en-valparaiso-tras-informe-por-altos-niveles-de-manganeso-en-el-rio-maipo/",
+""
+],
 "DOC-1213": [
 "¡Pudahuel no puede quedar fuera! El río Mapocho también es nuestro y merece respeto",
 "Diario Tropezón",
@@ -5923,6 +6568,20 @@
 "The Clinic",
 "2026-12-21",
 "https://www.theclinic.cl/2026/12/21/300-evacuados-y-un-nino-lesionado-la-rotura-de-una-tuberia-de-los-bronces-que-provoco-el-derrame-de-900-toneladas-de-pulpa-minera-al-rio-colina-en-2016/",
+""
+],
+"DOC-1627": [
+"“Los queremos en terreno”: alcaldes acusan ausencia del Gobierno en comunas rurales en medio de emergencia ambiental",
+"Diario y Radio Universidad de Chile",
+"2026-12-23",
+"https://radio.uchile.cl/2026/12/23/los-queremos-en-terreno-alcaldes-acusan-ausencia-del-gobierno-en-comunas-rurales-en-medio-de-emergencia-ambiental/",
+""
+],
+"DOC-1744": [
+"«Nunca han venido a tomar medidas»: Agricultores de Peñaflor denuncian falta de monitoreo tras contaminación de río",
+"Meganoticias",
+"2026-12-25",
+"https://www.meganoticias.cl/nacional/539470-agricultores-de-penaflor-denuncian-falta-monitoreo-contaminacion-rio-video-25-12-2026.html",
 ""
 ],
 "DOC-0798": [
@@ -6023,6 +6682,13 @@
 "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/19/contaminacion-del-mapocho-experta-alerta-que-metales-podrian-permanecer-por-decadas-en-el-ecosistema.shtml",
 ""
 ],
+"DOC-1638": [
+"Contaminación del río Mapocho: académicos UOH advierten que los metales pesados pueden permanecer décadas en los suelos agrícolas",
+"G5noticias",
+"2026-12-23",
+"https://g5noticias.cl/2026/12/23/contaminacion-del-rio-mapocho-academicos-uoh-advierten-que-los-metales-pesados-pueden-permanecer-decadas-en-los-suelos-agricolas/",
+""
+],
 "DOC-0555": [
 "Perito ambiental alerta del peligro real del cadmio y arsénico vertidos al río Mapocho",
 "BioBioChile",
@@ -6049,6 +6715,13 @@
 "La Tercera",
 "2026-12-21",
 "https://www.latercera.com/nacional/noticia/ministro-campos-enfatiza-que-hasta-el-dia-de-hoy-no-hay-dano-sobre-el-sector-agricola-tras-derrames-desde-los-bronces/",
+""
+],
+"DOC-1566": [
+"Gobierno: Mediciones indican que el riesgo de consumir hortalizas es insignificante, menor a 1%",
+"Cooperativa.cl",
+"2026-12-22",
+"https://www.cooperativa.cl/noticias/pais/consumidores/gobierno-mediciones-indican-que-el-riesgo-de-consumir-hortalizas-es/2026-12-22/202843.html",
 ""
 ],
 "DOC-1020": [
@@ -6114,6 +6787,20 @@
 "https://www.reporteagricola.cl/noticia/entrevistas/2026/12/contaminacion-mapocho-manganeso-cultivos-metropolitana",
 ""
 ],
+"DOC-1660": [
+"Guía para la ciudadanía tras el derrame de químicos en el río Mapocho",
+"Universidad de Chile (Instagram)",
+"2026-12-23",
+"aportes_kenny/2026-12-23_guia_uchile/",
+""
+],
+"DOC-1563": [
+"Los metales que encontraron en medición de agua del Río Mapocho",
+"T13",
+"2026-12-23",
+"https://www.t13.cl/noticia/nacional/los-metales-encontraron-medicion-agua-del-rio-mapocho-23-12-2026",
+""
+],
 "DOC-1501": [
 "Anglo American reitera que las descargas al estero San Francisco se detuvieron el domingo",
 "Anglo American Chile, noticias",
@@ -6126,6 +6813,13 @@
 "Anglo American Chile, noticias",
 "2026-12-16",
 "https://chile.angloamerican.com/es-es/medios/noticias/pr-2026/2026-12-16",
+""
+],
+"DOC-1773": [
+"“Tenemos la certeza de que esta agua es segura para el riego”: Gobierno anuncia apertura de las 19 bocatomas del río Mapocho",
+"La Tercera",
+"2026-12-26",
+"https://www.latercera.com/nacional/noticia/tenemos-la-certeza-de-que-esta-agua-es-segura-para-el-riego-gobierno-anuncia-apertura-de-19-bocatomas-del-rio-mapocho/",
 ""
 ],
 "DOC-0106": [
@@ -6170,6 +6864,27 @@
 "https://repositorio.uchile.cl/handle/2250/187996",
 ""
 ],
+"DOC-1621": [
+"Dos metales y la historia de dos ciudades - Columna de - Ignacio Rodríguez Jorquera - Opinión",
+"Cooperativa Opinión",
+"2026-12-23",
+"https://opinion.cooperativa.cl/opinion/medio-ambiente/dos-metales-y-la-historia-de-dos-ciudades/2026-12-23/083709.html",
+""
+],
+"DOC-1584": [
+"CDE califica de \"irreparable\" el daño que Anglo American causó al Mapocho y advierte que sus ejecutivos arriesgan hasta 10 años de cárcel",
+"El Ciudadano",
+"2026-12-23",
+"https://www.elciudadano.com/justicia/cde-califica-de-irreparable-el-dano-que-anglo-american-causo-al-mapocho-y-advierte-que-sus-ejecutivos-arriesgan-hasta-10-anos-de-carcel/12/23/",
+""
+],
+"DOC-1652": [
+"Mapocho contaminado: la amenaza que podría permanecer incluso después de detener las descargas",
+"24horas",
+"2026-12-23",
+"https://www.24horas.cl/actualidad/nacional/contaminacion-mapocho-descargas-mineras",
+""
+],
 "DOC-1456": [
 "Río Mapocho y Anglo American: toda empresa tiene una responsabilidad con el medio ambiente en el que opera",
 "El País",
@@ -6189,6 +6904,20 @@
 "Facultad de Ciencias, Universidad de Chile",
 "2026-12-21",
 "https://ciencias.uchile.cl/noticias/248729/declaracion-de-cs-ecologicas-ante-la-contaminacion-del-rio-mapocho",
+""
+],
+"DOC-1685": [
+"Segundo Tribunal Ambiental decreta de oficio medidas cautelares tras vertimientos de minera Los Bronces",
+"Diario Constitucional",
+"2026-12-24",
+"https://www.diarioconstitucional.cl/ambiental/segundo-tribunal-ambiental-decreta-de-oficio-medidas-cautelares-tras-vertimientos-de-minera-los",
+""
+],
+"DOC-1753": [
+"Directora de Fundación Terram por contaminación del río Mapocho: “Habrían condiciones para empezar a hablar de ecocidio”",
+"Diario y Radio Universidad de Chile",
+"2026-12-25",
+"https://radio.uchile.cl/2026/12/25/directora-de-fundacion-terram-por-contaminacion-del-rio-mapocho-habrian-condiciones-para-empezar-a-hablar-de-ecocidio/",
 ""
 ],
 "DOC-0967": [
@@ -6217,6 +6946,20 @@
 "Radio Stella Maris",
 "2026-12-20",
 "https://www.radiostellamaris.cl/contaminacion-del-rio-mapocho-una-emergencia-que-exige-informacion-limpia-y-clara/",
+""
+],
+"DOC-1577": [
+"Experto reveló que metales pesados ya llegaron al mar: \"Se va a concentrar en el litoral central\"",
+"Diario Usach",
+"2026-12-22",
+"https://www.diariousach.cl/noticias/vida-y-salud/experto-revelo-que-metales-pesados-ya-llegaron-al-mar-se-va-a-concentrar",
+""
+],
+"DOC-1664": [
+"Del río Mapocho al mar: urge vigilar nuestra costa",
+"Portal Innova",
+"2026-12-23",
+"https://portalinnova.cl/del-rio-mapocho-al-mar-urge-vigilar-nuestra-costa/",
 ""
 ],
 "DOC-0990": [
@@ -6331,6 +7074,20 @@
 "https://www.eldinamo.cl/ambiente/2016/02/16/derrame-rio-colina-reanudan-faenas-mina-los-bronces/",
 ""
 ],
+"DOC-1548": [
+"Gobierno anuncia clausura de Los Bronces tras incumplimiento de medidas de seguridad por parte de Anglo American",
+"CNN Chile",
+"2026-12-23",
+"https://www.cnnchile.com/pais/sernageomin-clausura-los-bronces-incumplimiento-medidas-anglo-american/",
+""
+],
+"DOC-1768": [
+"SMA pide extender hasta por 30 días la paralización de Los Bronces: “La empresa no ha dado las garantías suficientes”",
+"Radio Pauta",
+"2026-12-26",
+"https://www.pauta.cl/actualidad/2026/12/26/sma-pide-extender-hasta-por-30-dias-la-paralizacion-de-los-bronces-la-empresa-no-ha-dado-las-garantias-suficientes.html",
+""
+],
 "DOC-0389": [
 "#BajemosLosBronces",
 "Greenpeace Chile",
@@ -6420,6 +7177,27 @@
 "BioBioChile",
 "2026-12-21",
 "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/21/tras-reunion-con-ministro-mas-alcaldes-advierten-nuevos-derrames-al-rio-mapocho-y-anuncian-querellas.shtml",
+""
+],
+"DOC-1746": [
+"Bancada UDI insta al Gobierno a exigir millonario fondo de compensación a Anglo American por crisis en el Mapocho",
+"La Tercera",
+"2026-12-25",
+"https://www.latercera.com/politica/noticia/bancada-udi-insta-al-gobierno-a-exigir-millonario-fondo-de-compensacion-a-anglo-american-por-crisis-en-el-mapocho/",
+""
+],
+"DOC-1576": [
+"Contaminación en el Mapocho: Expertos se reunieron con el Gobierno de Santiago para solicitar muestreo diario de agua, suelos y cultivos",
+"Diario Usach",
+"2026-12-22",
+"https://www.diariousach.cl/contaminacion-en-el-mapocho-expertos-se-reunieron-con-el-gobierno-de",
+""
+],
+"DOC-1636": [
+"ACHM exige a Anglo American financiar pérdidas agrícolas y pide declarar emergencia hídrica por contaminación del Mapocho",
+"La Tercera",
+"2026-12-23",
+"https://www.latercera.com/nacional/noticia/achm-exigen-a-anglo-american-financiar-perdidas-agricolas-y-piden-declarar-emergencia-hidrica-por-contaminacion-del-mapocho/",
 ""
 ],
 "DOC-1208": [
@@ -6716,6 +7494,27 @@
 "https://snifa.sma.gob.cl/General/Descargar/2061200101739",
 ""
 ],
+"DOC-1741": [
+"Metales pesados y acidez extrema en el río Mapocho: académicos UCHILE alertan riesgos severos para la fauna y la cadena alimentaria",
+"Diario y Radio Universidad de Chile",
+"2026-12-25",
+"https://radio.uchile.cl/2026/12/25/metales-pesados-y-acidez-extrema-en-el-rio-mapocho-academicos-uchile-alertan-riesgos-severos-para-la-fauna-y-la-cadena-alimentaria/",
+""
+],
+"DOC-1693": [
+"Informe de Sernapesca advierte sobre acidez y metales en ríos tras descargas de Los Bronces y deriva en denuncia penal",
+"La Tercera",
+"2026-12-24",
+"https://www.latercera.com/pulso/noticia/informe-de-sernapesca-advierte-sobre-acidez-y-metales-en-rios-tras-descargas-de-los-bronces-y-deriva-en-denuncia-penal/",
+""
+],
+"DOC-1700": [
+"Minuta de comunicación de riesgos. Los Bronces: agua de riego e inocuidad alimentaria",
+"Achipia",
+"",
+"https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-de-Comunicacion-de-Riesgos-Los-Bronces-agua-de-riego-e-inocuidad-alimentaria-.pdf",
+""
+],
 "DOC-0460": [
 "SMA asegura que no hay riesgo al consumir agua potable y alimentos ante contaminación de río Mapocho",
 "BioBioChile",
@@ -6763,6 +7562,13 @@
 "BioBioChile",
 "2026-12-22",
 "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/22/acusan-ecocidio-por-desastre-ambiental-en-rio-mapocho-por-derrames-de-los-bronces.shtml",
+""
+],
+"DOC-1884": [
+"¿Cómo hubieran servidos los decretos ambientales retirados ante el derrame minero en el Mapocho?",
+"Diario Concepción",
+"2026-12-27",
+"https://www.diarioconcepcion.cl/opinion/2026/12/27/como-hubieran-servidos-los-decretos-ambientales-retirados-ante-el-derrame-minero-en-el-mapocho.html",
 ""
 ],
 "DOC-1454": [
